@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ocr-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: document-ocr-service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Document AI OCR Microservice
+      - DEBUG_MODE=true
+      - DEBUG_DIR=/tmp/ocr_debug
+      - CONFIDENCE_THRESHOLD=0.30
+      - OCR_LANG=fa
+      - OCR_USE_ANGLE_CLS=true
+    volumes:
+      - debug-artifacts:/tmp/ocr_debug
+    restart: always
+
+volumes:
+  debug-artifacts:
