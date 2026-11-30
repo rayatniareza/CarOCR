@@ -1,0 +1,1 @@
+"""Synthetic OCR integration tests."""

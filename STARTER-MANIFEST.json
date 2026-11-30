@@ -1,0 +1,7 @@
+{
+  "project": "iran-vehicle-card-ocr",
+  "generated": "2026-11-29",
+  "file_count": 25,
+  "sample_images_included": false,
+  "reason_samples_excluded": "Uploaded sample images contain personal and vehicle identifiers."
+}
