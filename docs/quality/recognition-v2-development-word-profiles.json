@@ -1,0 +1,254 @@
+[
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": false,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": false,
+    "psm": 8,
+    "raw": "بنزین."
+  },
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": false,
+    "psm": 13,
+    "raw": "بنزین."
+  },
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": true,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": true,
+    "psm": 8,
+    "raw": "بنزین."
+  },
+  {
+    "field": "fuel_type",
+    "scale": 1,
+    "grow": true,
+    "psm": 13,
+    "raw": "بنزین."
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": false,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": false,
+    "psm": 8,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": false,
+    "psm": 13,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": true,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": true,
+    "psm": 8,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 2,
+    "grow": true,
+    "psm": 13,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": false,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": false,
+    "psm": 8,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": false,
+    "psm": 13,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": true,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": true,
+    "psm": 8,
+    "raw": "بنزین"
+  },
+  {
+    "field": "fuel_type",
+    "scale": 3,
+    "grow": true,
+    "psm": 13,
+    "raw": "بنزین"
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": false,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": false,
+    "psm": 8,
+    "raw": "اسفید"
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": false,
+    "psm": 13,
+    "raw": "اسفید"
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": true,
+    "psm": 7,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": true,
+    "psm": 8,
+    "raw": "سفید."
+  },
+  {
+    "field": "color",
+    "scale": 1,
+    "grow": true,
+    "psm": 13,
+    "raw": "سفید."
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": false,
+    "psm": 7,
+    "raw": "لس هید"
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": false,
+    "psm": 8,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": false,
+    "psm": 13,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": true,
+    "psm": 7,
+    "raw": ""
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": true,
+    "psm": 8,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 2,
+    "grow": true,
+    "psm": 13,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": false,
+    "psm": 7,
+    "raw": "۹ ید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": false,
+    "psm": 8,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": false,
+    "psm": 13,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": true,
+    "psm": 7,
+    "raw": "لس فید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": true,
+    "psm": 8,
+    "raw": "سفید"
+  },
+  {
+    "field": "color",
+    "scale": 3,
+    "grow": true,
+    "psm": 13,
+    "raw": "سفید"
+  }
+]

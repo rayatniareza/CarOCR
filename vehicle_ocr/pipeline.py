@@ -88,7 +88,7 @@ def process(images, recognizer, registry=None, extraction_budget=45):
                                   vinChassisEquivalence="not_assumed"))
     return {
         "schemaVersion": "vehicle-card/1",
-        "pipelineVersion": "local-slice/2",
+        "pipelineVersion": "local-slice/3",
         "templateVersion": ",".join(sorted({item["id"] + "@" + item["version"] for item in matched})) or None,
         "normalizationVersion": NORMALIZATION_VERSION,
         "status": "needs_review",
@@ -100,7 +100,7 @@ def process(images, recognizer, registry=None, extraction_budget=45):
         "documentChecks": document_checks,
         "reviewSummary": {"requiredFields": [key for key, field in fields.items()
                                              if field["reviewStatus"] == "needs_review"],
-                          "policyVersion": "conservative-review/1"},
+                          "policyVersion": "conservative-review/2"},
         "extractionScope": ("synthetic_only" if matched and all(t["kind"] == "synthetic" for t in matched)
                             else "registered_real_review_only" if matched else "unmatched"),
     }

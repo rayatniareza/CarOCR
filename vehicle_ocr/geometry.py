@@ -3,7 +3,7 @@ import math
 
 from PIL import Image, ImageChops
 
-VERSION = "projective-landmarks/1"
+VERSION = "projective-landmarks/2"
 
 
 def project(matrix, point):
@@ -59,9 +59,19 @@ def color_landmarks(image, landmarks):
     small.thumbnail((500, 500))
     points = []
     for landmark in landmarks:
-        difference = ImageChops.difference(small, Image.new("RGB", small.size, tuple(landmark["color"])))
-        r, g, b = difference.split()
-        mask = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda value: 255 if value < 40 else 0)
+        # Chromatic direction is invariant to global contrast/brightness changes.
+        # A nonzero chroma floor and existing geometric/anchor checks still apply.
+        color = landmark["color"]
+        low, high = min(color), max(color)
+        target = [(v - low) / max(1, high - low) for v in color]
+        data = bytearray()
+        for rgb in small.get_flattened_data():
+            minimum, maximum = min(rgb), max(rgb)
+            chroma = maximum - minimum
+            matched = chroma >= 6 and max(abs((v - minimum) / chroma - t)
+                                         for v, t in zip(rgb, target)) < .18
+            data.append(255 if matched else 0)
+        mask = Image.frombytes("L", small.size, bytes(data))
         box = mask.getbbox()
         if not box:
             raise ValueError("Missing color landmark")

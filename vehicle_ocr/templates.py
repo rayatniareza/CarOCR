@@ -68,6 +68,8 @@ class TemplateRegistry:
             if not 1 <= len(template["fields"]) <= len(ALL_FIELDS):
                 raise ValueError("Invalid field count")
             for key, spec in template["fields"].items():
+                if spec.get("bidiPolicy") not in {None, "rtl_phrase_latin_suffix"}:
+                    raise ValueError("Unsupported bidi canonicalization policy")
                 if key not in ALL_FIELDS or not _region(spec["region"]) or not _region(spec["labelRegion"]):
                     raise ValueError("Invalid field regions")
                 if not spec.get("label") or spec["profile"] not in {"text", "latin", "digits", "mixed", "plate"}:

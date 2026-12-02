@@ -1,0 +1,4979 @@
+{
+  "datasetVersion": "synthetic-recognition-holdout/1",
+  "annotationGuideVersion": "synthetic-visible-text/1",
+  "scope": "synthetic_only_not_real_card_accuracy",
+  "split": "holdout",
+  "generationSeed": 871903,
+  "cases": [
+    {
+      "id": "holdout-front-latin-clean",
+      "groupId": "holdout-front-latin",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "clean",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "0004792874",
+          "canonical": "0004792874",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE479287",
+          "canonical": "ZZZAB23C4DE479287",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "34 ب 429 81",
+          "canonical": "34 ب 429 81",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 207,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-latin-clean.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-latin-rotate90",
+      "groupId": "holdout-front-latin",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "rotate90",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              300,
+              1024
+            ],
+            [
+              300,
+              96
+            ],
+            [
+              384,
+              96
+            ],
+            [
+              384,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "0004792874",
+          "canonical": "0004792874",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              480,
+              1024
+            ],
+            [
+              480,
+              96
+            ],
+            [
+              564,
+              96
+            ],
+            [
+              564,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE479287",
+          "canonical": "ZZZAB23C4DE479287",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              660,
+              1024
+            ],
+            [
+              660,
+              96
+            ],
+            [
+              744,
+              96
+            ],
+            [
+              744,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "34 ب 429 81",
+          "canonical": "34 ب 429 81",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              840,
+              1024
+            ],
+            [
+              840,
+              96
+            ],
+            [
+              924,
+              96
+            ],
+            [
+              924,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 207,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-latin-rotate90.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-latin-perspective",
+      "groupId": "holdout-front-latin",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "perspective",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              588.6404620483254,
+              304.4774788579751
+            ],
+            [
+              1442.260783790303,
+              285.77731333073234
+            ],
+            [
+              1445.943196927313,
+              362.6845170422982
+            ],
+            [
+              588.3911627370302,
+              381.7692645959097
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "0004792874",
+          "canonical": "0004792874",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              588.1034119878271,
+              470.9823841099124
+            ],
+            [
+              1450.1934155667557,
+              451.4503394963623
+            ],
+            [
+              1453.9494189610227,
+              529.8944758375708
+            ],
+            [
+              587.8491110592228,
+              549.8248517626348
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE479287",
+          "canonical": "ZZZAB23C4DE479287",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              587.5555581421378,
+              640.836852767355
+            ],
+            [
+              1458.285001640862,
+              620.4431263992265
+            ],
+            [
+              1462.1168235113043,
+              700.4707317254052
+            ],
+            [
+              587.2961035531122,
+              721.2771411881427
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "34 ب 429 81",
+          "canonical": "34 ب 429 81",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              586.9965711907179,
+              814.1429860855158
+            ],
+            [
+              1466.5403680608686,
+              792.8564660639422
+            ],
+            [
+              1470.450327499798,
+              874.5159746213957
+            ],
+            [
+              586.7318046725483,
+              896.2301642915914
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 207,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-latin-perspective.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-latin-low_quality",
+      "groupId": "holdout-front-latin",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "low_quality",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "0004792874",
+          "canonical": "0004792874",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE479287",
+          "canonical": "ZZZAB23C4DE479287",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "34 ب 429 81",
+          "canonical": "34 ب 429 81",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 207,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-latin-low_quality.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-latin-unsupported",
+      "groupId": "holdout-front-latin",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "unsupported",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "0004792874",
+          "canonical": "0004792874",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE479287",
+          "canonical": "ZZZAB23C4DE479287",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "34 ب 429 81",
+          "canonical": "34 ب 429 81",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 207,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-latin-unsupported.png",
+      "expectedTemplateOutcome": "reject"
+    },
+    {
+      "id": "holdout-front-mixed-clean",
+      "groupId": "holdout-front-mixed",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "clean",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "۰۰۰۷۸۳۸۸۹۱",
+          "canonical": "0007838891",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE783889",
+          "canonical": "ZZZAB23C4DE783889",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "۴۶ ب ۷۴۴ ۴۳",
+          "canonical": "46 ب 744 43",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 200,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-mixed-clean.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-mixed-rotate90",
+      "groupId": "holdout-front-mixed",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "rotate90",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              300,
+              1024
+            ],
+            [
+              300,
+              96
+            ],
+            [
+              384,
+              96
+            ],
+            [
+              384,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "۰۰۰۷۸۳۸۸۹۱",
+          "canonical": "0007838891",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              480,
+              1024
+            ],
+            [
+              480,
+              96
+            ],
+            [
+              564,
+              96
+            ],
+            [
+              564,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE783889",
+          "canonical": "ZZZAB23C4DE783889",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              660,
+              1024
+            ],
+            [
+              660,
+              96
+            ],
+            [
+              744,
+              96
+            ],
+            [
+              744,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "۴۶ ب ۷۴۴ ۴۳",
+          "canonical": "46 ب 744 43",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              840,
+              1024
+            ],
+            [
+              840,
+              96
+            ],
+            [
+              924,
+              96
+            ],
+            [
+              924,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 200,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-mixed-rotate90.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-mixed-perspective",
+      "groupId": "holdout-front-mixed",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "perspective",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              588.6404620483254,
+              304.4774788579751
+            ],
+            [
+              1442.260783790303,
+              285.77731333073234
+            ],
+            [
+              1445.943196927313,
+              362.6845170422982
+            ],
+            [
+              588.3911627370302,
+              381.7692645959097
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "۰۰۰۷۸۳۸۸۹۱",
+          "canonical": "0007838891",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              588.1034119878271,
+              470.9823841099124
+            ],
+            [
+              1450.1934155667557,
+              451.4503394963623
+            ],
+            [
+              1453.9494189610227,
+              529.8944758375708
+            ],
+            [
+              587.8491110592228,
+              549.8248517626348
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE783889",
+          "canonical": "ZZZAB23C4DE783889",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              587.5555581421378,
+              640.836852767355
+            ],
+            [
+              1458.285001640862,
+              620.4431263992265
+            ],
+            [
+              1462.1168235113043,
+              700.4707317254052
+            ],
+            [
+              587.2961035531122,
+              721.2771411881427
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "۴۶ ب ۷۴۴ ۴۳",
+          "canonical": "46 ب 744 43",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              586.9965711907179,
+              814.1429860855158
+            ],
+            [
+              1466.5403680608686,
+              792.8564660639422
+            ],
+            [
+              1470.450327499798,
+              874.5159746213957
+            ],
+            [
+              586.7318046725483,
+              896.2301642915914
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 200,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-mixed-perspective.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-mixed-low_quality",
+      "groupId": "holdout-front-mixed",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "low_quality",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "۰۰۰۷۸۳۸۸۹۱",
+          "canonical": "0007838891",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE783889",
+          "canonical": "ZZZAB23C4DE783889",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "۴۶ ب ۷۴۴ ۴۳",
+          "canonical": "46 ب 744 43",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 200,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-mixed-low_quality.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-front-mixed-unsupported",
+      "groupId": "holdout-front-mixed",
+      "side": "front",
+      "templateId": "synthetic-front-v1",
+      "capture": "unsupported",
+      "fields": {
+        "owner_name": {
+          "raw": "TEST PERSON BETA",
+          "canonical": "TEST PERSON BETA",
+          "normalizedRegion": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              300
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              1504,
+              384
+            ],
+            [
+              576,
+              384
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "national_id": {
+          "raw": "۰۰۰۷۸۳۸۸۹۱",
+          "canonical": "0007838891",
+          "normalizedRegion": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              480
+            ],
+            [
+              1504,
+              480
+            ],
+            [
+              1504,
+              564
+            ],
+            [
+              576,
+              564
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "vin": {
+          "raw": "ZZZAB23C4DE783889",
+          "canonical": "ZZZAB23C4DE783889",
+          "normalizedRegion": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              660
+            ],
+            [
+              1504,
+              660
+            ],
+            [
+              1504,
+              744
+            ],
+            [
+              576,
+              744
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "plate": {
+          "raw": "۴۶ ب ۷۴۴ ۴۳",
+          "canonical": "46 ب 744 43",
+          "normalizedRegion": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              840
+            ],
+            [
+              1504,
+              840
+            ],
+            [
+              1504,
+              924
+            ],
+            [
+              576,
+              924
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 200,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-front-mixed-unsupported.png",
+      "expectedTemplateOutcome": "reject"
+    },
+    {
+      "id": "holdout-back-latin-clean",
+      "groupId": "holdout-back-latin",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "clean",
+      "fields": {
+        "usage": {
+          "raw": "PERSONAL",
+          "canonical": "PERSONAL",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "DEMO",
+          "canonical": "DEMO",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "TYPE-A",
+          "canonical": "TYPE-A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "1391",
+          "canonical": "1391",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "4",
+          "canonical": "4",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "PETROL",
+          "canonical": "PETROL",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "WHITE",
+          "canonical": "WHITE",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN539127",
+          "canonical": "EN539127",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH539127",
+          "canonical": "CH539127",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD539127",
+          "canonical": "BD539127",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR539127",
+          "canonical": "SR539127",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow"
+        ],
+        "persianShaping": [],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-latin-clean.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-latin-rotate90",
+      "groupId": "holdout-back-latin",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "rotate90",
+      "fields": {
+        "usage": {
+          "raw": "PERSONAL",
+          "canonical": "PERSONAL",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              240,
+              1024
+            ],
+            [
+              240,
+              96
+            ],
+            [
+              300,
+              96
+            ],
+            [
+              300,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "DEMO",
+          "canonical": "DEMO",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              317,
+              1024
+            ],
+            [
+              317,
+              96
+            ],
+            [
+              377,
+              96
+            ],
+            [
+              377,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "TYPE-A",
+          "canonical": "TYPE-A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              394,
+              1024
+            ],
+            [
+              394,
+              96
+            ],
+            [
+              454,
+              96
+            ],
+            [
+              454,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "1391",
+          "canonical": "1391",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              470,
+              1024
+            ],
+            [
+              470,
+              96
+            ],
+            [
+              530,
+              96
+            ],
+            [
+              530,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "4",
+          "canonical": "4",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              547,
+              1024
+            ],
+            [
+              547,
+              96
+            ],
+            [
+              607,
+              96
+            ],
+            [
+              607,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "PETROL",
+          "canonical": "PETROL",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              624,
+              1024
+            ],
+            [
+              624,
+              96
+            ],
+            [
+              684,
+              96
+            ],
+            [
+              684,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "WHITE",
+          "canonical": "WHITE",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              701,
+              1024
+            ],
+            [
+              701,
+              96
+            ],
+            [
+              761,
+              96
+            ],
+            [
+              761,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN539127",
+          "canonical": "EN539127",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              778,
+              1024
+            ],
+            [
+              778,
+              96
+            ],
+            [
+              838,
+              96
+            ],
+            [
+              838,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH539127",
+          "canonical": "CH539127",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              854,
+              1024
+            ],
+            [
+              854,
+              96
+            ],
+            [
+              914,
+              96
+            ],
+            [
+              914,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD539127",
+          "canonical": "BD539127",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              931,
+              1024
+            ],
+            [
+              931,
+              96
+            ],
+            [
+              991,
+              96
+            ],
+            [
+              991,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR539127",
+          "canonical": "SR539127",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              1008,
+              1024
+            ],
+            [
+              1008,
+              96
+            ],
+            [
+              1068,
+              96
+            ],
+            [
+              1068,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow"
+        ],
+        "persianShaping": [],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-latin-rotate90.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-latin-perspective",
+      "groupId": "holdout-back-latin",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "perspective",
+      "fields": {
+        "usage": {
+          "raw": "PERSONAL",
+          "canonical": "PERSONAL",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              588.8171329489567,
+              249.7031221749638
+            ],
+            [
+              1439.6510894645119,
+              231.27384354853996
+            ],
+            [
+              1442.260783790303,
+              285.77731333073234
+            ],
+            [
+              588.6404620483254,
+              304.4774788579751
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "DEMO",
+          "canonical": "DEMO",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              588.5901939604175,
+              320.06240069291687
+            ],
+            [
+              1443.0033068734476,
+              301.2849089999927
+            ],
+            [
+              1445.6350343538443,
+              356.2485412481012
+            ],
+            [
+              588.4120256780798,
+              375.30099975759015
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "TYPE-A",
+          "canonical": "TYPE-A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              588.3613306372677,
+              391.01829240504094
+            ],
+            [
+              1446.3838396629483,
+              371.88734121564886
+            ],
+            [
+              1449.0378805133118,
+              427.3169882279026
+            ],
+            [
+              588.1816458555352,
+              446.7270610248559
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "1391",
+          "canonical": "1391",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              588.1335285572733,
+              461.6451604300635
+            ],
+            [
+              1449.748587343952,
+              442.16010141743595
+            ],
+            [
+              1452.4249312192665,
+              498.05554713815684
+            ],
+            [
+              587.9523279049791,
+              517.823903644101
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "4",
+          "canonical": "4",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              587.9007682006629,
+              533.8092731905319
+            ],
+            [
+              1453.1864583325437,
+              513.9600420043317
+            ],
+            [
+              1455.8856866301292,
+              570.3334289173996
+            ],
+            [
+              587.7180120851093,
+              590.4702661643136
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "PETROL",
+          "canonical": "PETROL",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              587.6660088310625,
+              606.5931521384998
+            ],
+            [
+              1456.6537392114321,
+              586.3742081927661
+            ],
+            [
+              1459.376146705655,
+              643.2316926612544
+            ],
+            [
+              587.4816771373066,
+              663.7426312303899
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "WHITE",
+          "canonical": "WHITE",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              587.4292245852628,
+              680.0048158024995
+            ],
+            [
+              1460.1508089901233,
+              659.4105155968213
+            ],
+            [
+              1462.8966955398319,
+              716.7583601732086
+            ],
+            [
+              587.2432968500308,
+              737.649125366122
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN539127",
+          "canonical": "EN539127",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              587.1903891519645,
+              754.052421635048
+            ],
+            [
+              1463.678053218687,
+              733.0770164302554
+            ],
+            [
+              1466.4477238773113,
+              790.9215921558803
+            ],
+            [
+              587.0028445560781,
+              812.1980163671476
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH539127",
+          "canonical": "CH539127",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              586.9526179404571,
+              827.7700802960412
+            ],
+            [
+              1467.1894611991386,
+              806.412777198888
+            ],
+            [
+              1469.9829114004185,
+              864.7539887073852
+            ],
+            [
+              586.7634567116887,
+              886.4168895789531
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD539127",
+          "canonical": "BD539127",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              586.70962687368,
+              903.1060825176182
+            ],
+            [
+              1470.777833112509,
+              881.3559298182483
+            ],
+            [
+              1473.595689431812,
+              940.2068631370826
+            ],
+            [
+              586.5188063292441,
+              962.2673395556045
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR539127",
+          "canonical": "SR539127",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              586.4645032612643,
+              979.1032508679912
+            ],
+            [
+              1474.3975714863786,
+              956.9541710106655
+            ],
+            [
+              1477.2401551779074,
+              1016.3215355343204
+            ],
+            [
+              586.2720014718049,
+              1038.7857545530821
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow"
+        ],
+        "persianShaping": [],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-latin-perspective.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-latin-low_quality",
+      "groupId": "holdout-back-latin",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "low_quality",
+      "fields": {
+        "usage": {
+          "raw": "PERSONAL",
+          "canonical": "PERSONAL",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "DEMO",
+          "canonical": "DEMO",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "TYPE-A",
+          "canonical": "TYPE-A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "1391",
+          "canonical": "1391",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "4",
+          "canonical": "4",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "PETROL",
+          "canonical": "PETROL",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "WHITE",
+          "canonical": "WHITE",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN539127",
+          "canonical": "EN539127",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH539127",
+          "canonical": "CH539127",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD539127",
+          "canonical": "BD539127",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR539127",
+          "canonical": "SR539127",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow"
+        ],
+        "persianShaping": [],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-latin-low_quality.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-latin-unsupported",
+      "groupId": "holdout-back-latin",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "unsupported",
+      "fields": {
+        "usage": {
+          "raw": "PERSONAL",
+          "canonical": "PERSONAL",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "DEMO",
+          "canonical": "DEMO",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "TYPE-A",
+          "canonical": "TYPE-A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "1391",
+          "canonical": "1391",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "4",
+          "canonical": "4",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "PETROL",
+          "canonical": "PETROL",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "WHITE",
+          "canonical": "WHITE",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN539127",
+          "canonical": "EN539127",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH539127",
+          "canonical": "CH539127",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD539127",
+          "canonical": "BD539127",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR539127",
+          "canonical": "SR539127",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow"
+        ],
+        "persianShaping": [],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-latin-unsupported.png",
+      "expectedTemplateOutcome": "reject"
+    },
+    {
+      "id": "holdout-back-mixed-clean",
+      "groupId": "holdout-back-mixed",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "clean",
+      "fields": {
+        "usage": {
+          "raw": "سواری",
+          "canonical": "سواری",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "آزمایشی",
+          "canonical": "آزمایشی",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "آزمایشی A",
+          "canonical": "آزمایشی A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "۱۴۰۱",
+          "canonical": "1401",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "٦",
+          "canonical": "6",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "بنزین",
+          "canonical": "بنزین",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "سفید",
+          "canonical": "سفید",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN977386",
+          "canonical": "EN977386",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH977386",
+          "canonical": "CH977386",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD977386",
+          "canonical": "BD977386",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR977386",
+          "canonical": "SR977386",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 87,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 102,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 138,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 66,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 52,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-mixed-clean.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-mixed-rotate90",
+      "groupId": "holdout-back-mixed",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "rotate90",
+      "fields": {
+        "usage": {
+          "raw": "سواری",
+          "canonical": "سواری",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              240,
+              1024
+            ],
+            [
+              240,
+              96
+            ],
+            [
+              300,
+              96
+            ],
+            [
+              300,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "آزمایشی",
+          "canonical": "آزمایشی",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              317,
+              1024
+            ],
+            [
+              317,
+              96
+            ],
+            [
+              377,
+              96
+            ],
+            [
+              377,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "آزمایشی A",
+          "canonical": "آزمایشی A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              394,
+              1024
+            ],
+            [
+              394,
+              96
+            ],
+            [
+              454,
+              96
+            ],
+            [
+              454,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "۱۴۰۱",
+          "canonical": "1401",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              470,
+              1024
+            ],
+            [
+              470,
+              96
+            ],
+            [
+              530,
+              96
+            ],
+            [
+              530,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "٦",
+          "canonical": "6",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              547,
+              1024
+            ],
+            [
+              547,
+              96
+            ],
+            [
+              607,
+              96
+            ],
+            [
+              607,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "بنزین",
+          "canonical": "بنزین",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              624,
+              1024
+            ],
+            [
+              624,
+              96
+            ],
+            [
+              684,
+              96
+            ],
+            [
+              684,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "سفید",
+          "canonical": "سفید",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              701,
+              1024
+            ],
+            [
+              701,
+              96
+            ],
+            [
+              761,
+              96
+            ],
+            [
+              761,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN977386",
+          "canonical": "EN977386",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              778,
+              1024
+            ],
+            [
+              778,
+              96
+            ],
+            [
+              838,
+              96
+            ],
+            [
+              838,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH977386",
+          "canonical": "CH977386",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              854,
+              1024
+            ],
+            [
+              854,
+              96
+            ],
+            [
+              914,
+              96
+            ],
+            [
+              914,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD977386",
+          "canonical": "BD977386",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              931,
+              1024
+            ],
+            [
+              931,
+              96
+            ],
+            [
+              991,
+              96
+            ],
+            [
+              991,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR977386",
+          "canonical": "SR977386",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              1008,
+              1024
+            ],
+            [
+              1008,
+              96
+            ],
+            [
+              1068,
+              96
+            ],
+            [
+              1068,
+              1024
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 87,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 102,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 138,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 66,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 52,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-mixed-rotate90.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-mixed-perspective",
+      "groupId": "holdout-back-mixed",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "perspective",
+      "fields": {
+        "usage": {
+          "raw": "سواری",
+          "canonical": "سواری",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              588.8171329489567,
+              249.7031221749638
+            ],
+            [
+              1439.6510894645119,
+              231.27384354853996
+            ],
+            [
+              1442.260783790303,
+              285.77731333073234
+            ],
+            [
+              588.6404620483254,
+              304.4774788579751
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "آزمایشی",
+          "canonical": "آزمایشی",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              588.5901939604175,
+              320.06240069291687
+            ],
+            [
+              1443.0033068734476,
+              301.2849089999927
+            ],
+            [
+              1445.6350343538443,
+              356.2485412481012
+            ],
+            [
+              588.4120256780798,
+              375.30099975759015
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "آزمایشی A",
+          "canonical": "آزمایشی A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              588.3613306372677,
+              391.01829240504094
+            ],
+            [
+              1446.3838396629483,
+              371.88734121564886
+            ],
+            [
+              1449.0378805133118,
+              427.3169882279026
+            ],
+            [
+              588.1816458555352,
+              446.7270610248559
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "۱۴۰۱",
+          "canonical": "1401",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              588.1335285572733,
+              461.6451604300635
+            ],
+            [
+              1449.748587343952,
+              442.16010141743595
+            ],
+            [
+              1452.4249312192665,
+              498.05554713815684
+            ],
+            [
+              587.9523279049791,
+              517.823903644101
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "٦",
+          "canonical": "6",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              587.9007682006629,
+              533.8092731905319
+            ],
+            [
+              1453.1864583325437,
+              513.9600420043317
+            ],
+            [
+              1455.8856866301292,
+              570.3334289173996
+            ],
+            [
+              587.7180120851093,
+              590.4702661643136
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "بنزین",
+          "canonical": "بنزین",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              587.6660088310625,
+              606.5931521384998
+            ],
+            [
+              1456.6537392114321,
+              586.3742081927661
+            ],
+            [
+              1459.376146705655,
+              643.2316926612544
+            ],
+            [
+              587.4816771373066,
+              663.7426312303899
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "سفید",
+          "canonical": "سفید",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              587.4292245852628,
+              680.0048158024995
+            ],
+            [
+              1460.1508089901233,
+              659.4105155968213
+            ],
+            [
+              1462.8966955398319,
+              716.7583601732086
+            ],
+            [
+              587.2432968500308,
+              737.649125366122
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN977386",
+          "canonical": "EN977386",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              587.1903891519645,
+              754.052421635048
+            ],
+            [
+              1463.678053218687,
+              733.0770164302554
+            ],
+            [
+              1466.4477238773113,
+              790.9215921558803
+            ],
+            [
+              587.0028445560781,
+              812.1980163671476
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH977386",
+          "canonical": "CH977386",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              586.9526179404571,
+              827.7700802960412
+            ],
+            [
+              1467.1894611991386,
+              806.412777198888
+            ],
+            [
+              1469.9829114004185,
+              864.7539887073852
+            ],
+            [
+              586.7634567116887,
+              886.4168895789531
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD977386",
+          "canonical": "BD977386",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              586.70962687368,
+              903.1060825176182
+            ],
+            [
+              1470.777833112509,
+              881.3559298182483
+            ],
+            [
+              1473.595689431812,
+              940.2068631370826
+            ],
+            [
+              586.5188063292441,
+              962.2673395556045
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR977386",
+          "canonical": "SR977386",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              586.4645032612643,
+              979.1032508679912
+            ],
+            [
+              1474.3975714863786,
+              956.9541710106655
+            ],
+            [
+              1477.2401551779074,
+              1016.3215355343204
+            ],
+            [
+              586.2720014718049,
+              1038.7857545530821
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 87,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 102,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 138,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 66,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 52,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-mixed-perspective.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-mixed-low_quality",
+      "groupId": "holdout-back-mixed",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "low_quality",
+      "fields": {
+        "usage": {
+          "raw": "سواری",
+          "canonical": "سواری",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "آزمایشی",
+          "canonical": "آزمایشی",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "آزمایشی A",
+          "canonical": "آزمایشی A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "۱۴۰۱",
+          "canonical": "1401",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "٦",
+          "canonical": "6",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "بنزین",
+          "canonical": "بنزین",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "سفید",
+          "canonical": "سفید",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN977386",
+          "canonical": "EN977386",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH977386",
+          "canonical": "CH977386",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD977386",
+          "canonical": "BD977386",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR977386",
+          "canonical": "SR977386",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 87,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 102,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 138,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 66,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 52,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-mixed-low_quality.png",
+      "expectedTemplateOutcome": "match"
+    },
+    {
+      "id": "holdout-back-mixed-unsupported",
+      "groupId": "holdout-back-mixed",
+      "side": "back",
+      "templateId": "synthetic-back-v1",
+      "capture": "unsupported",
+      "fields": {
+        "usage": {
+          "raw": "سواری",
+          "canonical": "سواری",
+          "normalizedRegion": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              240
+            ],
+            [
+              1504,
+              240
+            ],
+            [
+              1504,
+              300
+            ],
+            [
+              576,
+              300
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "system": {
+          "raw": "آزمایشی",
+          "canonical": "آزمایشی",
+          "normalizedRegion": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              317
+            ],
+            [
+              1504,
+              317
+            ],
+            [
+              1504,
+              377
+            ],
+            [
+              576,
+              377
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "type": {
+          "raw": "آزمایشی A",
+          "canonical": "آزمایشی A",
+          "normalizedRegion": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              394
+            ],
+            [
+              1504,
+              394
+            ],
+            [
+              1504,
+              454
+            ],
+            [
+              576,
+              454
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "model_year": {
+          "raw": "۱۴۰۱",
+          "canonical": "1401",
+          "normalizedRegion": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              470
+            ],
+            [
+              1504,
+              470
+            ],
+            [
+              1504,
+              530
+            ],
+            [
+              576,
+              530
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "capacity": {
+          "raw": "٦",
+          "canonical": "6",
+          "normalizedRegion": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              547
+            ],
+            [
+              1504,
+              547
+            ],
+            [
+              1504,
+              607
+            ],
+            [
+              576,
+              607
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "fuel_type": {
+          "raw": "بنزین",
+          "canonical": "بنزین",
+          "normalizedRegion": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              624
+            ],
+            [
+              1504,
+              624
+            ],
+            [
+              1504,
+              684
+            ],
+            [
+              576,
+              684
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "color": {
+          "raw": "سفید",
+          "canonical": "سفید",
+          "normalizedRegion": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              701
+            ],
+            [
+              1504,
+              701
+            ],
+            [
+              1504,
+              761
+            ],
+            [
+              576,
+              761
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "engine_number": {
+          "raw": "EN977386",
+          "canonical": "EN977386",
+          "normalizedRegion": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              778
+            ],
+            [
+              1504,
+              778
+            ],
+            [
+              1504,
+              838
+            ],
+            [
+              576,
+              838
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "chassis_number": {
+          "raw": "CH977386",
+          "canonical": "CH977386",
+          "normalizedRegion": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              854
+            ],
+            [
+              1504,
+              854
+            ],
+            [
+              1504,
+              914
+            ],
+            [
+              576,
+              914
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "body_number": {
+          "raw": "BD977386",
+          "canonical": "BD977386",
+          "normalizedRegion": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              931
+            ],
+            [
+              1504,
+              931
+            ],
+            [
+              1504,
+              991
+            ],
+            [
+              576,
+              991
+            ]
+          ],
+          "visibility": "legible"
+        },
+        "serial_number": {
+          "raw": "SR977386",
+          "canonical": "SR977386",
+          "normalizedRegion": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ],
+          "sourcePolygon": [
+            [
+              576,
+              1008
+            ],
+            [
+              1504,
+              1008
+            ],
+            [
+              1504,
+              1068
+            ],
+            [
+              576,
+              1068
+            ]
+          ],
+          "visibility": "legible"
+        }
+      },
+      "rendering": {
+        "fontSha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+        "backends": [
+          "pillow",
+          "windows-gdi"
+        ],
+        "persianShaping": [
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 87,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 102,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 138,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 66,
+            "family": "Arial"
+          },
+          {
+            "backend": "windows-gdi",
+            "rtl": true,
+            "shapedWidth": 52,
+            "family": "Arial"
+          }
+        ],
+        "coordinateFrame": "submitted_image_pixels"
+      },
+      "image": "holdout-back-mixed-unsupported.png",
+      "expectedTemplateOutcome": "reject"
+    }
+  ]
+}

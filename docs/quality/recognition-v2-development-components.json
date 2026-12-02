@@ -1,0 +1,174 @@
+[
+  {
+    "case": "development-front-mixed-clean",
+    "field": "plate",
+    "expected": "31 ب 282 21",
+    "probes": [
+      {
+        "component": 0,
+        "box": [
+          11,
+          11,
+          41,
+          40
+        ],
+        "chars": [
+          "۲",
+          "۱"
+        ],
+        "word": "۲۱"
+      },
+      {
+        "component": 1,
+        "box": [
+          62,
+          11,
+          114,
+          40
+        ],
+        "chars": [
+          "۲",
+          "۸",
+          "۲"
+        ],
+        "word": "۳۸۲"
+      },
+      {
+        "component": 2,
+        "box": [
+          131,
+          11,
+          157,
+          40
+        ],
+        "chars": [
+          "اب"
+        ],
+        "word": "ب‌ِ"
+      },
+      {
+        "component": 3,
+        "box": [
+          170,
+          11,
+          201,
+          40
+        ],
+        "chars": [
+          "3",
+          "۱"
+        ],
+        "word": "۳۱"
+      }
+    ]
+  },
+  {
+    "case": "development-front-mixed-clean",
+    "field": "national_id",
+    "expected": "0000478059",
+    "probes": [
+      {
+        "component": 0,
+        "box": [
+          0,
+          0,
+          928,
+          84
+        ],
+        "chars": [
+          "۰",
+          "۰",
+          "۰",
+          "۰",
+          "۳",
+          "۷",
+          "۸",
+          "۰",
+          "۵",
+          "۹"
+        ],
+        "word": "۹"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "model_year",
+    "expected": "1397",
+    "probes": [
+      {
+        "component": 0,
+        "box": [
+          0,
+          0,
+          928,
+          60
+        ],
+        "chars": [
+          "۱",
+          "۳",
+          "۹",
+          "۷"
+        ],
+        "word": "۱۳۹۷"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "fuel_type",
+    "expected": "بنزین",
+    "probes": [
+      {
+        "psm": 7,
+        "raw": ""
+      },
+      {
+        "psm": 8,
+        "raw": "زین"
+      },
+      {
+        "psm": 13,
+        "raw": "زین"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "color",
+    "expected": "سفید",
+    "probes": [
+      {
+        "psm": 7,
+        "raw": ""
+      },
+      {
+        "psm": 8,
+        "raw": "ی"
+      },
+      {
+        "psm": 13,
+        "raw": "ی"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "system",
+    "expected": "آزمایشی",
+    "probes": [
+      {
+        "psm": 7,
+        "raw": "آزمایشی"
+      },
+      {
+        "psm": 8,
+        "raw": "ازملشی"
+      },
+      {
+        "psm": 13,
+        "raw": "ازملشی"
+      }
+    ]
+  }
+]

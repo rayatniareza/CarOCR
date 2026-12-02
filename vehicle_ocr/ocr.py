@@ -74,7 +74,7 @@ class Tesseract:
         languages = profile.get("languages", self.languages)
         psm = profile.get("psm", 7)
         whitelist = profile.get("whitelist")
-        if not set(languages) <= set(self.languages) or psm not in {6, 7, 8, 11, 13}:
+        if not set(languages) <= set(self.languages) or psm not in {6, 7, 8, 10, 11, 13}:
             raise ValueError("Unsupported OCR profile")
         args = [
             "stdin", "stdout", "--tessdata-dir", self.tessdata,

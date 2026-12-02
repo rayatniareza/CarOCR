@@ -1,0 +1,29 @@
+{
+  "commit": "37f2bf908acd84515cd8481cb856482e37f215bb",
+  "pipelineVersion": "local-slice/2",
+  "normalizationVersion": "safe-canonical/1",
+  "extractionVersion": "roi-extraction/1",
+  "policyVersion": "conservative-review/1",
+  "dataset": "synthetic-vehicle-fields/1",
+  "registry": "vehicle_ocr/templates/synthetic-v1.json",
+  "files": {
+    "tests/fixtures/synthetic/annotations.json": "fefdb1a91a53490fc8423ea064952e483cf0ed64d842a79d7d4e01e92ffe88d1",
+    "tests/fixtures/synthetic/rendered/annotations.json": "75bf63bcdfdfa5b9089ccc228aa38ab87636b632127bf9472a62b2e902e71278",
+    "tests/fixtures/synthetic/rendered/back-ambiguous.png": "4049ee231b826721db0ec884999ef2287990723bf73fe9a56e671cb6a6afc237",
+    "tests/fixtures/synthetic/rendered/back-clean.png": "c60e371c4970e26942bb0934fd6d0d1792c4b40d61dbdb858fa7a00cc9a9af6a",
+    "tests/fixtures/synthetic/rendered/back-low-quality.png": "9294c12fbb4a4075488cd859e333430c511ee6e1fe7ca6e971e83daff698aa5f",
+    "tests/fixtures/synthetic/rendered/back-missing.png": "358a2f02e186e1e0544832960a354274ac8d7a67a920d6abc64393ebca10084b",
+    "tests/fixtures/synthetic/rendered/back-mixed.png": "1e7546f38213eaaae7197d2555d5b265579efbaedc7a472b79d57d44bb9e051f",
+    "tests/fixtures/synthetic/rendered/back-perspective.png": "f0df72ce0d67796bd34b2875444a6b359b48fd71a1f5d5d8b9ed77c7d2e8075c",
+    "tests/fixtures/synthetic/rendered/back-rotated.png": "558aa73d1bc1acbb807f9f027b122ba787ce81c83fb2028b73d212de6a8a3592",
+    "tests/fixtures/synthetic/rendered/back-swapped-label.png": "834465c2fa744c2e4f14f4665d65358d22cd0a75927a9ac0d6febffa9cfeb94c",
+    "tests/fixtures/synthetic/rendered/back-unsupported.png": "be1341c40fc9622edaad31ed71fc8ac5a1d7c023a5ebd62d0d7dc954fa58f57e",
+    "tests/fixtures/synthetic/rendered/front-clean.png": "d7532356c422a928da7f829db8d2dfc4a0bd6503a0e3209ff304398a3168c75b",
+    "tests/fixtures/synthetic/rendered/front-invalid.png": "58782c8aec45e0163f39f112ca20967c0d15cc6c7c1f3b7fb7a8536ee93b0206",
+    "tests/fixtures/synthetic/rendered/front-structurally-valid-other.png": "ac2257b9b2f390556c3f3b2d5a4dfa1884dab4e668c4c54a08562431ee14fdd2",
+    "docs/quality/synthetic-actual-ocr-evaluation.json": "df1bbfe15f62dba618c559666ff157752390343236758ecb9d4554565a82f8fd",
+    "docs/quality/synthetic-actual-ocr-failures.json": "54d12895620c36be7f135001e12a50116aef285ab4f21876729cecc7bd682eb3",
+    "docs/quality/SYNTHETIC-ACTUAL-OCR-REPORT.md": "74eafc5903d7c3a540f06a189d2f62f063fd97576fcbc239716c092a17f77ec8",
+    "vehicle_ocr/templates/synthetic-v1.json": "7aa5436a615cb05dd735d797f23489c28da5bbc602a5db0fcc4cbe9ca75ed360"
+  }
+}

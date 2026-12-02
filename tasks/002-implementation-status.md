@@ -388,3 +388,194 @@ No private images, external processing, dependency installation or system
 configuration changes were used. Official real-card recognition/accuracy,
 confidence calibration and production readiness remain **unverified** until
 approved representative real-card samples and ground truth are evaluated.
+
+## Field Recognition Optimization & Reliability Hardening — 2026-12-02
+
+### Baseline preservation and data separation
+
+- Baseline implementation pinned to commit
+  `37f2bf908acd84515cd8481cb856482e37f215bb`, pipeline `local-slice/2`.
+- Original twelve rendered fixtures, all original ground truth, v1 template
+  registry and prior measured reports preserved byte-for-byte. Hashes/configuration
+  are in `docs/quality/recognition-v2-baseline-freeze.json`; regression tests verify
+  them. No expected values were changed to match OCR.
+- Created eight development captures/four groups and twenty held-out captures/
+  four different groups before optimization. New identifiers are distinct from
+  the original data. Group/manifest/image hashes are frozen under
+  `tests/fixtures/recognition_v2/freeze.json`.
+- Profile probes and two development iterations used development data. The
+  holdout was not executed/inspected during tuning. Source/configuration was
+  frozen in `recognition-v2-implementation-freeze.json` before the first holdout
+  run. No source/profile tuning followed its results.
+- This is a limited synthetic holdout sharing renderer, Arial font, layouts,
+  vocabularies and plate-letter form; it is not real-card or broad font/layout
+  generalization evidence.
+
+### Executable work
+
+- Fixed system/type validation propagation: independent validators are preserved;
+  relationship failures live in document checks and `crossFieldConflicts`.
+- Fixed empty-primary selection: expose supported nonempty alternatives, retain
+  primary raw text and all candidate evidence, record selection ID/reason, and
+  require review. Whitelist-only repairs cannot replace a nonempty invalid primary.
+- Added template-scoped deterministic RTL-phrase/Latin-suffix canonicalization,
+  logging LRM/RLM removal/run ordering while preserving source text. It does not
+  reorder personal names/identifiers or erase bidi overrides.
+- Added dedicated observed plate-component and numeric-glyph segmentation/OCR,
+  with Persian-only character/word profiles, spatial boxes, transforms and native
+  OCR provenance. Missing/ambiguous digit observations cannot be reconstructed
+  from expected lengths or fixture values.
+- Evaluated numeric, Latin and Persian word preprocessing/PSM/language variants.
+  Original unrestricted readings remain available. No manufacturer/value repair,
+  fuzzy dictionary snapping or authoritative-verification claim was added.
+- Added content-tight scaled/contrast-normalized alternatives and exact
+  versioned synthetic vocabulary matching.
+- Improved degraded synthetic landmark detection through relative chroma and
+  enhanced alignment/anchor recognition. Final identifiers still match exactly;
+  unsupported-template fallback was not weakened.
+- Added opt-in `vehicle_ocr/templates/synthetic-v2.json` for unchanged printed
+  synthetic layouts, keeping v1 immutable.
+- Versions: pipeline `local-slice/3`, extraction `roi-extraction/2`,
+  normalization `safe-canonical/2`, selection `evidence-selection/2`,
+  review policy `conservative-review/2`.
+- The auto-accept set is unchanged: only synthetic usage/fuel/color. Critical
+  identifiers and all real-template values remain review-only. Conflicting
+  plausible numbers remain visible as candidates, never accepted corrections.
+
+Changed executable files include `extraction.py`, `normalization.py`, `geometry.py`,
+`ocr.py`, `pipeline.py`, `templates.py`, plus new `roi.py`, `segmentation.py`,
+`components.py`, v2 registry and reproducible dataset/benchmark helpers.
+
+### Tests actually executed
+
+```powershell
+$env:TESSERACT_CMD = "C:\Users\r.rayatnia\AppData\Local\Programs\Tesseract-OCR\tesseract.exe"
+$env:SYNTHETIC_FONT = "C:\Windows\Fonts\arial.ttf"
+$env:RUN_REAL_OCR = "1"
+.\.venv312\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
+Final pre-holdout result: **66 tests in 78.132 seconds: 65 passed, 0 failed,
+1 POSIX-only skip**. Actual Tesseract integrations were enabled and passed.
+
+New/updated regressions cover independent validation versus relationship conflict,
+empty-primary evidence selection, invalid alternatives, deterministic/idempotent
+bidi policy and scope, plausible numeric disagreements, missing plate parts,
+failed glyph observations, baseline immutability and disjoint frozen datasets.
+
+An intermediate run failed the existing actual clean-color acceptance assertion:
+a Persian-only supplemental profile weakened English agreement. Bilingual word
+configuration fixed that regression; the assertion/acceptance policy was not
+relaxed to conceal the failure. Development probes and intermediate results are
+retained separately from final evaluation artifacts.
+
+### Actual OCR benchmark results
+
+Ran both implementations on original regression (12), development (8), and
+held-out (20) fixtures: **80 document/version runs**, with actual local Tesseract
+v5.4.0.20240606 and the same fas/eng models; no mocked recognition.
+
+The pinned baseline is loaded into a temporary project-local directory and
+executed in a separate interpreter. No checkout/reset or user-file rollback was
+used. Each report retains per-document timing, OCR/model versions, registry and
+dataset digest, snapshots, candidates, and per-field expected/observed values.
+
+| Metric | Original baseline → optimized | Development baseline → optimized | Holdout baseline → optimized |
+|---|---|---|---|
+| Overall field exact match | **77/110 (70.0%) → 80/110 (72.7%)** | **48/60 (80.0%) → 57/60 (95.0%)** | **66/150 (44.0%) → 80/150 (53.3%)** |
+| CER including abstentions | 21.9% → 20.0% | 11.9% → 2.9% | 46.8% → 40.9% |
+| Assigned nonempty coverage | 77.3% → 79.1% | 93.3% → 100% | 55.3% → 61.3% |
+| Accepted precision | 18/18 → 18/18 | 8/8 → 8/8 | 12/12 → 12/12 |
+| Acceptance coverage | 16.4% → 16.4% | 13.3% → 13.3% | 8.0% → 8.0% |
+| False acceptance | 0/18 → 0/18 observed | 0/8 → 0/8 | 0/12 → 0/12 |
+| Manual review | 83.8% → 83.8% | 86.7% → 86.7% | 92.0% → 92.0% |
+| Unsupported-template rejection | 1/1 → 1/1 | No negatives | 4/4 → 4/4 |
+| Supported template matches | 10/11 → 11/11 | 8/8 → 8/8 | 12/16 → 16/16 |
+| Mean document runtime | 2.17s → 3.85s | 2.27s → 3.72s | 1.72s → 3.31s |
+| P95 runtime | 2.97s → 4.73s | 3.03s → 4.60s | 3.86s → 4.87s |
+
+Conditional template-matched accuracy drops as harder captures are admitted:
+original **87.5% → 80.8%**, holdout **73.3% → 66.7%**. On the *same captures
+matched by both implementations*, optimized accuracy is **80/88 (90.9%)**
+versus baseline 77/88 on original data, and **80/90 (88.9%)** versus baseline
+66/90 on holdout. The report includes all three views rather than excluding
+newly matched difficult cases.
+
+Accepted precision is observed on a tiny synthetic usage/fuel/color subset,
+not a calibrated safety guarantee. No critical-field automatic coverage was
+introduced. Runtime includes image/diagnostic/template/ROI processing and validation,
+but excludes adapter setup/hash initialization, scoring, API/persistence latency.
+
+### Per-field before/after: exact / present
+
+| Field | Original baseline → v2 | Development baseline → v2 | Holdout baseline → v2 |
+|---|---:|---:|---:|
+| owner_name | 3/3 → 3/3 | 4/4 → 4/4 | 6/10 → 6/10 |
+| national_id | 3/3 → 3/3 | 2/4 → 2/4 | 3/10 → 5/10 |
+| vin | 2/3 → 2/3 | 4/4 → 4/4 | 6/10 → 6/10 |
+| plate | **0/3 → 0/3** | 0/4 → 4/4 | 0/10 → 3/10 |
+| usage | 7/9 → 7/9 | 4/4 → 4/4 | 6/10 → 6/10 |
+| system | 7/9 → 7/9 | 4/4 → 4/4 | 6/10 → 6/10 |
+| type | 6/9 → 7/9 | 2/4 → 4/4 | 3/10 → 6/10 |
+| model_year | 6/9 → 6/9 | 4/4 → 4/4 | 3/10 → 4/10 |
+| capacity | **6/9 → 6/9** | 4/4 → 4/4 | **3/10 → 3/10** |
+| fuel_type | 6/9 → 7/9 | 2/4 → 4/4 | 3/10 → 6/10 |
+| color | 5/9 → 6/9 | 2/4 → 3/4 | 3/10 → 5/10 |
+| engine_number | 6/9 → 6/9 | 4/4 → 4/4 | 6/10 → 6/10 |
+| chassis_number | 7/9 → 7/9 | 4/4 → 4/4 | 6/10 → 6/10 |
+| body_number | 7/9 → 7/9 | 4/4 → 4/4 | 6/10 → 6/10 |
+| serial_number | 6/8 → 6/8 | 4/4 → 4/4 | 6/10 → 6/10 |
+
+### Failure analysis and honest limitations
+
+- Original: **30 misses = 11 safe unsupported-template abstentions + 12 label-gate
+  abstentions + 7 assigned-field transcription failures**.
+- Holdout: **70 misses = 30 safe unsupported-template abstentions + 28 label-gate
+  abstentions + 12 assigned-field transcription failures**. Label-gate failures
+  may additionally have wrong text; this is primary attribution, not proof their
+  recognition was correct.
+- Dedicated plate code improves development and some holdout values but remains
+  **0/3 on original plates**. Native component evidence recovers leading `12`/letter,
+  but `4` can yield multi-character `۳۴`, and `6` can yield a non-digit. Incomplete
+  assembly is refused rather than repaired. This plate problem is not solved.
+- Year `1400` can become observed `1300`, held-out `1401` can become `1301`, and
+  Arabic-Indic capacity `٦` can become `4`/`9`. Plausible incorrect candidates
+  remain review-only. Some national-ID component evidence is incomplete.
+- Original VIN and engine ambiguous-character errors remain. Evaluated alternatives
+  are retained, not used to invent manufacturer-correct identifiers.
+- One perspective color remains `ua`, explicitly invalid rather than dictionary-
+  snapped to the known color.
+- Improved degraded alignment does not make unreadable field labels trustworthy.
+  Nine held-out candidate texts are correct but still lack confirmed assignment.
+  Value/candidate coverage improves more than usable assigned-field coverage.
+- Bidi/cross-field propagation defects are fixed. No observed safe digit-mapping
+  implementation error is claimed to explain unresolved OCR glyph mistakes.
+- Automatic acceptance and manual-review workload did not improve, and runtime
+  increased. Development gains do not justify optimistic real-world claims.
+
+### Artifacts and reproduction
+
+- `docs/quality/FIELD-RECOGNITION-V2.md`: full business/engineering report.
+- `docs/quality/recognition-v2-comparison.json`: per-field comparisons and every
+  remaining miss, source raw text, label, selection reason, and category.
+- Six immutable final `recognition-v2-{regression,development,holdout}-
+  {baseline,optimized}.json` reports, plus development experiments.
+- Freeze manifests and the new development/holdout images/annotations.
+- `tests/recognition_benchmark.py`: repeatable pinned-baseline/current actual-OCR
+  runner; `tests/build_recognition_datasets.py`: deterministic creation into a
+  new directory only. Never regenerate over frozen annotations.
+
+Example (after setting `TESSERACT_CMD` as above):
+
+```powershell
+.\.venv312\Scripts\python.exe -B -m tests.recognition_benchmark `
+  --dataset tests/fixtures/recognition_v2/holdout/annotations.json `
+  --output docs/quality/holdout-reproduction-new.json
+```
+
+Use `--baseline-commit 37f2bf908acd84515cd8481cb856482e37f215bb` for the pinned
+baseline. Output paths must be new. No private-image discovery, external processing,
+software installation, persistent system changes, or critical-policy relaxation
+occurred. Further tuning must use another untouched evaluation set or explicitly
+declare this holdout reused. **Real-card accuracy, confidence calibration and
+production readiness remain unverified.**

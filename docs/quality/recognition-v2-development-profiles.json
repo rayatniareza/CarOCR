@@ -1,0 +1,908 @@
+[
+  {
+    "case": "development-front-latin-clean",
+    "field": "owner_name",
+    "expected": "TEST PERSON ALPHA",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "TEST PERSON ALPHA"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "TEST PERSON ALPHA"
+      }
+    ]
+  },
+  {
+    "case": "development-front-latin-clean",
+    "field": "national_id",
+    "expected": "0002940280",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "00004020"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 4
+        },
+        "raw": "0002940280"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 13,
+          "scale": 4,
+          "whitelist": "0123456789۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"
+        },
+        "raw": "00000"
+      }
+    ]
+  },
+  {
+    "case": "development-front-latin-clean",
+    "field": "vin",
+    "expected": "ZZZAB23C4DE294028",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "ZZZAB23C4DE294028"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "ZZZAB23C4DE294028"
+      }
+    ]
+  },
+  {
+    "case": "development-front-latin-clean",
+    "field": "plate",
+    "expected": "42 ب 682 42",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "2 ب 682 42"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "2 ب 682 42"
+      }
+    ]
+  },
+  {
+    "case": "development-front-mixed-clean",
+    "field": "owner_name",
+    "expected": "TEST PERSON ALPHA",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "TEST PERSON ALPHA"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "TEST PERSON ALPHA"
+      }
+    ]
+  },
+  {
+    "case": "development-front-mixed-clean",
+    "field": "national_id",
+    "expected": "0000478059",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "۹"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 4
+        },
+        "raw": "eee e FVACOFA"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 13,
+          "scale": 4,
+          "whitelist": "0123456789۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"
+        },
+        "raw": ""
+      }
+    ]
+  },
+  {
+    "case": "development-front-mixed-clean",
+    "field": "vin",
+    "expected": "ZZZAB23C4DE047805",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "ZZZAB23C4DE04/7805"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "ZZZAB23C4DE04 7805"
+      }
+    ]
+  },
+  {
+    "case": "development-front-mixed-clean",
+    "field": "plate",
+    "expected": "31 ب 282 21",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "YY YAY OT)"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "YY YAY OY)"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "usage",
+    "expected": "PERSONAL",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "PERSONAL"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "PERSONAL"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "system",
+    "expected": "DEMO",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "DEMO"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "DEMO"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "type",
+    "expected": "TYPE-A",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "TYPE-A"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "TYPE-A"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "model_year",
+    "expected": "1393",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "1393"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 4
+        },
+        "raw": "1393"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 13,
+          "scale": 4,
+          "whitelist": "0123456789۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"
+        },
+        "raw": "1393"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "capacity",
+    "expected": "3",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "3"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "3"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "fuel_type",
+    "expected": "PETROL",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "PETROL"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "PETROL"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "color",
+    "expected": "WHITE",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "WHITE"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "WHITE"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "engine_number",
+    "expected": "EN815457",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "EN815457"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "EN81545/7"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "chassis_number",
+    "expected": "CH815457",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "CH815457"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "CH81545/7"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "body_number",
+    "expected": "BD815457",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "BD81545/7"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "BD81545/7"
+      }
+    ]
+  },
+  {
+    "case": "development-back-latin-clean",
+    "field": "serial_number",
+    "expected": "SR815457",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "SR815457"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "SR815457"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "usage",
+    "expected": "سواری",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "سواری"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "سواری"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "system",
+    "expected": "آزمایشی",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "ازمایشی"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "ازمایشی"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "type",
+    "expected": "آزمایشی A",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "A ازمایشی‎"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "A ازمایشی‎"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "model_year",
+    "expected": "1397",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "۱۳۹۲۷"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 4
+        },
+        "raw": "YAY"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas"
+          ],
+          "psm": 13,
+          "scale": 4,
+          "whitelist": "0123456789۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"
+        },
+        "raw": ""
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "capacity",
+    "expected": "7",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "۷"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "۷"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "fuel_type",
+    "expected": "بنزین",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": ""
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "۰ * *\nUe بدر‎"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "color",
+    "expected": "سفید",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3
+        },
+        "raw": "۹ ید"
+      },
+      {
+        "profile": {
+          "languages": [
+            "fas",
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4
+        },
+        "raw": "۰\n۰."
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "engine_number",
+    "expected": "EN784616",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "EN/784616"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "EN/84616"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "chassis_number",
+    "expected": "CH784616",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "CH/84616"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "CH/84616"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "body_number",
+    "expected": "BD784616",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "BD/84616"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "BD/84616"
+      }
+    ]
+  },
+  {
+    "case": "development-back-mixed-clean",
+    "field": "serial_number",
+    "expected": "SR784616",
+    "outputs": [
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 7,
+          "scale": 3,
+          "identifier": true
+        },
+        "raw": "SR/84616"
+      },
+      {
+        "profile": {
+          "languages": [
+            "eng"
+          ],
+          "psm": 6,
+          "scale": 4,
+          "identifier": true
+        },
+        "raw": "SR/84616"
+      }
+    ]
+  }
+]

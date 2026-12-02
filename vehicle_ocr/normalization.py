@@ -2,18 +2,31 @@
 import re
 import unicodedata
 
-VERSION = "safe-canonical/1"
+VERSION = "safe-canonical/2"
 DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 IDENTIFIERS = {"national_id", "vin", "engine_number", "chassis_number", "body_number", "serial_number"}
 PERSIAN = str.maketrans({"ك": "ک", "ي": "ی", "ى": "ی"})
 PUNCTUATION = str.maketrans({"،": ",", "؛": ";", "٫": ".", "٬": ","})
 
 
-def normalize(field, raw, vocabulary=None):
+def normalize(field, raw, vocabulary=None, bidi_policy=None):
     value = unicodedata.normalize("NFKC", raw).translate(DIGITS)
     operations, warnings = [], []
     if value != raw:
         operations.append("nfkc_and_decimal_digits")
+    if bidi_policy == "rtl_phrase_latin_suffix" and field in {"type", "system"}:
+        # Explicit template policy, not universal reordering of personal text.
+        cleaned = value.replace("\u200e", "").replace("\u200f", "")
+        if cleaned != value:
+            operations.append("remove_directional_marks")
+        words = cleaned.split()
+        rtl = [w for w in words if any(unicodedata.bidirectional(c) == "AL" for c in w)]
+        latin = [w for w in words if re.fullmatch(r"[A-Za-z0-9._/-]+", w)]
+        if rtl and latin and len(rtl) + len(latin) == len(words):
+            cleaned = " ".join(rtl + latin)
+            if cleaned != value:
+                operations.append("rtl_phrase_latin_suffix/1")
+        value = cleaned
     if any(unicodedata.category(c) == "Cf" for c in value):
         # ZWNJ is meaningful in Persian words; preserve it. Directional controls
         # are not silently discarded even when they came from the OCR engine.

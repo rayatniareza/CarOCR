@@ -1,6 +1,11 @@
 # Local OCR vertical slice
 
 Structured extraction is now available for opt-in **synthetic test layouts**.
+The recognition-hardening configuration is
+`--templates vehicle_ocr/templates/synthetic-v2.json`; the original v1 registry,
+fixtures and measurements are preserved. See
+[recognition optimization and reliability](../docs/quality/FIELD-RECOGNITION-V2.md)
+for frozen development/holdout datasets, regression results and reproduction.
 See [Validated Field Extraction](../docs/quality/VALIDATED-FIELD-EXTRACTION.md)
 for template registration, rendered fixtures, actual-OCR integration tests,
 before/after evaluation and acceptance/review semantics. No real Iranian card
