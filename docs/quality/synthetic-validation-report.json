@@ -1,0 +1,76 @@
+{
+  "reportKind": "historical_pre_execution_blocker_record",
+  "supersededBy": "SYNTHETIC-ACTUAL-OCR-REPORT.md",
+  "currentMeasuredArtifact": "synthetic-actual-ocr-evaluation.json",
+  "scope": "synthetic_only_not_real_card_accuracy",
+  "datasetVersion": "synthetic-vehicle-fields/1",
+  "executionStatus": "NOT EXECUTED — ENVIRONMENT BLOCKED",
+  "blocker": "Limited approved discovery found no executable; no recursive search or installation was performed.",
+  "executableDiscovery": {
+    "Get-Command tesseract": "not found",
+    "where.exe tesseract": "not found",
+    "TESSERACT_CMD": "unset in process, user and machine scope",
+    "C:\\Program Files\\Tesseract-OCR\\tesseract.exe": "absent",
+    "C:\\Program Files (x86)\\Tesseract-OCR\\tesseract.exe": "absent",
+    "existingProjectExecutableConfiguration": "no available configured executable"
+  },
+  "rendering": {
+    "font": "C:\\Windows\\Fonts\\arial.ttf",
+    "exists": true,
+    "requiredPersianGlyphs": "verified",
+    "pillowRaqm": false,
+    "persianBackend": "windows-gdi",
+    "joinedPersianWidth": 56,
+    "spacedPersianWidth": 104,
+    "renderedCases": 12
+  },
+  "actualOcrEngineVersion": null,
+  "actualOcrLanguages": null,
+  "availableTestExecution": {
+    "command": ".venv312\\Scripts\\python.exe -B -m unittest discover -s tests -v",
+    "environment": "SYNTHETIC_FONT=C:\\Windows\\Fonts\\arial.ttf",
+    "run": 58,
+    "passed": 54,
+    "failed": 0,
+    "skipped": 4,
+    "actualOcrExecuted": false
+  },
+  "before": {
+    "status": "not_executed",
+    "description": "Evaluator runs the diagnostic-only pipeline with an empty registry on the same images."
+  },
+  "after": {
+    "status": "not_executed",
+    "description": "Evaluator runs registered-template alignment and dedicated ROI Tesseract recognition."
+  },
+  "metrics": {
+    "fieldExactMatchAccuracy": null,
+    "characterErrorRate": null,
+    "extractionCoverage": null,
+    "validationPassRate": null,
+    "falseAcceptanceRate": null,
+    "manualReviewRate": null
+  },
+  "expectedVsActualOcr": {
+    "caseId": "back-clean",
+    "fields": [
+      {"field": "usage", "expected": "PERSONAL", "actual": null},
+      {"field": "system", "expected": "DEMO", "actual": null},
+      {"field": "type", "expected": "TYPE-A", "actual": null},
+      {"field": "model_year", "expected": "1400", "actual": null},
+      {"field": "capacity", "expected": "5", "actual": null},
+      {"field": "fuel_type", "expected": "PETROL", "actual": null},
+      {"field": "color", "expected": "WHITE", "actual": null},
+      {"field": "engine_number", "expected": "EN234679", "actual": null},
+      {"field": "chassis_number", "expected": "CH234679", "actual": null},
+      {"field": "body_number", "expected": "BD234679", "actual": null},
+      {"field": "serial_number", "expected": "SR234679", "actual": null}
+    ]
+  },
+  "important": [
+    "Null actual values mean OCR was not executed, not that these fields were missing on a card.",
+    "Rendered-image contract tests use an explicitly named annotation recognizer double; they are not OCR accuracy measurements.",
+    "No incorrect accepted OCR values can be counted before actual OCR evaluation; this is not a measured zero false-acceptance rate.",
+    "Real-card templates, real-card accuracy, confidence calibration and production readiness remain blocked."
+  ]
+}

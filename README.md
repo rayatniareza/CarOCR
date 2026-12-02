@@ -1,104 +1,56 @@
-# Document AI OCR Microservice
+# Iranian Vehicle Registration Card OCR
 
-An offline production-ready **Document AI OCR Microservice** designed for extracting structured information from Iranian Vehicle Registration Cards (کارت خودرو) and extensible for future document types.
+Starter workspace for an OCR product that extracts structured data from the front and back of Iranian vehicle registration / identification cards.
 
-## Features
+## Project status
 
-- **100% Offline Capability**: Runs entirely within container boundaries using CPU-only versions of PyTorch / PaddlePaddle and PaddleOCR.
-- **Configurable Pipeline Stages**: Each pipeline stage (Preprocessing, Card Detection, Perspective Transform, Template Alignment, ROI Extraction, OCR, Parser, Validator, Correction) is fully modular, abstract, and replaceable.
-- **Robust Card Detection**: Gracefully handles mobile photographs, perspective distortion, rotation, lighting changes, background noise, and partial shadows with automatic contour & min-area rect fallback logic.
-- **Flexible Template Engine**: Defines fields with percentage-relative regions (no absolute pixel coordinates), making the pipeline resilient to image resizing or template swaps.
-- **OCR Correction Pipeline**: Utilizes RapidFuzz and custom mapping rules to handle common visual confusions (`0 <-> O`, `1 <-> I`, `5 <-> S`, `8 <-> B`) and Persian/Arabic character normalization.
-- **Structured JSON Output**: Standardized Pydantic models ensuring high API reliability.
-- **Structured Structured Logging**: Highly detailed logging including durations, metrics, resolution, confidence, but strictly omitting sensitive PII/document contents.
-- **Optional DebugMode**: Saves intermediate cropped, deskewed, thresholded, and ROI images for troubleshooting.
+**Local extraction prototype available.** See [`vehicle_ocr/README.md`](vehicle_ocr/README.md) for native Windows (PowerShell), macOS and Linux setup. Executable template/ROI extraction, normalization, validation and review policies are implemented for explicitly synthetic test layouts. Real Iranian card templates, real-card accuracy, confidence calibration and production readiness remain blocked. See [`docs/quality/VALIDATED-FIELD-EXTRACTION.md`](docs/quality/VALIDATED-FIELD-EXTRACTION.md) for the exact boundary and evaluation commands.
 
----
+The two supplied sample images were inspected to identify visible field labels. They are intentionally **not copied into this starter archive** because they contain personal and vehicle identifiers. Keep original samples in a restricted, access-controlled evaluation dataset outside Git.
 
-## Tech Stack
+## Quick start
 
-- **Python 3.12+**
-- **FastAPI**
-- **PaddleOCR**
-- **OpenCV**
-- **NumPy**
-- **Pydantic / Pydantic Settings**
-- **RapidFuzz**
-- **Docker**
+To run the local application, follow [`vehicle_ocr/README.md`](vehicle_ocr/README.md).
+The steps below describe the original discovery workflow, not application startup.
 
----
+1. Extract this archive into a new project directory.
+2. Open that directory in OpenCode.
+3. Start a new session and select `ocr-lead` (or use the configured default agent).
+4. Submit `tasks/001-discovery-and-architecture.md`.
+5. Review the discovery report and explicitly approve the proposed baseline before authorizing implementation.
 
-## Getting Started
+OpenCode discovers project agents in `.opencode/agents/` and skills in `.opencode/skills/`. See `docs/OPENCODE-SETUP.md`.
 
-### Local Development
+## Team
 
-1. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+- `ocr-lead` — primary orchestrator
+- `product-analyst` — product requirements and workflows
+- `ocr-specialist` — OCR engines, recognition and extraction
+- `computer-vision-engineer` — image quality, card localization and preprocessing
+- `solution-architect` — architecture, API and data model
+- `qa-security-reviewer` — evaluation, privacy, security and quality gates
 
-2. Run the FastAPI application:
-   ```bash
-   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-   ```
+## Important design principles
 
-3. Open standard OpenAPI docs at `http://localhost:8000/docs`.
+- Never silently guess or fabricate an OCR value.
+- Preserve raw OCR output alongside normalized values.
+- Every extracted field must carry provenance and confidence.
+- Separate recognition confidence from business-rule validation.
+- Treat front/back consistency checks as evidence, not proof of authenticity.
+- Require human review for uncertain or conflicting high-impact fields.
+- Do not treat a QR/barcode payload as trusted until its format and integrity are independently verified.
+- Do not log raw card images, national IDs, VINs, or full OCR payloads by default.
 
-### Docker (Offline Deploy)
+## Contents
 
-Run with:
-```bash
-docker compose up --build
-```
-This sets up a containerized instance of the service on `http://localhost:8000` mapped with automatic health/readiness checks and persistent debug log folder capability.
-
----
-
-## API Endpoints
-
-### 1. Root / Health
-- **GET `/`**: Index status.
-- **GET `/health`**: Returns detailed health metadata.
-- **GET `/ready`**: Verifies that the microservice backend components and PaddleOCR models are loaded and ready.
-
-### 2. Vehicle Card Extraction
-- **POST `/api/v1/documents/vehicle-card`**
-  - **Type**: `multipart/form-data`
-  - **Parameters**: `file=image.jpg`
-  - **Query parameters**: `debug=true` (saves intermediate visual debugging results to `/tmp/ocr_debug/`)
-
-#### Response JSON Example
-```json
-{
-  "success": true,
-  "documentType": "VehicleCard",
-  "overallConfidence": 0.94,
-  "processingTimeMs": 1640,
-  "fields": [
-    {
-      "name": "VIN",
-      "value": "IRAN1234567890ABC",
-      "confidence": 0.98,
-      "boundingBox": {
-        "x": 0,
-        "y": 0,
-        "width": 300,
-        "height": 50
-      },
-      "warnings": []
-    }
-  ],
-  "rawText": "VIN: IRAN1234567890ABC...",
-  "warnings": []
-}
-```
-
----
-
-## Testing
-
-Run unit, integration, and end-to-end tests:
-```bash
-python3 -m pytest -v
-```
-These tests utilize fully synthetic generator models representing various mock Iranian Vehicle Cards to verify correction, preprocessors, and multi-threaded reliability safely.
+- `AGENTS.md` — project-wide instructions
+- `opencode.json` — OpenCode project configuration
+- `.opencode/agents/` — agent team
+- `.opencode/skills/` — reusable specialist workflows
+- `docs/product/` — scope, field catalog, workflows
+- `docs/architecture/` — proposed pipeline, schema, API outline
+- `docs/quality/` — evaluation and test strategy
+- `docs/security/` — privacy and security baseline
+- `docs/research/` — technology evaluation notes
+- `docs/decisions/` — architecture decision records
+- `tasks/` — initial discovery task and later implementation gate

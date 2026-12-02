@@ -1,0 +1,961 @@
+{
+  "scope": "synthetic_only_not_real_card_accuracy",
+  "actualOcrExecuted": true,
+  "exactExtractionMisses": 33,
+  "byPrimaryCategory": {
+    "recognition_reading_order": 1,
+    "recognition_digit_confusion": 2,
+    "recognition_primary_omission": 2,
+    "recognition_digit_omission": 3,
+    "alignment_quality_gate": 11,
+    "recognition_glyph_confusion": 2,
+    "field_assignment_gate": 1,
+    "unsupported_template_gate": 11
+  },
+  "failures": [
+    {
+      "caseId": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "field": "type",
+      "side": "back",
+      "capture": "mixed_script",
+      "expected": "آزمایشی A",
+      "extracted": "A آزمایشی‎",
+      "accepted": null,
+      "status": "invalid",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "fail",
+      "scorable": true,
+      "reviewReasons": [
+        "directional_or_format_control",
+        "uncalibrated_field_requires_review",
+        "validation_failed",
+        "system_type_mismatch"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_reading_order",
+      "rootCause": "OCR serialized the Latin/Persian runs in a different order and added U+200E. The normalizer deliberately retains directional controls; no bidi-equivalence canonicalization exists. Vocabulary and compatibility checks consequently fail.",
+      "rawPrimary": "A آزمایشی‎",
+      "observedLabel": "TYPE",
+      "alternatives": [
+        {
+          "raw": "A آزمایشی‎",
+          "candidate": "A آزمایشی‎",
+          "validation": "fail"
+        },
+        {
+          "raw": "A آزمایشی‎",
+          "candidate": "A آزمایشی‎",
+          "validation": "fail"
+        }
+      ]
+    },
+    {
+      "caseId": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "field": "model_year",
+      "side": "back",
+      "capture": "mixed_script",
+      "expected": "1400",
+      "extracted": "1390",
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "pass",
+      "scorable": true,
+      "reviewReasons": [
+        "low_contrast_synthetic_roi",
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_digit_confusion",
+      "rootCause": "Primary OCR read Persian 1400 as 1390; digit normalization is faithful to OCR. Both years satisfy the demo range, so validation cannot detect the wrong plausible year. Secondary OCR is empty; review prevents acceptance.",
+      "rawPrimary": "۱۳۹۰",
+      "observedLabel": "YEAR",
+      "alternatives": [
+        {
+          "raw": "۱۳۹۰",
+          "candidate": "1390",
+          "validation": "pass"
+        },
+        {
+          "raw": "",
+          "candidate": null,
+          "validation": "indeterminate"
+        }
+      ]
+    },
+    {
+      "caseId": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "field": "capacity",
+      "side": "back",
+      "capture": "mixed_script",
+      "expected": "5",
+      "extracted": "fe)",
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "indeterminate",
+      "scorable": true,
+      "reviewReasons": [
+        "domain_rules_incomplete",
+        "low_contrast_synthetic_roi",
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_digit_confusion",
+      "rootCause": "The Arabic-Indic digit five was recognized as Latin fe) / fo) by generic mixed-language line profiles. No raw digit was available for normalization. Capacity semantics remain unconfigured.",
+      "rawPrimary": "fe)",
+      "observedLabel": "CAPACITY",
+      "alternatives": [
+        {
+          "raw": "fe)",
+          "candidate": "fe)",
+          "validation": "indeterminate"
+        },
+        {
+          "raw": "fo)",
+          "candidate": "fo)",
+          "validation": "indeterminate"
+        }
+      ]
+    },
+    {
+      "caseId": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "field": "fuel_type",
+      "side": "back",
+      "capture": "mixed_script",
+      "expected": "بنزین",
+      "extracted": null,
+      "accepted": null,
+      "status": "missing",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "indeterminate",
+      "scorable": true,
+      "reviewReasons": [
+        "no_text_observed_not_proof_of_absence",
+        "recognition_candidates_disagree"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_primary_omission",
+      "rootCause": "PSM 7 primary is empty; PSM 13 secondary correctly recognizes the reference. The conservative primary-selection policy retains the alternate but does not promote it into the summary or accept it.",
+      "rawPrimary": "",
+      "observedLabel": "FUEL",
+      "alternatives": [
+        {
+          "raw": "",
+          "candidate": null,
+          "validation": "indeterminate"
+        },
+        {
+          "raw": "بنزین",
+          "candidate": "بنزین",
+          "validation": "pass"
+        }
+      ]
+    },
+    {
+      "caseId": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "field": "color",
+      "side": "back",
+      "capture": "mixed_script",
+      "expected": "سفید",
+      "extracted": null,
+      "accepted": null,
+      "status": "missing",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "indeterminate",
+      "scorable": true,
+      "reviewReasons": [
+        "no_text_observed_not_proof_of_absence",
+        "recognition_candidates_disagree"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_primary_omission",
+      "rootCause": "Primary OCR is empty; secondary recognizes only one Persian letter. The field label is correct and ROI location matches annotation; no value is accepted.",
+      "rawPrimary": "",
+      "observedLabel": "COLOR",
+      "alternatives": [
+        {
+          "raw": "",
+          "candidate": null,
+          "validation": "indeterminate"
+        },
+        {
+          "raw": "ی",
+          "candidate": "ی",
+          "validation": "fail"
+        }
+      ]
+    },
+    {
+      "caseId": "front-clean",
+      "groupId": "synthetic-front-a",
+      "field": "plate",
+      "side": "front",
+      "capture": "clean",
+      "expected": "12 ب 345 67",
+      "extracted": "2ب 345 67",
+      "accepted": null,
+      "status": "invalid",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "fail",
+      "scorable": true,
+      "reviewReasons": [
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review",
+        "validation_failed"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_digit_omission",
+      "rootCause": "Primary OCR omits the leading Persian digit one and merges the next digit with the letter. Digit normalization preserves the recognized result; the four-component grammar fails. Secondary OCR is also wrong; no plate is accepted.",
+      "rawPrimary": "۲ب ۳۴۵ ۶۷",
+      "observedLabel": "PLATE",
+      "alternatives": [
+        {
+          "raw": "۲ب ۳۴۵ ۶۷",
+          "candidate": "2ب 345 67",
+          "validation": "fail"
+        },
+        {
+          "raw": "eV Y¥O ONY",
+          "candidate": "eV Y¥O ONY",
+          "validation": "fail"
+        }
+      ]
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "usage",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "PERSONAL",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "system",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "DEMO",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "type",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "TYPE-A",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "model_year",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "1400",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "capacity",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "5",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "fuel_type",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "PETROL",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "color",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "WHITE",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "engine_number",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "EN234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "chassis_number",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "CH234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "body_number",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "BD234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-low-quality",
+      "groupId": "synthetic-back-a",
+      "field": "serial_number",
+      "side": "back",
+      "capture": "low_quality",
+      "expected": "SR234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "alignment_quality_gate",
+      "rootCause": "The degraded synthetic image fails fiducial-based template alignment; no ROI recognition is attempted. This is safe quality/template abstention, not an OCR transcription error.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-ambiguous",
+      "groupId": "synthetic-back-a",
+      "field": "engine_number",
+      "side": "back",
+      "capture": "ambiguous",
+      "expected": "EN0O1I5S",
+      "extracted": "ENO0O115S",
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "indeterminate",
+      "scorable": true,
+      "reviewReasons": [
+        "domain_rules_incomplete",
+        "potentially_ambiguous_identifier_glyph",
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_glyph_confusion",
+      "rootCause": "OCR confuses/inserts O/0 and I/1 glyphs. Both strategies disagree with the reference and with each other. Normalization does not repair ambiguous identifiers; manufacturer rules are unavailable.",
+      "rawPrimary": "ENO0O115S",
+      "observedLabel": "ENGINE",
+      "alternatives": [
+        {
+          "raw": "ENO0O115S",
+          "candidate": "ENO0O115S",
+          "validation": "indeterminate"
+        },
+        {
+          "raw": "ENOONSS",
+          "candidate": "ENOONSS",
+          "validation": "indeterminate"
+        }
+      ]
+    },
+    {
+      "caseId": "back-swapped-label",
+      "groupId": "synthetic-back-a",
+      "field": "color",
+      "side": "back",
+      "capture": "wrong_label",
+      "expected": "WHITE",
+      "extracted": "WHITE",
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "uncertain",
+      "validationStatus": "pass",
+      "scorable": true,
+      "reviewReasons": [
+        "label_assignment_unconfirmed"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "field_assignment_gate",
+      "rootCause": "The value WHITE is read correctly, but the deliberately incorrect label WRONG fails the required COLOR label check. This is a safe assignment abstention, not a recognition or normalization error.",
+      "rawPrimary": "WHITE",
+      "observedLabel": "WRONG",
+      "alternatives": [
+        {
+          "raw": "WHITE",
+          "candidate": "WHITE",
+          "validation": "pass"
+        },
+        {
+          "raw": "WHITE",
+          "candidate": "WHITE",
+          "validation": "pass"
+        }
+      ]
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "usage",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "PERSONAL",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "system",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "DEMO",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "type",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "TYPE-A",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "model_year",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "1400",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "capacity",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "5",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "fuel_type",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "PETROL",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "color",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "WHITE",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "engine_number",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "EN234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "chassis_number",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "CH234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "body_number",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "BD234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "back-unsupported",
+      "groupId": "synthetic-back-a",
+      "field": "serial_number",
+      "side": "back",
+      "capture": "unsupported",
+      "expected": "SR234679",
+      "extracted": null,
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "not_attempted",
+      "validationStatus": "not_run",
+      "scorable": true,
+      "reviewReasons": [
+        "supported_template_or_field_unavailable"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "unsupported_template_gate",
+      "rootCause": "The deliberately changed template identification header does not match the registry. No ROI recognition is attempted; abstention is correct.",
+      "rawPrimary": null,
+      "observedLabel": null,
+      "alternatives": []
+    },
+    {
+      "caseId": "front-invalid",
+      "groupId": "synthetic-front-a",
+      "field": "vin",
+      "side": "front",
+      "capture": "invalid",
+      "expected": "ZZZAB23C4DE56789I",
+      "extracted": "ZZZAB23C4DE56789L",
+      "accepted": null,
+      "status": "uncertain",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "pass",
+      "scorable": true,
+      "reviewReasons": [
+        "potentially_ambiguous_identifier_glyph",
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_glyph_confusion",
+      "rootCause": "The printed forbidden I is recognized as lowercase l. Documented ASCII casing yields L, so the resulting wrong VIN passes structural syntax. This is a validation blind spot, not authoritative verification; review blocks acceptance.",
+      "rawPrimary": "ZZZAB23C4DE56789l",
+      "observedLabel": "VIN",
+      "alternatives": [
+        {
+          "raw": "ZZZAB23C4DE56789l",
+          "candidate": "ZZZAB23C4DE56789L",
+          "validation": "pass"
+        },
+        {
+          "raw": "ZZZRB23CADESCTED",
+          "candidate": "ZZZRB23CADESCTED",
+          "validation": "fail"
+        }
+      ]
+    },
+    {
+      "caseId": "front-invalid",
+      "groupId": "synthetic-front-a",
+      "field": "plate",
+      "side": "front",
+      "capture": "invalid",
+      "expected": "12 ب 345 67",
+      "extracted": "2ب 345 67",
+      "accepted": null,
+      "status": "invalid",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "fail",
+      "scorable": true,
+      "reviewReasons": [
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review",
+        "validation_failed"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_digit_omission",
+      "rootCause": "Primary OCR omits the leading Persian digit one and merges the next digit with the letter. Digit normalization preserves the recognized result; the four-component grammar fails. Secondary OCR is also wrong; no plate is accepted.",
+      "rawPrimary": "۲ب ۳۴۵ ۶۷",
+      "observedLabel": "PLATE",
+      "alternatives": [
+        {
+          "raw": "۲ب ۳۴۵ ۶۷",
+          "candidate": "2ب 345 67",
+          "validation": "fail"
+        },
+        {
+          "raw": "eV Y¥O ONY",
+          "candidate": "eV Y¥O ONY",
+          "validation": "fail"
+        }
+      ]
+    },
+    {
+      "caseId": "front-structurally-valid-other",
+      "groupId": "synthetic-front-a",
+      "field": "plate",
+      "side": "front",
+      "capture": "unverified_identifiers",
+      "expected": "12 ب 345 67",
+      "extracted": "2ب 345 67",
+      "accepted": null,
+      "status": "invalid",
+      "reviewStatus": "needs_review",
+      "assignmentStatus": "assigned",
+      "validationStatus": "fail",
+      "scorable": true,
+      "reviewReasons": [
+        "recognition_candidates_disagree",
+        "uncalibrated_field_requires_review",
+        "validation_failed"
+      ],
+      "incorrectAccepted": false,
+      "primaryCategory": "recognition_digit_omission",
+      "rootCause": "Primary OCR omits the leading Persian digit one and merges the next digit with the letter. Digit normalization preserves the recognized result; the four-component grammar fails. Secondary OCR is also wrong; no plate is accepted.",
+      "rawPrimary": "۲ب ۳۴۵ ۶۷",
+      "observedLabel": "PLATE",
+      "alternatives": [
+        {
+          "raw": "۲ب ۳۴۵ ۶۷",
+          "candidate": "2ب 345 67",
+          "validation": "fail"
+        },
+        {
+          "raw": "eV Y¥O ONY",
+          "candidate": "eV Y¥O ONY",
+          "validation": "fail"
+        }
+      ]
+    }
+  ],
+  "validationSideEffects": [
+    {
+      "caseId": "back-mixed",
+      "field": "system",
+      "recognizedCorrectly": true,
+      "issue": "Correct system text is marked invalid because the system/type compatibility failure, caused by the type reading-order mismatch, is propagated to both fields. This is a validation-status granularity defect, not incorrect system recognition."
+    }
+  ],
+  "normalizationAssessment": "No observed decimal-digit mapping or ASCII-casing implementation error. Mixed RTL/LTR serialization remains an unresolved canonical representation gap; ambiguous identifier characters were not repaired.",
+  "attributionLimits": "Based on native OCR candidates, observed labels, template geometry and configured rule evidence. No model/font ablation or tuning was performed."
+}

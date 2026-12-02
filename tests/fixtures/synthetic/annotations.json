@@ -1,0 +1,70 @@
+{
+  "datasetVersion": "synthetic-vehicle-fields/1",
+  "annotationGuideVersion": "synthetic-visible-text/1",
+  "scope": "synthetic_only_not_real_card_accuracy",
+  "split": "development",
+  "cases": [
+    {
+      "id": "back-clean",
+      "groupId": "synthetic-back-a",
+      "templateId": "synthetic-back-v1",
+      "side": "back",
+      "capture": "clean",
+      "fields": {
+        "usage": {"raw": "PERSONAL", "canonical": "PERSONAL"},
+        "system": {"raw": "DEMO", "canonical": "DEMO"},
+        "type": {"raw": "TYPE-A", "canonical": "TYPE-A"},
+        "model_year": {"raw": "1400", "canonical": "1400"},
+        "capacity": {"raw": "5", "canonical": "5"},
+        "fuel_type": {"raw": "PETROL", "canonical": "PETROL"},
+        "color": {"raw": "WHITE", "canonical": "WHITE"},
+        "engine_number": {"raw": "EN234679", "canonical": "EN234679"},
+        "chassis_number": {"raw": "CH234679", "canonical": "CH234679"},
+        "body_number": {"raw": "BD234679", "canonical": "BD234679"},
+        "serial_number": {"raw": "SR234679", "canonical": "SR234679"}
+      }
+    },
+    {
+      "id": "back-mixed",
+      "groupId": "synthetic-back-b",
+      "templateId": "synthetic-back-v1",
+      "side": "back",
+      "capture": "mixed_script",
+      "fields": {
+        "usage": {"raw": "سواری", "canonical": "سواری"},
+        "system": {"raw": "آزمایشی", "canonical": "آزمایشی"},
+        "type": {"raw": "آزمایشی A", "canonical": "آزمایشی A"},
+        "model_year": {"raw": "۱۴۰۰", "canonical": "1400"},
+        "capacity": {"raw": "٥", "canonical": "5"},
+        "fuel_type": {"raw": "بنزین", "canonical": "بنزین"},
+        "color": {"raw": "سفید", "canonical": "سفید"},
+        "engine_number": {"raw": "EN023467", "canonical": "EN023467"},
+        "chassis_number": {"raw": "CH023467", "canonical": "CH023467"},
+        "body_number": {"raw": "BD023467", "canonical": "BD023467"},
+        "serial_number": {"raw": "SR023467", "canonical": "SR023467"}
+      }
+    },
+    {
+      "id": "front-clean",
+      "groupId": "synthetic-front-a",
+      "templateId": "synthetic-front-v1",
+      "side": "front",
+      "capture": "clean",
+      "fields": {
+        "owner_name": {"raw": "SYNTHETIC PERSON", "canonical": "SYNTHETIC PERSON"},
+        "national_id": {"raw": "0000000019", "canonical": "0000000019"},
+        "vin": {"raw": "ZZZAB23C4DE567892", "canonical": "ZZZAB23C4DE567892"},
+        "plate": {"raw": "۱۲ ب ۳۴۵ ۶۷", "canonical": "12 ب 345 67"}
+      }
+    },
+    {"id": "back-rotated", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "rotate90"},
+    {"id": "back-perspective", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "perspective"},
+    {"id": "back-low-quality", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "low_quality"},
+    {"id": "back-missing", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "missing", "overrides": {"serial_number": {"raw": "", "canonical": null}}},
+    {"id": "back-ambiguous", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "ambiguous", "overrides": {"engine_number": {"raw": "EN0O1I5S", "canonical": "EN0O1I5S"}}},
+    {"id": "back-swapped-label", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "wrong_label"},
+    {"id": "back-unsupported", "base": "back-clean", "groupId": "synthetic-back-a", "capture": "unsupported"},
+    {"id": "front-invalid", "base": "front-clean", "groupId": "synthetic-front-a", "capture": "invalid", "overrides": {"national_id": {"raw": "0000000018", "canonical": "0000000018"}, "vin": {"raw": "ZZZAB23C4DE56789I", "canonical": "ZZZAB23C4DE56789I"}}},
+    {"id": "front-structurally-valid-other", "base": "front-clean", "groupId": "synthetic-front-a", "capture": "unverified_identifiers", "overrides": {"national_id": {"raw": "0000000027", "canonical": "0000000027"}, "vin": {"raw": "ZZZAB23C4DE567893", "canonical": "ZZZAB23C4DE567893"}}}
+  ]
+}

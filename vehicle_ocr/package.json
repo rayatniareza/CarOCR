@@ -1,0 +1,7 @@
+{
+  "name": "vehicle-ocr-local-docs",
+  "private": true,
+  "dependencies": {
+    "swagger-ui-dist": "5.17.14"
+  }
+}
