@@ -1,0 +1,36 @@
+{
+  "version": "localization-audit/1",
+  "status": "unregistered",
+  "sourceSize": [
+    2400,
+    1800
+  ],
+  "exifOrientation": 1,
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "fields": {},
+  "realCardAccuracy": null,
+  "acceptedFields": {},
+  "businessAcceptance": "not_performed",
+  "reason": "multiple_card_sized_components",
+  "seconds": 0.34473030001390725,
+  "debugStages": {
+    "01-original.png": "produced",
+    "02-card-boundary.png": "unavailable_marked_passthrough",
+    "03-perspective-corrected.png": "unavailable_marked_passthrough",
+    "04-orientation-corrected.png": "unavailable_marked_passthrough",
+    "05-template-aligned.png": "unavailable_marked_passthrough",
+    "06-field-roi-overlay.png": "unavailable_marked_passthrough"
+  }
+}

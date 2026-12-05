@@ -1,0 +1,954 @@
+{
+  "version": "localization-audit/1",
+  "status": "localized",
+  "sourceSize": [
+    1700,
+    2200
+  ],
+  "exifOrientation": 1,
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "exifCorrectedToPerspectivePlane": [
+      1.0007843137254901,
+      1.7778383713763974e-17,
+      -278.6666666666667,
+      -8.064944446917255e-18,
+      1.0008340283569641,
+      -198.16513761467888,
+      2.965387924021286e-20,
+      1.4827676158268537e-20
+    ],
+    "planeToOriented": [
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1199,
+      0,
+      0
+    ],
+    "orientedToTemplate": [
+      0.9999999999999998,
+      4.336808689942018e-19,
+      -3.1999999999999957,
+      -3.5320363516062404e-18,
+      0.9987314358604157,
+      2.8571428571428603,
+      -1.3941858850325143e-19,
+      5.846704203431323e-37
+    ],
+    "originalToTemplate": [
+      -8.59385787133817e-18,
+      1.000834028356964,
+      -201.36513761467882,
+      -0.9995147546336395,
+      -3.492617381057684e-18,
+      1478.6492945802172,
+      2.965387924021286e-20,
+      -1.247071914012825e-19
+    ],
+    "templateToOriginal": [
+      1.80842581585606e-16,
+      -1.000485480943739,
+      1479.3671506352089,
+      0.9991666666666669,
+      -2.621687058489718e-18,
+      201.1973333333333,
+      1.2460326874178146e-19,
+      2.966827563349192e-20
+    ]
+  },
+  "fields": {
+    "usage": {
+      "box": [
+        576,
+        240,
+        1504,
+        300
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.2,
+        0.94,
+        0.25
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1239.2506352087116,
+          776.7173333333334
+        ],
+        [
+          1239.2506352087116,
+          1703.9439999999997
+        ],
+        [
+          1179.2215063520873,
+          1703.9439999999997
+        ],
+        [
+          1179.2215063520873,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "system": {
+      "box": [
+        576,
+        317,
+        1504,
+        377
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.264,
+        0.94,
+        0.314
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1162.2132531760437,
+          776.7173333333334
+        ],
+        [
+          1162.2132531760437,
+          1703.9439999999997
+        ],
+        [
+          1102.1841243194194,
+          1703.9439999999997
+        ],
+        [
+          1102.1841243194194,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "type": {
+      "box": [
+        576,
+        394,
+        1504,
+        454
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.328,
+        0.94,
+        0.378
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1085.1758711433758,
+          776.7173333333334
+        ],
+        [
+          1085.1758711433758,
+          1703.9439999999997
+        ],
+        [
+          1025.1467422867515,
+          1703.9439999999997
+        ],
+        [
+          1025.1467422867515,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "model_year": {
+      "box": [
+        576,
+        470,
+        1504,
+        530
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.392,
+        0.94,
+        0.442
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1009.1389745916517,
+          776.7173333333334
+        ],
+        [
+          1009.1389745916516,
+          1703.9439999999997
+        ],
+        [
+          949.1098457350273,
+          1703.9439999999997
+        ],
+        [
+          949.1098457350274,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "capacity": {
+      "box": [
+        576,
+        547,
+        1504,
+        607
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.456,
+        0.94,
+        0.506
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          932.1015925589838,
+          776.7173333333334
+        ],
+        [
+          932.1015925589837,
+          1703.9439999999997
+        ],
+        [
+          872.0724637023594,
+          1703.9439999999997
+        ],
+        [
+          872.0724637023595,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "fuel_type": {
+      "box": [
+        576,
+        624,
+        1504,
+        684
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.52,
+        0.94,
+        0.57
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          855.064210526316,
+          776.7173333333334
+        ],
+        [
+          855.0642105263158,
+          1703.9439999999997
+        ],
+        [
+          795.0350816696914,
+          1703.9439999999997
+        ],
+        [
+          795.0350816696915,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "color": {
+      "box": [
+        576,
+        701,
+        1504,
+        761
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.584,
+        0.94,
+        0.634
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          778.026828493648,
+          776.7173333333334
+        ],
+        [
+          778.0268284936479,
+          1703.9439999999997
+        ],
+        [
+          717.9976996370236,
+          1703.9439999999997
+        ],
+        [
+          717.9976996370236,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "engine_number": {
+      "box": [
+        576,
+        778,
+        1504,
+        838
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.648,
+        0.94,
+        0.698
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          700.9894464609802,
+          776.7173333333334
+        ],
+        [
+          700.9894464609802,
+          1703.9439999999997
+        ],
+        [
+          640.9603176043557,
+          1703.9439999999997
+        ],
+        [
+          640.9603176043557,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "chassis_number": {
+      "box": [
+        576,
+        854,
+        1504,
+        914
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.712,
+        0.94,
+        0.762
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          624.9525499092559,
+          776.7173333333334
+        ],
+        [
+          624.9525499092559,
+          1703.9439999999997
+        ],
+        [
+          564.9234210526316,
+          1703.9439999999997
+        ],
+        [
+          564.9234210526316,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "body_number": {
+      "box": [
+        576,
+        931,
+        1504,
+        991
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.776,
+        0.94,
+        0.826
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          547.915167876588,
+          776.7173333333334
+        ],
+        [
+          547.915167876588,
+          1703.9439999999997
+        ],
+        [
+          487.88603901996373,
+          1703.9439999999997
+        ],
+        [
+          487.88603901996373,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "serial_number": {
+      "box": [
+        576,
+        1008,
+        1504,
+        1068
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.84,
+        0.94,
+        0.89
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          470.87778584392015,
+          776.7173333333334
+        ],
+        [
+          470.87778584392015,
+          1703.9439999999997
+        ],
+        [
+          410.84865698729584,
+          1703.9439999999997
+        ],
+        [
+          410.8486569872957,
+          776.7173333333334
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    }
+  },
+  "realCardAccuracy": null,
+  "acceptedFields": {},
+  "businessAcceptance": "not_performed",
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "uniform-border-components-convex-quad",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.5148563218390805,
+    "scope": "contrast_separated_complete_quadrilaterals"
+  },
+  "originalCorners": [
+    [
+      278.44827586206895,
+      198.0
+    ],
+    [
+      1476.5086206896551,
+      198.0
+    ],
+    [
+      1476.5086206896551,
+      1796.6666666666667
+    ],
+    [
+      278.44827586206895,
+      1796.6666666666667
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 90,
+    "method": "registered-synthetic-landmark-direction",
+    "status": "established"
+  },
+  "template": {
+    "status": "matched",
+    "id": "synthetic-back-v1",
+    "version": "2",
+    "kind": "synthetic",
+    "detectedSide": "back",
+    "registryDigest": "8a771ebce7b3dc20434e9befcafd8534636bf245ea9897c25af418f60bfd1862",
+    "transform": {
+      "version": "projective-landmarks/2",
+      "inputFrame": "canonical_image_pixels",
+      "outputFrame": "template_pixels",
+      "forward": [
+        0.9999999999999998,
+        4.336808689942018e-19,
+        -3.1999999999999957,
+        -3.5320363516062404e-18,
+        0.9987314358604157,
+        2.8571428571428603,
+        -1.3941858850325143e-19,
+        5.846704203431323e-37
+      ],
+      "inverse": [
+        0.9999999999999999,
+        -1.1071476145846437e-20,
+        3.2000000000000055,
+        -3.557487429117913e-19,
+        1.0012701754385966,
+        -2.8607719298245633,
+        -3.685810422745185e-20,
+        -2.562841700427416e-22
+      ],
+      "sourceLandmarks": [
+        [
+          43.2,
+          27.177333333333333
+        ],
+        [
+          1563.2,
+          27.177333333333333
+        ],
+        [
+          1563.2,
+          1168.6253333333334
+        ],
+        [
+          43.2,
+          1168.6253333333334
+        ]
+      ],
+      "templateLandmarks": [
+        [
+          40.0,
+          30.0
+        ],
+        [
+          1560.0,
+          30.0
+        ],
+        [
+          1560.0,
+          1170.0
+        ],
+        [
+          40.0,
+          1170.0
+        ]
+      ],
+      "sourcePolygon": [
+        [
+          3.2000000000000055,
+          -2.8607719298245633
+        ],
+        [
+          1602.2,
+          -2.860771929824564
+        ],
+        [
+          1602.2,
+          1197.6621684210531
+        ],
+        [
+          3.2000000000000055,
+          1197.662168421053
+        ]
+      ]
+    },
+    "alignmentRecognition": {
+      "engine": "tesseract",
+      "engineVersion": "tesseract v5.4.0.20240606\r",
+      "modelVersion": {
+        "fas": "0b3b15e9ccbe435825187fa7a2bb227f555dd37cf85126c6cf459ca4a69b929f",
+        "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      },
+      "languages": [
+        "fas",
+        "eng"
+      ],
+      "settings": {
+        "oem": 1,
+        "psm": 11,
+        "whitelist": null,
+        "identifier": false
+      },
+      "rawScoreScale": "0–100 engine score; not calibrated",
+      "rawTsv": "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\r\n1\t1\t0\t0\t0\t0\t0\t0\t1600\t1200\t-1\t\r\n2\t1\t1\t0\t0\t0\t329\t85\t313\t40\t-1\t\r\n3\t1\t1\t1\t0\t0\t329\t85\t313\t40\t-1\t\r\n4\t1\t1\t1\t1\t0\t329\t85\t313\t40\t-1\t\r\n5\t1\t1\t1\t1\t1\t329\t85\t313\t40\t30.994637\tSYNBACKV\r\n5\t1\t1\t1\t1\t2\t614\t81\t32\t61\t30.994637\t1\r\n2\t1\t2\t0\t0\t0\t586\t251\t201\t27\t-1\t\r\n3\t1\t2\t1\t0\t0\t586\t251\t201\t27\t-1\t\r\n4\t1\t2\t1\t1\t0\t586\t251\t201\t27\t-1\t\r\n5\t1\t2\t1\t1\t1\t586\t251\t201\t27\t96.689629\tPERSONAL\r\n2\t1\t3\t0\t0\t0\t106\t251\t127\t27\t-1\t\r\n3\t1\t3\t1\t0\t0\t106\t251\t127\t27\t-1\t\r\n4\t1\t3\t1\t1\t0\t106\t251\t127\t27\t-1\t\r\n5\t1\t3\t1\t1\t1\t106\t251\t127\t27\t96.645981\tUSAGE\r\n2\t1\t4\t0\t0\t0\t586\t328\t109\t27\t-1\t\r\n3\t1\t4\t1\t0\t0\t586\t328\t109\t27\t-1\t\r\n4\t1\t4\t1\t1\t0\t586\t328\t109\t27\t-1\t\r\n5\t1\t4\t1\t1\t1\t586\t328\t109\t27\t96.255348\tDEMO\r\n2\t1\t5\t0\t0\t0\t105\t328\t150\t27\t-1\t\r\n3\t1\t5\t1\t0\t0\t105\t328\t150\t27\t-1\t\r\n4\t1\t5\t1\t1\t0\t105\t328\t150\t27\t-1\t\r\n5\t1\t5\t1\t1\t1\t105\t328\t150\t27\t96.671242\tSYSTEM\r\n2\t1\t6\t0\t0\t0\t584\t405\t136\t27\t-1\t\r\n3\t1\t6\t1\t0\t0\t584\t405\t136\t27\t-1\t\r\n4\t1\t6\t1\t1\t0\t584\t405\t136\t27\t-1\t\r\n5\t1\t6\t1\t1\t1\t584\t405\t136\t27\t91.809929\tTYPE-A\r\n2\t1\t7\t0\t0\t0\t104\t405\t95\t27\t-1\t\r\n3\t1\t7\t1\t0\t0\t104\t405\t95\t27\t-1\t\r\n4\t1\t7\t1\t1\t0\t104\t405\t95\t27\t-1\t\r\n5\t1\t7\t1\t1\t1\t104\t405\t95\t27\t96.586067\tTYPE\r\n2\t1\t8\t0\t0\t0\t587\t481\t79\t27\t-1\t\r\n3\t1\t8\t1\t0\t0\t587\t481\t79\t27\t-1\t\r\n4\t1\t8\t1\t1\t0\t587\t481\t79\t27\t-1\t\r\n5\t1\t8\t1\t1\t1\t587\t481\t79\t27\t96.583916\t1400\r\n2\t1\t9\t0\t0\t0\t103\t481\t102\t27\t-1\t\r\n3\t1\t9\t1\t0\t0\t103\t481\t102\t27\t-1\t\r\n4\t1\t9\t1\t1\t0\t103\t481\t102\t27\t-1\t\r\n5\t1\t9\t1\t1\t1\t103\t481\t102\t27\t96.715912\tYEAR\r\n2\t1\t10\t0\t0\t0\t585\t558\t18\t27\t-1\t\r\n3\t1\t10\t1\t0\t0\t585\t558\t18\t27\t-1\t\r\n4\t1\t10\t1\t1\t0\t585\t558\t18\t27\t-1\t\r\n5\t1\t10\t1\t1\t1\t585\t558\t18\t27\t96.841446\t5\r\n2\t1\t11\t0\t0\t0\t105\t558\t186\t27\t-1\t\r\n3\t1\t11\t1\t0\t0\t105\t558\t186\t27\t-1\t\r\n4\t1\t11\t1\t1\t0\t105\t558\t186\t27\t-1\t\r\n5\t1\t11\t1\t1\t1\t105\t558\t186\t27\t96.016556\tCAPACITY\r\n2\t1\t12\t0\t0\t0\t586\t635\t147\t27\t-1\t\r\n3\t1\t12\t1\t0\t0\t586\t635\t147\t27\t-1\t\r\n4\t1\t12\t1\t1\t0\t586\t635\t147\t27\t-1\t\r\n5\t1\t12\t1\t1\t1\t586\t635\t147\t27\t96.184029\tPETROL\r\n2\t1\t13\t0\t0\t0\t106\t635\t92\t27\t-1\t\r\n3\t1\t13\t1\t0\t0\t106\t635\t92\t27\t-1\t\r\n4\t1\t13\t1\t1\t0\t106\t635\t92\t27\t-1\t\r\n5\t1\t13\t1\t1\t1\t106\t635\t92\t27\t96.414055\tFUEL\r\n2\t1\t14\t0\t0\t0\t584\t712\t120\t27\t-1\t\r\n3\t1\t14\t1\t0\t0\t584\t712\t120\t27\t-1\t\r\n4\t1\t14\t1\t1\t0\t584\t712\t120\t27\t-1\t\r\n5\t1\t14\t1\t1\t1\t584\t712\t120\t27\t96.315155\tWHITE\r\n2\t1\t15\t0\t0\t0\t105\t712\t133\t27\t-1\t\r\n3\t1\t15\t1\t0\t0\t105\t712\t133\t27\t-1\t\r\n4\t1\t15\t1\t1\t0\t105\t712\t133\t27\t-1\t\r\n5\t1\t15\t1\t1\t1\t105\t712\t133\t27\t96.185501\tCOLOR\r\n2\t1\t16\t0\t0\t0\t586\t789\t174\t27\t-1\t\r\n3\t1\t16\t1\t0\t0\t586\t789\t174\t27\t-1\t\r\n4\t1\t16\t1\t1\t0\t586\t789\t174\t27\t-1\t\r\n5\t1\t16\t1\t1\t1\t586\t789\t174\t27\t91.953781\tEN234679\r\n2\t1\t17\t0\t0\t0\t106\t789\t140\t27\t-1\t\r\n3\t1\t17\t1\t0\t0\t106\t789\t140\t27\t-1\t\r\n4\t1\t17\t1\t1\t0\t106\t789\t140\t27\t-1\t\r\n5\t1\t17\t1\t1\t1\t106\t789\t140\t27\t96.279282\tENGINE\r\n2\t1\t18\t0\t0\t0\t585\t865\t177\t27\t-1\t\r\n3\t1\t18\t1\t0\t0\t585\t865\t177\t27\t-1\t\r\n4\t1\t18\t1\t1\t0\t585\t865\t177\t27\t-1\t\r\n5\t1\t18\t1\t1\t1\t585\t865\t177\t27\t91.446602\tCH234679\r\n2\t1\t19\t0\t0\t0\t105\t865\t161\t27\t-1\t\r\n3\t1\t19\t1\t0\t0\t105\t865\t161\t27\t-1\t\r\n4\t1\t19\t1\t1\t0\t105\t865\t161\t27\t-1\t\r\n5\t1\t19\t1\t1\t1\t105\t865\t161\t27\t96.365334\tCHASSIS\r\n2\t1\t20\t0\t0\t0\t586\t942\t174\t27\t-1\t\r\n3\t1\t20\t1\t0\t0\t586\t942\t174\t27\t-1\t\r\n4\t1\t20\t1\t1\t0\t586\t942\t174\t27\t-1\t\r\n5\t1\t20\t1\t1\t1\t586\t942\t174\t27\t92.295364\tBD234679\r\n2\t1\t21\t0\t0\t0\t106\t942\t104\t27\t-1\t\r\n3\t1\t21\t1\t0\t0\t106\t942\t104\t27\t-1\t\r\n4\t1\t21\t1\t1\t0\t106\t942\t104\t27\t-1\t\r\n5\t1\t21\t1\t1\t1\t106\t942\t104\t27\t96.630188\tBODY\r\n2\t1\t22\t0\t0\t0\t585\t1019\t175\t27\t-1\t\r\n3\t1\t22\t1\t0\t0\t585\t1019\t175\t27\t-1\t\r\n4\t1\t22\t1\t1\t0\t585\t1019\t175\t27\t-1\t\r\n5\t1\t22\t1\t1\t1\t585\t1019\t175\t27\t90.906067\tSR234679\r\n2\t1\t23\t0\t0\t0\t105\t1019\t131\t27\t-1\t\r\n3\t1\t23\t1\t0\t0\t105\t1019\t131\t27\t-1\t\r\n4\t1\t23\t1\t1\t0\t105\t1019\t131\t27\t-1\t\r\n5\t1\t23\t1\t1\t1\t105\t1019\t131\t27\t96.831245\tSERIAL\r\n2\t1\t24\t0\t0\t0\t328\t1112\t296\t19\t-1\t\r\n3\t1\t24\t1\t0\t0\t328\t1112\t296\t19\t-1\t\r\n4\t1\t24\t1\t1\t0\t328\t1112\t296\t19\t-1\t\r\n5\t1\t24\t1\t1\t1\t328\t1112\t145\t19\t96.521576\tSYNTHETIC\r\n5\t1\t24\t1\t1\t2\t482\t1112\t65\t19\t96.288635\tTEST\r\n5\t1\t24\t1\t1\t3\t555\t1112\t69\t19\t96.776459\tONLY\r\n",
+      "rawText": "SYNBACKV 1\nPERSONAL\nUSAGE\nDEMO\nSYSTEM\nTYPE-A\nTYPE\n1400\nYEAR\n5\nCAPACITY\nPETROL\nFUEL\nWHITE\nCOLOR\nEN234679\nENGINE\nCH234679\nCHASSIS\nBD234679\nBODY\nSR234679\nSERIAL\nSYNTHETIC TEST ONLY",
+      "tokens": [
+        {
+          "text": "SYNBACKV",
+          "box": [
+            329,
+            85,
+            313,
+            40
+          ],
+          "rawScore": 30.994637,
+          "lineId": "1:1:1:1"
+        },
+        {
+          "text": "1",
+          "box": [
+            614,
+            81,
+            32,
+            61
+          ],
+          "rawScore": 30.994637,
+          "lineId": "1:1:1:1"
+        },
+        {
+          "text": "PERSONAL",
+          "box": [
+            586,
+            251,
+            201,
+            27
+          ],
+          "rawScore": 96.689629,
+          "lineId": "1:2:1:1"
+        },
+        {
+          "text": "USAGE",
+          "box": [
+            106,
+            251,
+            127,
+            27
+          ],
+          "rawScore": 96.645981,
+          "lineId": "1:3:1:1"
+        },
+        {
+          "text": "DEMO",
+          "box": [
+            586,
+            328,
+            109,
+            27
+          ],
+          "rawScore": 96.255348,
+          "lineId": "1:4:1:1"
+        },
+        {
+          "text": "SYSTEM",
+          "box": [
+            105,
+            328,
+            150,
+            27
+          ],
+          "rawScore": 96.671242,
+          "lineId": "1:5:1:1"
+        },
+        {
+          "text": "TYPE-A",
+          "box": [
+            584,
+            405,
+            136,
+            27
+          ],
+          "rawScore": 91.809929,
+          "lineId": "1:6:1:1"
+        },
+        {
+          "text": "TYPE",
+          "box": [
+            104,
+            405,
+            95,
+            27
+          ],
+          "rawScore": 96.586067,
+          "lineId": "1:7:1:1"
+        },
+        {
+          "text": "1400",
+          "box": [
+            587,
+            481,
+            79,
+            27
+          ],
+          "rawScore": 96.583916,
+          "lineId": "1:8:1:1"
+        },
+        {
+          "text": "YEAR",
+          "box": [
+            103,
+            481,
+            102,
+            27
+          ],
+          "rawScore": 96.715912,
+          "lineId": "1:9:1:1"
+        },
+        {
+          "text": "5",
+          "box": [
+            585,
+            558,
+            18,
+            27
+          ],
+          "rawScore": 96.841446,
+          "lineId": "1:10:1:1"
+        },
+        {
+          "text": "CAPACITY",
+          "box": [
+            105,
+            558,
+            186,
+            27
+          ],
+          "rawScore": 96.016556,
+          "lineId": "1:11:1:1"
+        },
+        {
+          "text": "PETROL",
+          "box": [
+            586,
+            635,
+            147,
+            27
+          ],
+          "rawScore": 96.184029,
+          "lineId": "1:12:1:1"
+        },
+        {
+          "text": "FUEL",
+          "box": [
+            106,
+            635,
+            92,
+            27
+          ],
+          "rawScore": 96.414055,
+          "lineId": "1:13:1:1"
+        },
+        {
+          "text": "WHITE",
+          "box": [
+            584,
+            712,
+            120,
+            27
+          ],
+          "rawScore": 96.315155,
+          "lineId": "1:14:1:1"
+        },
+        {
+          "text": "COLOR",
+          "box": [
+            105,
+            712,
+            133,
+            27
+          ],
+          "rawScore": 96.185501,
+          "lineId": "1:15:1:1"
+        },
+        {
+          "text": "EN234679",
+          "box": [
+            586,
+            789,
+            174,
+            27
+          ],
+          "rawScore": 91.953781,
+          "lineId": "1:16:1:1"
+        },
+        {
+          "text": "ENGINE",
+          "box": [
+            106,
+            789,
+            140,
+            27
+          ],
+          "rawScore": 96.279282,
+          "lineId": "1:17:1:1"
+        },
+        {
+          "text": "CH234679",
+          "box": [
+            585,
+            865,
+            177,
+            27
+          ],
+          "rawScore": 91.446602,
+          "lineId": "1:18:1:1"
+        },
+        {
+          "text": "CHASSIS",
+          "box": [
+            105,
+            865,
+            161,
+            27
+          ],
+          "rawScore": 96.365334,
+          "lineId": "1:19:1:1"
+        },
+        {
+          "text": "BD234679",
+          "box": [
+            586,
+            942,
+            174,
+            27
+          ],
+          "rawScore": 92.295364,
+          "lineId": "1:20:1:1"
+        },
+        {
+          "text": "BODY",
+          "box": [
+            106,
+            942,
+            104,
+            27
+          ],
+          "rawScore": 96.630188,
+          "lineId": "1:21:1:1"
+        },
+        {
+          "text": "SR234679",
+          "box": [
+            585,
+            1019,
+            175,
+            27
+          ],
+          "rawScore": 90.906067,
+          "lineId": "1:22:1:1"
+        },
+        {
+          "text": "SERIAL",
+          "box": [
+            105,
+            1019,
+            131,
+            27
+          ],
+          "rawScore": 96.831245,
+          "lineId": "1:23:1:1"
+        },
+        {
+          "text": "SYNTHETIC",
+          "box": [
+            328,
+            1112,
+            145,
+            19
+          ],
+          "rawScore": 96.521576,
+          "lineId": "1:24:1:1"
+        },
+        {
+          "text": "TEST",
+          "box": [
+            482,
+            1112,
+            65,
+            19
+          ],
+          "rawScore": 96.288635,
+          "lineId": "1:24:1:1"
+        },
+        {
+          "text": "ONLY",
+          "box": [
+            555,
+            1112,
+            69,
+            19
+          ],
+          "rawScore": 96.776459,
+          "lineId": "1:24:1:1"
+        }
+      ],
+      "calibratedConfidence": null,
+      "identificationAnchors": []
+    },
+    "calibratedConfidence": null
+  },
+  "templateSize": [
+    1600,
+    1200
+  ],
+  "detectedSide": "back",
+  "registrationScope": "registered_template",
+  "seconds": 3.467255000025034,
+  "debugStages": {
+    "01-original.png": "produced",
+    "02-card-boundary.png": "produced",
+    "03-perspective-corrected.png": "produced",
+    "04-orientation-corrected.png": "produced",
+    "05-template-aligned.png": "produced",
+    "06-field-roi-overlay.png": "produced"
+  }
+}

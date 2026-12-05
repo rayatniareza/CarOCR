@@ -1,0 +1,725 @@
+{
+  "schemaVersion": "template-registry/1",
+  "templates": [
+    {
+      "id": "synthetic-back-v1",
+      "version": "2",
+      "kind": "synthetic",
+      "source": "Recognition configuration v2 for unchanged synthetic v1 layout; not an official Iranian template",
+      "side": "back",
+      "size": [
+        1600,
+        1200
+      ],
+      "alignment": {
+        "kind": "color_fiducials",
+        "landmarks": [
+          {
+            "point": [
+              0.025,
+              0.025
+            ],
+            "color": [
+              220,
+              30,
+              30
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.025
+            ],
+            "color": [
+              20,
+              180,
+              40
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.975
+            ],
+            "color": [
+              30,
+              70,
+              220
+            ]
+          },
+          {
+            "point": [
+              0.025,
+              0.975
+            ],
+            "color": [
+              190,
+              30,
+              190
+            ]
+          }
+        ]
+      },
+      "anchors": [
+        {
+          "text": "SYNBACKV1",
+          "region": [
+            0.2,
+            0.06,
+            0.8,
+            0.14
+          ]
+        }
+      ],
+      "fields": {
+        "usage": {
+          "label": "USAGE",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.2,
+            0.32,
+            0.25
+          ],
+          "region": [
+            0.36,
+            0.2,
+            0.94,
+            0.25
+          ]
+        },
+        "system": {
+          "label": "SYSTEM",
+          "profile": "mixed",
+          "bidiPolicy": "rtl_phrase_latin_suffix",
+          "labelRegion": [
+            0.06,
+            0.264,
+            0.32,
+            0.314
+          ],
+          "region": [
+            0.36,
+            0.264,
+            0.94,
+            0.314
+          ]
+        },
+        "type": {
+          "label": "TYPE",
+          "profile": "mixed",
+          "bidiPolicy": "rtl_phrase_latin_suffix",
+          "labelRegion": [
+            0.06,
+            0.328,
+            0.32,
+            0.378
+          ],
+          "region": [
+            0.36,
+            0.328,
+            0.94,
+            0.378
+          ]
+        },
+        "model_year": {
+          "label": "YEAR",
+          "profile": "digits",
+          "labelRegion": [
+            0.06,
+            0.392,
+            0.32,
+            0.442
+          ],
+          "region": [
+            0.36,
+            0.392,
+            0.94,
+            0.442
+          ]
+        },
+        "capacity": {
+          "label": "CAPACITY",
+          "profile": "digits",
+          "labelRegion": [
+            0.06,
+            0.456,
+            0.32,
+            0.506
+          ],
+          "region": [
+            0.36,
+            0.456,
+            0.94,
+            0.506
+          ]
+        },
+        "fuel_type": {
+          "label": "FUEL",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.52,
+            0.32,
+            0.57
+          ],
+          "region": [
+            0.36,
+            0.52,
+            0.94,
+            0.57
+          ]
+        },
+        "color": {
+          "label": "COLOR",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.584,
+            0.32,
+            0.634
+          ],
+          "region": [
+            0.36,
+            0.584,
+            0.94,
+            0.634
+          ]
+        },
+        "engine_number": {
+          "label": "ENGINE",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.648,
+            0.32,
+            0.698
+          ],
+          "region": [
+            0.36,
+            0.648,
+            0.94,
+            0.698
+          ]
+        },
+        "chassis_number": {
+          "label": "CHASSIS",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.712,
+            0.32,
+            0.762
+          ],
+          "region": [
+            0.36,
+            0.712,
+            0.94,
+            0.762
+          ]
+        },
+        "body_number": {
+          "label": "BODY",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.776,
+            0.32,
+            0.826
+          ],
+          "region": [
+            0.36,
+            0.776,
+            0.94,
+            0.826
+          ]
+        },
+        "serial_number": {
+          "label": "SERIAL",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.84,
+            0.32,
+            0.89
+          ],
+          "region": [
+            0.36,
+            0.84,
+            0.94,
+            0.89
+          ]
+        }
+      },
+      "validation": {
+        "source": "Unchanged synthetic demo dictionary/rules; not an official vocabulary",
+        "year": {
+          "calendar": "solar_hijri_demo",
+          "min": 1300,
+          "max": 1450
+        },
+        "vocabularies": {
+          "usage": [
+            "PERSONAL",
+            "سواری"
+          ],
+          "system": [
+            "DEMO",
+            "آزمایشی"
+          ],
+          "type": [
+            "TYPE-A",
+            "آزمایشی A"
+          ],
+          "fuel_type": [
+            "PETROL",
+            "بنزین"
+          ],
+          "color": [
+            "WHITE",
+            "سفید"
+          ]
+        },
+        "systemTypeCompatibility": {
+          "DEMO": [
+            "TYPE-A"
+          ],
+          "آزمایشی": [
+            "آزمایشی A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "synthetic-front-v1",
+      "version": "2",
+      "kind": "synthetic",
+      "source": "Recognition configuration v2 for unchanged synthetic v1 layout; not an official Iranian template",
+      "side": "front",
+      "size": [
+        1600,
+        1200
+      ],
+      "alignment": {
+        "kind": "color_fiducials",
+        "landmarks": [
+          {
+            "point": [
+              0.025,
+              0.025
+            ],
+            "color": [
+              220,
+              30,
+              30
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.025
+            ],
+            "color": [
+              20,
+              180,
+              40
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.975
+            ],
+            "color": [
+              30,
+              70,
+              220
+            ]
+          },
+          {
+            "point": [
+              0.025,
+              0.975
+            ],
+            "color": [
+              190,
+              30,
+              190
+            ]
+          }
+        ]
+      },
+      "anchors": [
+        {
+          "text": "SYNFRONTV1",
+          "region": [
+            0.2,
+            0.06,
+            0.8,
+            0.14
+          ]
+        }
+      ],
+      "fields": {
+        "owner_name": {
+          "label": "OWNER",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.25,
+            0.32,
+            0.32
+          ],
+          "region": [
+            0.36,
+            0.25,
+            0.94,
+            0.32
+          ]
+        },
+        "national_id": {
+          "label": "NATIONALID",
+          "profile": "digits",
+          "labelRegion": [
+            0.06,
+            0.4,
+            0.32,
+            0.47
+          ],
+          "region": [
+            0.36,
+            0.4,
+            0.94,
+            0.47
+          ]
+        },
+        "vin": {
+          "label": "VIN",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.55,
+            0.32,
+            0.62
+          ],
+          "region": [
+            0.36,
+            0.55,
+            0.94,
+            0.62
+          ]
+        },
+        "plate": {
+          "label": "PLATE",
+          "profile": "plate",
+          "labelRegion": [
+            0.06,
+            0.7,
+            0.32,
+            0.77
+          ],
+          "region": [
+            0.36,
+            0.7,
+            0.94,
+            0.77
+          ]
+        }
+      },
+      "validation": {
+        "source": "Unchanged synthetic personal-ID and civilian-plate demo assumptions",
+        "nationalIdKind": "personal10",
+        "plateGrammar": "ir_civilian_demo"
+      }
+    },
+    {
+      "id": "synthetic-irregular-back-v1",
+      "version": "2",
+      "kind": "synthetic",
+      "source": "Nonuniform synthetic test rows, not official card coordinates",
+      "side": "back",
+      "size": [
+        1600,
+        1200
+      ],
+      "alignment": {
+        "kind": "color_fiducials",
+        "landmarks": [
+          {
+            "point": [
+              0.025,
+              0.025
+            ],
+            "color": [
+              220,
+              30,
+              30
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.025
+            ],
+            "color": [
+              20,
+              180,
+              40
+            ]
+          },
+          {
+            "point": [
+              0.975,
+              0.975
+            ],
+            "color": [
+              30,
+              70,
+              220
+            ]
+          },
+          {
+            "point": [
+              0.025,
+              0.975
+            ],
+            "color": [
+              190,
+              30,
+              190
+            ]
+          }
+        ]
+      },
+      "anchors": [
+        {
+          "text": "SYNIRREGV1",
+          "region": [
+            0.2,
+            0.06,
+            0.8,
+            0.14
+          ]
+        }
+      ],
+      "fields": {
+        "usage": {
+          "label": "USAGE",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.18,
+            0.32,
+            0.22799999999999998
+          ],
+          "region": [
+            0.36,
+            0.18,
+            0.94,
+            0.22799999999999998
+          ]
+        },
+        "system": {
+          "label": "SYSTEM",
+          "profile": "mixed",
+          "bidiPolicy": "rtl_phrase_latin_suffix",
+          "labelRegion": [
+            0.06,
+            0.24,
+            0.32,
+            0.288
+          ],
+          "region": [
+            0.36,
+            0.24,
+            0.94,
+            0.288
+          ]
+        },
+        "type": {
+          "label": "TYPE",
+          "profile": "mixed",
+          "bidiPolicy": "rtl_phrase_latin_suffix",
+          "labelRegion": [
+            0.06,
+            0.305,
+            0.32,
+            0.353
+          ],
+          "region": [
+            0.36,
+            0.305,
+            0.94,
+            0.353
+          ]
+        },
+        "model_year": {
+          "label": "YEAR",
+          "profile": "digits",
+          "labelRegion": [
+            0.06,
+            0.38,
+            0.32,
+            0.428
+          ],
+          "region": [
+            0.36,
+            0.38,
+            0.94,
+            0.428
+          ]
+        },
+        "capacity": {
+          "label": "CAPACITY",
+          "profile": "digits",
+          "labelRegion": [
+            0.06,
+            0.44,
+            0.32,
+            0.488
+          ],
+          "region": [
+            0.36,
+            0.44,
+            0.94,
+            0.488
+          ]
+        },
+        "fuel_type": {
+          "label": "FUEL",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.505,
+            0.32,
+            0.553
+          ],
+          "region": [
+            0.36,
+            0.505,
+            0.94,
+            0.553
+          ]
+        },
+        "color": {
+          "label": "COLOR",
+          "profile": "text",
+          "labelRegion": [
+            0.06,
+            0.575,
+            0.32,
+            0.623
+          ],
+          "region": [
+            0.36,
+            0.575,
+            0.94,
+            0.623
+          ]
+        },
+        "engine_number": {
+          "label": "ENGINE",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.65,
+            0.32,
+            0.6980000000000001
+          ],
+          "region": [
+            0.36,
+            0.65,
+            0.94,
+            0.6980000000000001
+          ]
+        },
+        "chassis_number": {
+          "label": "CHASSIS",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.725,
+            0.32,
+            0.773
+          ],
+          "region": [
+            0.36,
+            0.725,
+            0.94,
+            0.773
+          ]
+        },
+        "body_number": {
+          "label": "BODY",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.8,
+            0.32,
+            0.8480000000000001
+          ],
+          "region": [
+            0.36,
+            0.8,
+            0.94,
+            0.8480000000000001
+          ]
+        },
+        "serial_number": {
+          "label": "SERIAL",
+          "profile": "latin",
+          "labelRegion": [
+            0.06,
+            0.865,
+            0.32,
+            0.913
+          ],
+          "region": [
+            0.36,
+            0.865,
+            0.94,
+            0.913
+          ]
+        }
+      },
+      "validation": {
+        "source": "Unchanged synthetic demo dictionary/rules; not an official vocabulary",
+        "year": {
+          "calendar": "solar_hijri_demo",
+          "min": 1300,
+          "max": 1450
+        },
+        "vocabularies": {
+          "usage": [
+            "PERSONAL",
+            "سواری"
+          ],
+          "system": [
+            "DEMO",
+            "آزمایشی"
+          ],
+          "type": [
+            "TYPE-A",
+            "آزمایشی A"
+          ],
+          "fuel_type": [
+            "PETROL",
+            "بنزین"
+          ],
+          "color": [
+            "WHITE",
+            "سفید"
+          ]
+        },
+        "systemTypeCompatibility": {
+          "DEMO": [
+            "TYPE-A"
+          ],
+          "آزمایشی": [
+            "آزمایشی A"
+          ]
+        }
+      }
+    }
+  ]
+}

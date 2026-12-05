@@ -1,0 +1,609 @@
+{
+  "version": "localization-audit/1",
+  "status": "localized",
+  "sourceSize": [
+    1700,
+    2200
+  ],
+  "exifOrientation": 1,
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "exifCorrectedToPerspectivePlane": [
+      1.0007843137254901,
+      0.0,
+      -219.99999999999997,
+      1.05355929140928e-33,
+      1.0008340283569643,
+      -400.00000000000006,
+      2.9653879240212854e-20,
+      -1.482767615826854e-20
+    ],
+    "planeToOriented": [
+      0,
+      -1,
+      1600,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "orientedToTemplate": [
+      1.0000000000000002,
+      0.0,
+      -7.67822247764653e-15,
+      5.893524789843426e-18,
+      0.998731435860416,
+      -0.33613445378151763,
+      1.230484371417713e-19,
+      -0.0
+    ],
+    "originalToTemplate": [
+      4.7446206784340565e-17,
+      -1.0008340283569643,
+      2000.0,
+      0.9995147546336396,
+      -5.893456063814318e-18,
+      -220.05705034307294,
+      2.9653879240212854e-20,
+      -1.3797873918589622e-19
+    ],
+    "templateToOriginal": [
+      -3.624402378837111e-17,
+      1.0004854809437387,
+      220.1638838475499,
+      -0.9991666666666665,
+      -1.1857420828185602e-17,
+      1998.333333333333,
+      -1.3786375690324128e-19,
+      -2.966827563349191e-20
+    ]
+  },
+  "fields": {
+    "owner_name": {
+      "box": [
+        576,
+        300,
+        1504,
+        384
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.25,
+        0.94,
+        0.32
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          520.3095281306717,
+          1422.8133333333333
+        ],
+        [
+          520.3095281306715,
+          495.5866666666667
+        ],
+        [
+          604.3503085299457,
+          495.5866666666667
+        ],
+        [
+          604.3503085299457,
+          1422.8133333333333
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "national_id": {
+      "box": [
+        576,
+        480,
+        1504,
+        564
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.4,
+        0.94,
+        0.47
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          700.3969147005446,
+          1422.8133333333333
+        ],
+        [
+          700.3969147005445,
+          495.5866666666667
+        ],
+        [
+          784.4376950998187,
+          495.5866666666667
+        ],
+        [
+          784.4376950998186,
+          1422.8133333333333
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "vin": {
+      "box": [
+        576,
+        660,
+        1504,
+        744
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.55,
+        0.94,
+        0.62
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          880.4843012704175,
+          1422.8133333333333
+        ],
+        [
+          880.4843012704176,
+          495.5866666666667
+        ],
+        [
+          964.5250816696916,
+          495.5866666666667
+        ],
+        [
+          964.5250816696915,
+          1422.8133333333333
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "plate": {
+      "box": [
+        576,
+        840,
+        1504,
+        924
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.7,
+        0.94,
+        0.77
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1060.5716878402907,
+          1422.8133333333333
+        ],
+        [
+          1060.5716878402907,
+          495.5866666666667
+        ],
+        [
+          1144.6124682395648,
+          495.5866666666667
+        ],
+        [
+          1144.6124682395648,
+          1422.8133333333333
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    }
+  },
+  "realCardAccuracy": null,
+  "acceptedFields": {},
+  "businessAcceptance": "not_performed",
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "uniform-border-components-convex-quad",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.5148563218390805,
+    "scope": "contrast_separated_complete_quadrilaterals"
+  },
+  "originalCorners": [
+    [
+      219.82758620689654,
+      399.6666666666667
+    ],
+    [
+      1417.8879310344828,
+      399.6666666666667
+    ],
+    [
+      1417.8879310344828,
+      1998.3333333333333
+    ],
+    [
+      219.82758620689654,
+      1998.3333333333333
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 270,
+    "method": "registered-synthetic-landmark-direction",
+    "status": "established"
+  },
+  "template": {
+    "status": "matched",
+    "id": "synthetic-front-v1",
+    "version": "2",
+    "kind": "synthetic",
+    "detectedSide": "front",
+    "registryDigest": "8a771ebce7b3dc20434e9befcafd8534636bf245ea9897c25af418f60bfd1862",
+    "transform": {
+      "version": "projective-landmarks/2",
+      "inputFrame": "canonical_image_pixels",
+      "outputFrame": "template_pixels",
+      "forward": [
+        1.0000000000000002,
+        0.0,
+        -7.67822247764653e-15,
+        5.893524789843426e-18,
+        0.998731435860416,
+        -0.33613445378151763,
+        1.230484371417713e-19,
+        -0.0
+      ],
+      "inverse": [
+        0.9999999999999999,
+        0.0,
+        2.6832699877584946e-15,
+        -2.1969024144583214e-18,
+        1.0012701754385964,
+        0.3365614035087742,
+        -4.3001121598693823e-20,
+        -0.0
+      ],
+      "sourceLandmarks": [
+        [
+          40.0,
+          30.374666666666666
+        ],
+        [
+          1560.0,
+          30.374666666666666
+        ],
+        [
+          1560.0,
+          1171.8226666666667
+        ],
+        [
+          40.0,
+          1171.8226666666667
+        ]
+      ],
+      "templateLandmarks": [
+        [
+          40.0,
+          30.0
+        ],
+        [
+          1560.0,
+          30.0
+        ],
+        [
+          1560.0,
+          1170.0
+        ],
+        [
+          40.0,
+          1170.0
+        ]
+      ],
+      "sourcePolygon": [
+        [
+          2.6832699877584946e-15,
+          0.3365614035087742
+        ],
+        [
+          1599.0,
+          0.3365614035087708
+        ],
+        [
+          1599.0,
+          1200.8595017543862
+        ],
+        [
+          2.6832699877584946e-15,
+          1200.859501754386
+        ]
+      ]
+    },
+    "alignmentRecognition": {
+      "engine": "tesseract",
+      "engineVersion": "tesseract v5.4.0.20240606\r",
+      "modelVersion": {
+        "fas": "0b3b15e9ccbe435825187fa7a2bb227f555dd37cf85126c6cf459ca4a69b929f",
+        "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      },
+      "languages": [
+        "fas",
+        "eng"
+      ],
+      "settings": {
+        "oem": 1,
+        "psm": 11,
+        "whitelist": null,
+        "identifier": false
+      },
+      "rawScoreScale": "0–100 engine score; not calibrated",
+      "rawTsv": "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\r\n1\t1\t0\t0\t0\t0\t0\t0\t1600\t1200\t-1\t\r\n2\t1\t1\t0\t0\t0\t329\t86\t351\t39\t-1\t\r\n3\t1\t1\t1\t0\t0\t329\t86\t351\t39\t-1\t\r\n4\t1\t1\t1\t1\t0\t329\t86\t351\t39\t-1\t\r\n5\t1\t1\t1\t1\t1\t329\t86\t351\t39\t62.839867\t5۷۱۳۳۵۷۱1\r\n2\t1\t2\t0\t0\t0\t585\t311\t379\t28\t-1\t\r\n3\t1\t2\t1\t0\t0\t585\t311\t379\t28\t-1\t\r\n4\t1\t2\t1\t1\t0\t585\t311\t379\t28\t-1\t\r\n5\t1\t2\t1\t1\t1\t585\t311\t210\t28\t96.226654\tSYNTHETIC\r\n5\t1\t2\t1\t1\t2\t810\t312\t154\t27\t95.665184\tPERSON\r\n2\t1\t3\t0\t0\t0\t104\t311\t143\t28\t-1\t\r\n3\t1\t3\t1\t0\t0\t104\t311\t143\t28\t-1\t\r\n4\t1\t3\t1\t1\t0\t104\t311\t143\t28\t-1\t\r\n5\t1\t3\t1\t1\t1\t104\t311\t143\t28\t96.528671\tOWNER\r\n2\t1\t4\t0\t0\t0\t584\t491\t208\t28\t-1\t\r\n3\t1\t4\t1\t0\t0\t584\t491\t208\t28\t-1\t\r\n4\t1\t4\t1\t1\t0\t584\t491\t208\t28\t-1\t\r\n5\t1\t4\t1\t1\t1\t584\t491\t208\t28\t96.483475\t0000000019\r\n2\t1\t5\t0\t0\t0\t105\t491\t223\t28\t-1\t\r\n3\t1\t5\t1\t0\t0\t105\t491\t223\t28\t-1\t\r\n4\t1\t5\t1\t1\t0\t105\t491\t223\t28\t-1\t\r\n5\t1\t5\t1\t1\t1\t105\t491\t223\t28\t92.238884\tNATIONALID\r\n2\t1\t6\t0\t0\t0\t583\t671\t385\t28\t-1\t\r\n3\t1\t6\t1\t0\t0\t583\t671\t385\t28\t-1\t\r\n4\t1\t6\t1\t1\t0\t583\t671\t385\t28\t-1\t\r\n5\t1\t6\t1\t1\t1\t583\t671\t385\t28\t86.883530\tZZZAB23C4DE567892\r\n2\t1\t7\t0\t0\t0\t103\t671\t60\t28\t-1\t\r\n3\t1\t7\t1\t0\t0\t103\t671\t60\t28\t-1\t\r\n4\t1\t7\t1\t1\t0\t103\t671\t60\t28\t-1\t\r\n5\t1\t7\t1\t1\t1\t103\t671\t60\t28\t96.916382\tVIN\r\n2\t1\t8\t0\t0\t0\t586\t850\t192\t29\t-1\t\r\n3\t1\t8\t1\t0\t0\t586\t850\t192\t29\t-1\t\r\n4\t1\t8\t1\t1\t0\t586\t850\t192\t29\t-1\t\r\n5\t1\t8\t1\t1\t1\t586\t850\t34\t23\t95.115158\t۶۷\r\n5\t1\t8\t1\t1\t2\t636\t850\t96\t29\t92.366837\t۳۴۵\r\n5\t1\t8\t1\t1\t3\t749\t850\t29\t23\t37.874317\tNY\r\n2\t1\t9\t0\t0\t0\t105\t851\t115\t28\t-1\t\r\n3\t1\t9\t1\t0\t0\t105\t851\t115\t28\t-1\t\r\n4\t1\t9\t1\t1\t0\t105\t851\t115\t28\t-1\t\r\n5\t1\t9\t1\t1\t1\t105\t851\t115\t28\t96.876381\tPLATE\r\n2\t1\t10\t0\t0\t0\t328\t1112\t296\t19\t-1\t\r\n3\t1\t10\t1\t0\t0\t328\t1112\t296\t19\t-1\t\r\n4\t1\t10\t1\t1\t0\t328\t1112\t296\t19\t-1\t\r\n5\t1\t10\t1\t1\t1\t328\t1112\t144\t19\t95.475433\tSYNTHETIC\r\n5\t1\t10\t1\t1\t2\t481\t1112\t65\t19\t96.165321\tTEST\r\n5\t1\t10\t1\t1\t3\t555\t1112\t69\t19\t96.376045\tONLY\r\n",
+      "rawText": "5۷۱۳۳۵۷۱1\nSYNTHETIC PERSON\nOWNER\n0000000019\nNATIONALID\nZZZAB23C4DE567892\nVIN\n۶۷ ۳۴۵ NY\nPLATE\nSYNTHETIC TEST ONLY",
+      "tokens": [
+        {
+          "text": "5۷۱۳۳۵۷۱1",
+          "box": [
+            329,
+            86,
+            351,
+            39
+          ],
+          "rawScore": 62.839867,
+          "lineId": "1:1:1:1"
+        },
+        {
+          "text": "SYNTHETIC",
+          "box": [
+            585,
+            311,
+            210,
+            28
+          ],
+          "rawScore": 96.226654,
+          "lineId": "1:2:1:1"
+        },
+        {
+          "text": "PERSON",
+          "box": [
+            810,
+            312,
+            154,
+            27
+          ],
+          "rawScore": 95.665184,
+          "lineId": "1:2:1:1"
+        },
+        {
+          "text": "OWNER",
+          "box": [
+            104,
+            311,
+            143,
+            28
+          ],
+          "rawScore": 96.528671,
+          "lineId": "1:3:1:1"
+        },
+        {
+          "text": "0000000019",
+          "box": [
+            584,
+            491,
+            208,
+            28
+          ],
+          "rawScore": 96.483475,
+          "lineId": "1:4:1:1"
+        },
+        {
+          "text": "NATIONALID",
+          "box": [
+            105,
+            491,
+            223,
+            28
+          ],
+          "rawScore": 92.238884,
+          "lineId": "1:5:1:1"
+        },
+        {
+          "text": "ZZZAB23C4DE567892",
+          "box": [
+            583,
+            671,
+            385,
+            28
+          ],
+          "rawScore": 86.88353,
+          "lineId": "1:6:1:1"
+        },
+        {
+          "text": "VIN",
+          "box": [
+            103,
+            671,
+            60,
+            28
+          ],
+          "rawScore": 96.916382,
+          "lineId": "1:7:1:1"
+        },
+        {
+          "text": "۶۷",
+          "box": [
+            586,
+            850,
+            34,
+            23
+          ],
+          "rawScore": 95.115158,
+          "lineId": "1:8:1:1"
+        },
+        {
+          "text": "۳۴۵",
+          "box": [
+            636,
+            850,
+            96,
+            29
+          ],
+          "rawScore": 92.366837,
+          "lineId": "1:8:1:1"
+        },
+        {
+          "text": "NY",
+          "box": [
+            749,
+            850,
+            29,
+            23
+          ],
+          "rawScore": 37.874317,
+          "lineId": "1:8:1:1"
+        },
+        {
+          "text": "PLATE",
+          "box": [
+            105,
+            851,
+            115,
+            28
+          ],
+          "rawScore": 96.876381,
+          "lineId": "1:9:1:1"
+        },
+        {
+          "text": "SYNTHETIC",
+          "box": [
+            328,
+            1112,
+            144,
+            19
+          ],
+          "rawScore": 95.475433,
+          "lineId": "1:10:1:1"
+        },
+        {
+          "text": "TEST",
+          "box": [
+            481,
+            1112,
+            65,
+            19
+          ],
+          "rawScore": 96.165321,
+          "lineId": "1:10:1:1"
+        },
+        {
+          "text": "ONLY",
+          "box": [
+            555,
+            1112,
+            69,
+            19
+          ],
+          "rawScore": 96.376045,
+          "lineId": "1:10:1:1"
+        }
+      ],
+      "calibratedConfidence": null,
+      "identificationAnchors": [
+        {
+          "region": [
+            0.2,
+            0.06,
+            0.8,
+            0.14
+          ],
+          "transform": {
+            "version": "tight-roi/1",
+            "innerBox": [
+              7,
+              12,
+              362,
+              55
+            ],
+            "scale": 3,
+            "border": 16
+          },
+          "recognition": {
+            "engine": "tesseract",
+            "engineVersion": "tesseract v5.4.0.20240606\r",
+            "modelVersion": {
+              "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+            },
+            "languages": [
+              "eng"
+            ],
+            "settings": {
+              "oem": 1,
+              "psm": 7,
+              "whitelist": null,
+              "identifier": false
+            },
+            "rawScoreScale": "0–100 engine score; not calibrated",
+            "rawTsv": "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\r\n1\t1\t0\t0\t0\t0\t0\t0\t1097\t161\t-1\t\r\n2\t1\t1\t0\t0\t0\t22\t21\t1053\t118\t-1\t\r\n3\t1\t1\t1\t0\t0\t22\t21\t1053\t118\t-1\t\r\n4\t1\t1\t1\t1\t0\t22\t21\t1053\t118\t-1\t\r\n5\t1\t1\t1\t1\t1\t22\t21\t1053\t118\t84.326576\tSYNFRONTV1\r\n",
+            "rawText": "SYNFRONTV1",
+            "tokens": [
+              {
+                "text": "SYNFRONTV1",
+                "box": [
+                  22,
+                  21,
+                  1053,
+                  118
+                ],
+                "rawScore": 84.326576,
+                "lineId": "1:1:1:1"
+              }
+            ],
+            "calibratedConfidence": null
+          }
+        }
+      ]
+    },
+    "calibratedConfidence": null
+  },
+  "templateSize": [
+    1600,
+    1200
+  ],
+  "detectedSide": "front",
+  "registrationScope": "registered_template",
+  "seconds": 3.6285014000022784,
+  "debugStages": {
+    "01-original.png": "produced",
+    "02-card-boundary.png": "produced",
+    "03-perspective-corrected.png": "produced",
+    "04-orientation-corrected.png": "produced",
+    "05-template-aligned.png": "produced",
+    "06-field-roi-overlay.png": "produced"
+  }
+}

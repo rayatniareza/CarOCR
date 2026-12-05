@@ -1,0 +1,632 @@
+{
+  "version": "localization-audit/1",
+  "status": "localized",
+  "sourceSize": [
+    1700,
+    2200
+  ],
+  "exifOrientation": 1,
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "exifCorrectedToPerspectivePlane": [
+      1.0007843137254901,
+      1.7778383713763974e-17,
+      -278.6666666666667,
+      -8.064944446917255e-18,
+      1.0008340283569641,
+      -198.16513761467888,
+      2.965387924021286e-20,
+      1.4827676158268537e-20
+    ],
+    "planeToOriented": [
+      0,
+      1,
+      0,
+      -1,
+      0,
+      1199,
+      0,
+      0
+    ],
+    "orientedToTemplate": [
+      0.9995850955600295,
+      3.19532959111152e-05,
+      -1.9827514878169388,
+      -3.1691838516905123e-06,
+      0.9982855145725783,
+      4.066828710624582,
+      -1.0563946172474332e-07,
+      7.988323977778784e-07
+    ],
+    "originalToTemplate": [
+      -3.193998647038121e-05,
+      0.9992183748092259,
+      -199.77845093002736,
+      -0.9978697007567874,
+      -3.1680211638045595e-06,
+      1477.4257916811146,
+      -7.984996617592964e-07,
+      -1.056007054618648e-07
+    ],
+    "templateToOriginal": [
+      0.0001532953138083127,
+      -1.002113688683134,
+      1480.579234957489,
+      0.9995990691864999,
+      -0.00019202184531388238,
+      199.98205162000914,
+      1.0568077314134301e-07,
+      -8.002077191001729e-07
+    ]
+  },
+  "fields": {
+    "usage": {
+      "box": [
+        576,
+        240,
+        1504,
+        300
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.2,
+        0.94,
+        0.25
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1240.3229505200013,
+          775.8067988012132
+        ],
+        [
+          1240.3435686022028,
+          1703.3893587902644
+        ],
+        [
+          1180.2714262730426,
+          1703.4596270984127
+        ],
+        [
+          1180.2449147642985,
+          775.8325304966977
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "system": {
+      "box": [
+        576,
+        317,
+        1504,
+        377
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.264,
+        0.94,
+        0.314
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1163.2217555970262,
+          775.8398215930586
+        ],
+        [
+          1163.2499371157442,
+          1703.479537679239
+        ],
+        [
+          1103.1703908698662,
+          1703.549814647986
+        ],
+        [
+          1103.1363144718719,
+          775.8655564602964
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "type": {
+      "box": [
+        576,
+        394,
+        1504,
+        454
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.328,
+        0.94,
+        0.378
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1086.1110569226198,
+          775.872848455404
+        ],
+        [
+          1086.1468037422528,
+          1703.5697276828753
+        ],
+        [
+          1026.0598522107684,
+          1703.6400133138218
+        ],
+        [
+          1026.0182090587227,
+          775.8985864949817
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "model_year": {
+      "box": [
+        576,
+        470,
+        1504,
+        530
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.392,
+        0.94,
+        0.442
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          1009.9924747626969,
+          775.9054503897416
+        ],
+        [
+          1010.0356904613252,
+          1703.6587572888486
+        ],
+        [
+          949.9414284741088,
+          1703.7290514710694
+        ],
+        [
+          949.8923150084082,
+          775.9311915610351
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "capacity": {
+      "box": [
+        576,
+        547,
+        1504,
+        607
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.456,
+        0.94,
+        0.506
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          932.8628867953411,
+          775.938485342457
+        ],
+        [
+          932.913671501003,
+          1703.7489693835603
+        ],
+        [
+          872.8120015071804,
+          1703.8192722311635
+        ],
+        [
+          872.7553175805089,
+          775.964229687256
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "fuel_type": {
+      "box": [
+        576,
+        624,
+        1504,
+        684
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.52,
+        0.94,
+        0.57
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          855.723789826176,
+          775.9715243679209
+        ],
+        [
+          855.782145404815,
+          1703.8391925990734
+        ],
+        [
+          795.6730660344899,
+          1703.9095041136613
+        ],
+        [
+          795.6088097805005,
+          775.9972718868125
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "color": {
+      "box": [
+        576,
+        701,
+        1504,
+        761
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.584,
+        0.94,
+        0.634
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          778.5751820966027,
+          776.0045674668866
+        ],
+        [
+          778.6411104146798,
+          1703.9294269374438
+        ],
+        [
+          718.5246202976178,
+          1703.9997471206198
+        ],
+        [
+          718.4527898494462,
+          776.0303181604577
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "engine_number": {
+      "box": [
+        576,
+        778,
+        1504,
+        838
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.648,
+        0.94,
+        0.698
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          701.4170618475881,
+          776.0376146401077
+        ],
+        [
+          701.4905647720823,
+          1704.0196724007292
+        ],
+        [
+          641.3666625377112,
+          1704.0900012540958
+        ],
+        [
+          641.287256027975,
+          776.0633685089458
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "chassis_number": {
+      "box": [
+        576,
+        854,
+        1504,
+        914
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.712,
+        0.94,
+        0.762
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          625.2516653776079,
+          776.0702366252269
+        ],
+        [
+          625.3326463682793,
+          1704.1087567561533
+        ],
+        [
+          565.2014269335449,
+          1704.1790941686836
+        ],
+        [
+          565.1145409209857,
+          776.0959936286704
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "body_number": {
+      "box": [
+        576,
+        931,
+        1504,
+        991
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.776,
+        0.94,
+        0.826
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          548.0746384070777,
+          776.1032918962828
+        ],
+        [
+          548.1631977154143,
+          1704.1990243308949
+        ],
+        [
+          488.02456343902327,
+          1704.2693704168028
+        ],
+        [
+          487.9300976528488,
+          776.12905207616
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    },
+    "serial_number": {
+      "box": [
+        576,
+        1008,
+        1504,
+        1068
+      ],
+      "normalizedRegion": [
+        0.36,
+        0.84,
+        0.94,
+        0.89
+      ],
+      "coordinateFrame": "template_pixels",
+      "originalPolygon": [
+        [
+          470.8880936602683,
+          776.1363512438452
+        ],
+        [
+          470.9842331547966,
+          1704.2893030366986
+        ],
+        [
+          410.83818266516687,
+          1704.3596577975886
+        ],
+        [
+          410.73613523644667,
+          776.1621146007442
+        ]
+      ],
+      "originalCoordinateFrame": "original_image_pixel_edges",
+      "assignment": "geometry_registered",
+      "labelEvidence": "supports",
+      "reviewRequired": true,
+      "acceptedValue": null
+    }
+  },
+  "realCardAccuracy": null,
+  "acceptedFields": {},
+  "businessAcceptance": "not_performed",
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "uniform-border-components-convex-quad",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.5148563218390805,
+    "scope": "contrast_separated_complete_quadrilaterals"
+  },
+  "originalCorners": [
+    [
+      278.44827586206895,
+      198.0
+    ],
+    [
+      1476.5086206896551,
+      198.0
+    ],
+    [
+      1476.5086206896551,
+      1796.6666666666667
+    ],
+    [
+      278.44827586206895,
+      1796.6666666666667
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 90,
+    "method": "registered-synthetic-landmark-direction",
+    "status": "established"
+  },
+  "template": {
+    "status": "matched",
+    "method": "clustered-synthetic-landmarks-exact-anchor",
+    "registryDigest": "8a771ebce7b3dc20434e9befcafd8534636bf245ea9897c25af418f60bfd1862",
+    "id": "synthetic-back-v1",
+    "version": "2",
+    "kind": "synthetic",
+    "detectedSide": "back",
+    "transform": {
+      "version": "projective-landmarks/2",
+      "inputFrame": "canonical_image_pixels",
+      "outputFrame": "template_pixels",
+      "forward": [
+        0.9995850955600295,
+        3.19532959111152e-05,
+        -1.9827514878169388,
+        -3.1691838516905123e-06,
+        0.9982855145725783,
+        4.066828710624582,
+        -1.0563946172474332e-07,
+        7.988323977778784e-07
+      ],
+      "inverse": [
+        1.000411820910843,
+        -3.36087242022115e-05,
+        1.9837047072651524,
+        2.745410351585858e-06,
+        1.001717219930746,
+        -4.073806906474932,
+        1.0568077314117673e-07,
+        -8.002077191002686e-07
+      ],
+      "sourceLandmarks": [
+        [
+          42.0,
+          25.97833333333333
+        ],
+        [
+          1562.4050632911392,
+          25.97833333333333
+        ],
+        [
+          1563.793103448276,
+          1168.841245210728
+        ],
+        [
+          42.0,
+          1169.025
+        ]
+      ],
+      "templateLandmarks": [
+        [
+          40.0,
+          30.0
+        ],
+        [
+          1560.0,
+          30.0
+        ],
+        [
+          1560.0,
+          1170.0
+        ],
+        [
+          40.0,
+          1170.0
+        ]
+      ],
+      "sourcePolygon": [
+        [
+          1.9837047072651524,
+          -4.073806906474932
+        ],
+        [
+          1601.3716008757049,
+          -4.0687294469513695
+        ],
+        [
+          1602.8689220656142,
+          1197.9364571409444
+        ],
+        [
+          1.9452742384769148,
+          1198.134688985841
+        ]
+      ]
+    }
+  },
+  "templateSize": [
+    1600,
+    1200
+  ],
+  "detectedSide": "back",
+  "registrationScope": "registered_template",
+  "seconds": 1.462001800071448,
+  "debugStages": {
+    "01-original.png": "produced",
+    "02-card-boundary.png": "produced",
+    "03-perspective-corrected.png": "produced",
+    "04-orientation-corrected.png": "produced",
+    "05-template-aligned.png": "produced",
+    "06-field-roi-overlay.png": "produced"
+  }
+}

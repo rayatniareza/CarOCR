@@ -579,3 +579,100 @@ software installation, persistent system changes, or critical-policy relaxation
 occurred. Further tuning must use another untouched evaluation set or explicitly
 declare this holdout reused. **Real-card accuracy, confidence calibration and
 production readiness remain unverified.**
+
+## Document geometry and localization audit
+
+Full capability/function/test mapping, measured results, limitations and commands:
+[`docs/quality/DOCUMENT-GEOMETRY-AUDIT.md`](../docs/quality/DOCUMENT-GEOMETRY-AUDIT.md).
+
+- Opt-in `document_geometry.py` / `localization_audit.py`: boundary prototype,
+  transforms, registration, label-independent geometric assignment with
+  contradiction withholding, six-stage debug, exact crops and inverse provenance.
+  Existing V1/V2 business extraction and acceptance remain unchanged.
+- Offline annotation workflow: `docs/tools/annotate-card.html`; source-bound
+  private manual corners and separate value/label ROIs. Interactive end-to-end
+  browser testing remains outstanding.
+- New controlled fixtures, benchmark and tests: `tests/build_geometry_fixtures.py`,
+  `tests/geometry_benchmark.py`, `tests/test_document_geometry.py`.
+- Corrected synthetic run: 13/13 valid localized, 3/3 invalid/unsupported rejected,
+  corner error 5.40 pixels, ROI IoU .9751, assignment 115/115. Whole-image
+  oracle-associated exact match 66/115; automatic/ground-truth/preprocessed
+  ground-truth crops each 111/115. Plates remain 0/4 even with correct geometry.
+- Initial failed registration run and corrected measurements/debug images both
+  preserved under `docs/quality/geometry-audit-*`.
+- Actual-Tesseract full suite: **78 run, 77 passed, 1 POSIX-only skip**.
+  Hash verification: zero mismatches for 23 frozen V2 implementation files and
+  18 new geometry fixture files.
+- Only the two approved real paths were processed locally. Both private audits
+  safely abstain on ambiguous/tight-crop boundaries; no real crops were invented.
+  Real body/serial positions, corners, ROIs and transcribed truth remain missing.
+
+**Real localization/accuracy, calibration and production readiness remain blocked.**
+Await verified private annotations before extending real-template claims or
+resuming recognition optimization.
+
+## Real template registration and annotation-tool verification
+
+**Tool verified in attached Chromium; real reference definition and automatic
+registration await owner input/visual approval.** Exact instructions and gate:
+[`docs/quality/REAL-TEMPLATE-ANNOTATION-REVIEW.md`](../docs/quality/REAL-TEMPLATE-ANNOTATION-REVIEW.md).
+
+Changes:
+
+- Reworked `docs/tools/annotate-card.html` and added `annotate-card.js`: local
+  image load, corner selection/drag/numeric adjustment, zoom/pan, perspective and
+  rotated canonical previews, separate value/label ROIs, movement/resizing,
+  normalized edits, field/profile selection and source-bound JSON import/export.
+  Stale geometry clears regions; imports always clear verification.
+- Fixed pixel-center preview sampling and a native outside-canvas release defect
+  that could leave ghost edits. Native pointer drawing/movement/resizing now
+  release correctly.
+- Added local approval previews, individual PNG links and contact sheet;
+  `localization_audit.save_debug` now also saves `07-field-contact-sheet.png`
+  when registered. Unregistered captures get no invented crops/contact sheet.
+- Unapproved versioned template definition export contains canonical size/ratio,
+  explicit printed-label landmarks, normalized ROIs and recognition profiles,
+  with no field values, OCR, filenames or source hashes. It is not admitted to the
+  operational registry; automatic registration is disabled pending approval.
+- Added browser checks, machine-readable results and a **synthetic UI-serialization
+  example only**, not a real layout:
+  `docs/tools/annotation-tool-checks.js`,
+  `docs/quality/annotation-tool-browser-results.json`,
+  `docs/quality/annotation-tool-synthetic-template-export.json`.
+
+Executed verification:
+
+- **44/44** deterministic assertions in actual Chromium: geometry/coordinates,
+  source resolution change, 90/180/270 rotation pixels and ROIs, CSS resizing,
+  scrolling, editing, import/export, invalid source/ROI rejection and local
+  previews. DOM coordinate tests use a capture-only shim; separate native browser
+  clicks/drags exercised real canvas pointer capture/release.
+- Preview/crop boxes match Python ties-to-even pixel rounding, including fractional
+  coordinates; empty pixel crops are refused rather than silently exported.
+- Native annotation/template downloads completed, and the actual downloaded
+  annotation reimported through the file input with verification cleared.
+  Local resources only; no observed HTTP/HTTPS requests, no production console
+  errors. Real images were not passed into browser automation.
+- Full actual-Tesseract suite rerun: **78 run, 77 passed, 1 POSIX-only skip**,
+  82.004 seconds in the final run. First run had one Windows socket abort in the existing Swagger
+  auth test; preserve this intermittent failure in the test record.
+- Frozen hash check: **23 V2 implementation files and 18 geometry fixture files,
+  zero mismatches**. Tesseract, acceptance policies and operational registry
+  unchanged.
+
+Fresh real diagnostics are private under the previously approved root:
+`rear-template-review-20261205/` and `front-template-review-20261205/`.
+Only `rear.jpg` and `front.jpg` were processed. Both safely abstain on ambiguous/
+tight-crop boundaries; later stages explicitly unavailable, zero field crops.
+
+**Owner action:** use the local tool to verify the back reference corners,
+orientation, side/alignment, nine ordered value regions and actual body/serial
+positions. Save `rear-reference.geometry.v1.json` and the unapproved template draft
+under the private geometry-debug root. Review the overlay, every crop and contact
+sheet, then provide only the saved path and visual approval/corrections.
+
+No real template is finalized or invented. Automatic real registration and its
+rotation/margin/resolution/skew/perspective/placement/partial/unsupported tests
+remain blocked until verified reference definition. Transformed-reference
+robustness will not count as independent real-card validation. Other sample
+images remain unauthorized and unopened. **Stop at owner visual approval gate.**

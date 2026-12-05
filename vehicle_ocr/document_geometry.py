@@ -25,8 +25,14 @@ def compose(*transforms):
 
 
 def inverse(matrix):
-    points = [[0, 0], [1, 0], [1, 1], [0, 1]]
-    return homography([project(matrix, p) for p in points], points)
+    a, b, c, d, e, f, g, h = matrix
+    result = [e - f * h, c * h - b, b * f - c * e,
+              f * g - d, a - c * g, c * d - a * f,
+              d * h - e * g, b * g - a * h, a * e - b * d]
+    determinant = a * result[0] + b * result[3] + c * result[6]
+    if abs(determinant) < 1e-12 or abs(result[8]) < 1e-12:
+        raise ValueError("Degenerate inverse geometry")
+    return [v / result[8] for v in result[:8]]
 
 
 def exif_transform(orientation, width, height):
@@ -186,3 +192,49 @@ def polygon_iou(a, b):
     overlap = area(intersection(a, b))
     union = area(a) + area(b) - overlap
     return overlap / union if union else 0
+
+
+def synthetic_landmark_clusters(image, landmarks):
+    """Reject multiple sizable blobs; ignore isolated interpolation-color halos."""
+    small = image.convert("RGB")
+    small.thumbnail((400, 400))
+    colors = list(small.get_flattened_data())
+    width, height = small.size
+    result = []
+    for landmark in landmarks:
+        target = landmark["color"]
+        low, high = min(target), max(target)
+        direction = [(v - low) / max(1, high - low) for v in target]
+        mask = bytearray()
+        for color in colors:
+            minimum, maximum = min(color), max(color)
+            chroma = maximum - minimum
+            match = chroma >= 6 and max(abs((v - minimum) / chroma - t)
+                                      for v, t in zip(color, direction)) < .18
+            mask.append(1 if match else 0)
+        components = []
+        for seed in range(len(mask)):
+            if not mask[seed]:
+                continue
+            queue, points = deque([seed]), []
+            mask[seed] = 0
+            while queue:
+                index = queue.popleft()
+                x, y = index % width, index // width
+                points.append((x, y))
+                for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                    if 0 <= nx < width and 0 <= ny < height and mask[ny * width + nx]:
+                        mask[ny * width + nx] = 0
+                        queue.append(ny * width + nx)
+            if len(points) >= 5:
+                components.append(points)
+        components.sort(key=len, reverse=True)
+        if not components or len(components[0]) > width * height * .01:
+            raise ValueError("missing_or_oversized_landmark_cluster")
+        if len(components) > 1 and len(components[1]) >= len(components[0]) * .3:
+            raise ValueError("ambiguous_landmark_clusters")
+        points = components[0]
+        result.append([(sum(p[0] for p in points) / len(points) + .5) * image.width / width,
+                       (sum(p[1] for p in points) / len(points) + .5) * image.height / height])
+    validate_corners(result, image.size)
+    return result

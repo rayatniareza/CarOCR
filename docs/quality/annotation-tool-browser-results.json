@@ -1,0 +1,61 @@
+{
+  "milestone": "Real Vehicle Card Template Registration & Annotation Tool Verification",
+  "scope": "synthetic_browser_functional_verification_only",
+  "browser": "OpenCode attached Chromium",
+  "entry": "docs/tools/annotate-card.html",
+  "fixture": "tests/fixtures/geometry_audit/back-perspective.png",
+  "functionalChecks": {
+    "script": "docs/tools/annotation-tool-checks.js",
+    "assertions": 44,
+    "passed": 44,
+    "failed": 0,
+    "pointerMethod": "DOM PointerEvents with capture-only shim for deterministic coordinate assertions",
+    "coverage": [
+      "local file decoding", "four-corner selection and adjustment",
+      "zoom and pan", "perspective and canonical preview",
+      "field identifiers and recognition profiles", "separate value and label ROIs",
+      "ROI drawing movement resizing and numeric editing",
+      "JSON export import roundtrip", "source hash and bounds rejection",
+      "unverified export rejection", "90 180 270 degree pixel and ROI coordinate checks",
+      "arbitrary CSS resizing and scrolling coordinate accuracy",
+      "Python-compatible ties-to-even pixel rounding and empty crop rejection",
+      "half-resolution source decoding and rectification",
+      "new and invalid sources clear stale annotations",
+      "six local previews individual crops and contact sheet"
+    ]
+  },
+  "nativeBrowserActions": {
+    "localSyntheticFileInput": "passed",
+    "canvasCornerSelectionAndDrag": "passed",
+    "canvasRoiDraw": "passed",
+    "canvasRoiMove": "passed",
+    "canvasRoiResize": "passed",
+    "nativePointerDownUpAndCaptureRelease": "passed_after_fix",
+    "annotationDownload": {"state": "completed", "bytes": 1053},
+    "templateDraftDownload": {"state": "completed", "bytes": 1406},
+    "actualDownloadedAnnotationFileReimport": "passed_verification_cleared",
+    "invalidRectifyButton": "refused_without_four_corners"
+  },
+  "diagnostics": {
+    "productionConsoleErrors": 0,
+    "observedHttpOrHttpsRequests": 0,
+    "observedResources": ["local HTML", "local application JavaScript", "local synthetic check JavaScript"]
+  },
+  "pythonRegression": {
+    "initial": "78 run; 1 socket ConnectionAbortedError in test_swagger.test_auth_and_validation; 1 POSIX skip",
+    "rerun": "78 run; 77 passed; 1 POSIX skip; final run 82.004 seconds",
+    "actualTesseractEnabled": true
+  },
+  "realImagesInBrowserAutomation": false,
+  "realTemplateApproved": false,
+  "automaticRealRegistrationValidated": false,
+  "realCardAccuracy": null,
+  "limitations": [
+    "One attached Chromium environment, not a cross-browser or touch-device certification",
+    "DOM geometry checks and native pointer actions are distinct evidence",
+    "No real reference corners or ROIs have been owner-verified",
+    "Synthetic template export is a UI serialization sample, not a verified field layout",
+    "Real draft export and reference crop approval await owner annotation",
+    "No automatic-registration claim from transformed copies of one reference"
+  ]
+}

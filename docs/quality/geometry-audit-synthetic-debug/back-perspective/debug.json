@@ -1,0 +1,75 @@
+{
+  "version": "localization-audit/1",
+  "status": "unregistered",
+  "sourceSize": [
+    2200,
+    1700
+  ],
+  "exifOrientation": 1,
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "exifCorrectedToPerspectivePlane": [
+      1.1533840670194206,
+      0.09787828005042232,
+      -313.2483207047716,
+      0.027645012100132267,
+      1.164767836873931,
+      -211.93403476284024,
+      5.499885864294007e-05,
+      8.272826782065857e-05
+    ]
+  },
+  "fields": {},
+  "realCardAccuracy": null,
+  "acceptedFields": {},
+  "businessAcceptance": "not_performed",
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "uniform-border-components-convex-quad",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.5784877873563219,
+    "scope": "contrast_separated_complete_quadrilaterals"
+  },
+  "originalCorners": [
+    [
+      256.6666666666667,
+      175.86206896551724
+    ],
+    [
+      1800.3333333333333,
+      139.22413793103448
+    ],
+    [
+      1844.3333333333333,
+      1498.4913793103449
+    ],
+    [
+      150.33333333333334,
+      1428.8793103448277
+    ]
+  ],
+  "reason": "orientation_not_uniquely_established",
+  "seconds": 2.9087418999988586,
+  "debugStages": {
+    "01-original.png": "produced",
+    "02-card-boundary.png": "produced",
+    "03-perspective-corrected.png": "produced",
+    "04-orientation-corrected.png": "unavailable_marked_passthrough",
+    "05-template-aligned.png": "unavailable_marked_passthrough",
+    "06-field-roi-overlay.png": "unavailable_marked_passthrough"
+  }
+}

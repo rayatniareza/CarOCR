@@ -10,10 +10,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
 from .document_geometry import (compose, detect_boundary, exif_transform, inverse,
-                                project, rectify, rotation_transform)
+                                project, rectify, rotation_transform, synthetic_landmark_clusters)
 from .extraction import detect_template, png_bytes
-from .geometry import color_landmarks, pixels, region_tokens
-from .imaging import preprocess
+from .geometry import pixels, region_tokens, rectification
+from .imaging import preprocess, MAX_IMAGE
 from .label_evidence import observe
 from .ocr import Tesseract
 from .store import Store
@@ -32,11 +32,16 @@ def _read(recognizer, image, profile=None):
 
 def orientation(image, registry, recognizer):
     angles = set()
+    seen = set()
     for template in registry.templates:
         if template["alignment"]["kind"] != "color_fiducials":
             continue
+        signature = json.dumps(template["alignment"], sort_keys=True)
+        if signature in seen:
+            continue
+        seen.add(signature)
         try:
-            points = color_landmarks(image, template["alignment"]["landmarks"])
+            points = synthetic_landmark_clusters(image, template["alignment"]["landmarks"])
         except ValueError:
             continue
         dx, dy = points[1][0] - points[0][0], points[1][1] - points[0][1]
@@ -61,17 +66,62 @@ def orientation(image, registry, recognizer):
                                "status": "provisional_not_template_identity", "probes": probes}
 
 
+def registered_frame(image, registry, recognizer):
+    candidates, cache = [], {}
+    for template in registry.templates:
+        if template["alignment"]["kind"] != "color_fiducials":
+            continue
+        key = json.dumps([template["alignment"], template["size"]], sort_keys=True)
+        try:
+            if key not in cache:
+                points = synthetic_landmark_clusters(image, template["alignment"]["landmarks"])
+                aligned, transform = rectification(image, template["alignment"]["landmarks"], points, template["size"])
+                recognition = _read(recognizer, ImageOps.autocontrast(aligned.convert("L")))
+                cache[key] = aligned, transform, recognition
+            aligned, transform, recognition = cache[key]
+            verified = True
+            for anchor in template["anchors"]:
+                tokens = region_tokens(recognition, anchor["region"], aligned.size)
+                text = " ".join(t["text"] for t in tokens)
+                if label_key(text) != label_key(anchor["text"]):
+                    observed = _read(recognizer, aligned.crop(pixels(anchor["region"], aligned.size)))
+                    if label_key(observed["rawText"]) != label_key(anchor["text"]):
+                        verified = False
+                        break
+            if verified:
+                candidates.append((template, aligned, transform, recognition))
+        except ValueError:
+            continue
+    if not candidates and any(t["alignment"]["kind"] == "text_anchors" for t in registry.templates):
+        return detect_template(image, _read(recognizer, image), recognizer, registry, time.monotonic() + 60)
+    detection = {"status": "matched" if len(candidates) == 1 else "ambiguous" if candidates else "unsupported",
+                 "method": "clustered-synthetic-landmarks-exact-anchor", "registryDigest": registry.digest}
+    if len(candidates) == 1:
+        template, _, transform, _ = candidates[0]
+        detection.update(id=template["id"], version=template["version"], kind=template["kind"],
+                         detectedSide=template["side"], transform=transform)
+        return candidates[0], detection
+    return None, detection
+
+
 def localize_fields(template, recognition, size, template_to_original, strong_registration):
     results = {}
     labels = {label_key(spec["label"]): key for key, spec in template["fields"].items() if spec.get("label")}
     for key, spec in template["fields"].items():
         if key not in ALL_FIELDS or not _region(spec["region"]):
             raise ValueError("Invalid manually registered value ROI")
+        if spec.get("labelRegion") is not None and not _region(spec["labelRegion"]):
+            raise ValueError("Invalid manually registered label ROI")
         box = pixels(spec["region"], size)
+        if box[2] <= box[0] or box[3] <= box[1]:
+            raise ValueError("Value ROI has an empty pixel crop")
         tokens = region_tokens(recognition, spec["labelRegion"], size) if spec.get("labelRegion") else []
         text = label_key(" ".join(t["text"] for t in tokens))
         observed_field = labels.get(text)
-        contradictory = observed_field is not None and observed_field != key
+        known_fields = {x["field"] for x in observe({"tokens": tokens})}
+        if observed_field:
+            known_fields.add(observed_field)
+        contradictory = bool(known_fields - {key})
         assigned = bool(strong_registration and not contradictory)
         x0, y0, x1, y1 = box
         results[key] = {"box": box, "normalizedRegion": spec["region"], "coordinateFrame": "template_pixels",
@@ -79,7 +129,7 @@ def localize_fields(template, recognition, size, template_to_original, strong_re
                                             ((x0, y0), (x1, y0), (x1, y1), (x0, y1))],
                         "originalCoordinateFrame": "original_image_pixel_edges",
                         "assignment": "geometry_registered" if assigned else "withheld",
-                        "labelEvidence": "contradictory" if contradictory else "supports" if observed_field == key
+                        "labelEvidence": "contradictory" if contradictory else "supports" if key in known_fields
                                          else "unreadable_or_unresolved",
                         "reviewRequired": True, "acceptedValue": None}
     return results
@@ -99,10 +149,21 @@ def audit(data, registry, recognizer, manual=None):
               "realCardAccuracy": None, "acceptedFields": {}, "businessAcceptance": "not_performed"}
     try:
         if manual:
-            if not manual.get("annotationVerified") or manual.get("sourceSha256") != hashlib.sha256(data).hexdigest():
+            if manual.get("schemaVersion") not in {None, "manual-card-geometry/1"}:
+                raise ValueError("unsupported_manual_annotation_version")
+            if manual.get("side") not in {"front", "back"}:
+                raise ValueError("manual_annotation_requires_explicit_side")
+            if manual.get("coordinateFrame") not in {
+                    None, "original_image_pixel_edges", "exif_corrected_image_pixel_edges"}:
+                raise ValueError("unsupported_manual_coordinate_frame")
+            if manual.get("annotationVerified") is not True or manual.get("sourceSha256") != hashlib.sha256(data).hexdigest():
                 raise ValueError("manual_annotation_unverified_or_source_hash_mismatch")
-            source_corners = manual["corners"]
-            corners = [project(exif, p) for p in source_corners]
+            if manual.get("coordinateFrame") == "exif_corrected_image_pixel_edges":
+                corners = manual["corners"]
+                source_corners = [project(inverse(exif), p) for p in corners]
+            else:
+                source_corners = manual["corners"]
+                corners = [project(exif, p) for p in source_corners]
             result["boundary"] = {"method": "explicit_manual_corners", "status": "manual_not_automatic"}
         else:
             corners, evidence = detect_boundary(corrected)
@@ -136,6 +197,8 @@ def audit(data, registry, recognizer, manual=None):
         result["transforms"]["planeToOriented"] = rotate
         if manual:
             fields = manual["fields"]
+            if not isinstance(fields, dict) or not 1 <= len(fields) <= len(ALL_FIELDS):
+                raise ValueError("manual_annotation_requires_explicit_field_regions")
             template = {"id": manual.get("templateId", "manual-reference"),
                         "side": manual["side"], "fields": fields}
             aligned, registration = rotated, [1, 0, 0, 0, 1, 0, 0, 0]
@@ -143,8 +206,7 @@ def audit(data, registry, recognizer, manual=None):
             result["template"] = {"status": "manual_reference_only_not_automatic_identity",
                                   "id": template["id"], "side": template["side"]}
         else:
-            diagnostic = _read(recognizer, rotated)
-            matched, detection = detect_template(rotated, diagnostic, recognizer, registry, time.monotonic() + 60)
+            matched, detection = registered_frame(rotated, registry, recognizer)
             result["template"] = detection
             if matched is None:
                 raise ValueError("no_registered_reference_template")
@@ -172,8 +234,8 @@ def audit(data, registry, recognizer, manual=None):
         stages["06-field-roi-overlay.png"] = overlay
         result.update(status="localized", fields=fields,
                       registrationScope="manual_reference_only" if manual else "registered_template")
-    except ValueError as exc:
-        result["reason"] = str(exc)
+    except (ValueError, KeyError, TypeError) as exc:
+        result["reason"] = str(exc) if isinstance(exc, ValueError) else "invalid_geometry_annotation_structure"
     result["seconds"] = time.perf_counter() - started
     return result, stages
 
@@ -197,14 +259,30 @@ def save_debug(directory, result, stages):
             draw.rectangle((0, 0, image.width, 40), fill="white")
             draw.text((8, 8), "NOT ESTABLISHED - see debug.json; no fabricated geometry", fill="red")
             status[name] = "unavailable_marked_passthrough"
+        # Debug files have explicit pixel frames; hidden EXIF must not rotate a
+        # viewer a second time or copy GPS/device metadata into derived crops.
+        image = image.copy()
+        image.info.clear()
         image.save(directory / name, "PNG")
     field_directory = directory / "fields"
     field_directory.mkdir(mode=0o700)
     if result["status"] == "localized":
-        for key, field in result["fields"].items():
+        sheet = Image.new("RGB", (900, max(1, len(result["fields"])) * 120), "white")
+        sheet_draw = ImageDraw.Draw(sheet)
+        for index, (key, field) in enumerate(result["fields"].items()):
             if key not in ALL_FIELDS:
                 raise ValueError("Unknown field filename")
-            stages["05-template-aligned.png"].crop(field["box"]).save(field_directory / (key + ".png"), "PNG")
+            crop = stages["05-template-aligned.png"].crop(field["box"])
+            crop.info.clear()
+            crop.save(field_directory / (key + ".png"), "PNG")
+            thumb = crop.copy()
+            thumb.thumbnail((680, 90))
+            sheet_draw.text((10, index * 120 + 20), key, fill="black")
+            sheet.paste(thumb, (210, index * 120 + 12))
+        sheet.save(directory / "07-field-contact-sheet.png", "PNG")
+        result["contactSheet"] = "produced_manual_reference" if result.get("registrationScope") == "manual_reference_only" else "produced"
+    else:
+        result["contactSheet"] = "unavailable_no_registered_fields"
     result["debugStages"] = status
     (directory / "debug.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -216,6 +294,8 @@ def main():
     parser.add_argument("--templates")
     parser.add_argument("--manual", help="Verified source-bound corner/field annotation JSON")
     args = parser.parse_args()
+    if Path(args.image).stat().st_size > MAX_IMAGE:
+        raise ValueError("Image exceeds the existing upload size limit")
     data = Path(args.image).read_bytes()
     manual = json.loads(Path(args.manual).read_text(encoding="utf-8")) if args.manual else None
     result, stages = audit(data, TemplateRegistry(args.templates), Tesseract(), manual)

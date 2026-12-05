@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "real-template-definition/1",
+  "id": "synthetic-annotation-ui-v1",
+  "version": "1",
+  "side": "back",
+  "status": "pending_owner_visual_approval",
+  "automaticRegistrationEnabled": false,
+  "canonical": {
+    "size": [800, 600],
+    "aspectRatio": 1.3333333333333333,
+    "coordinateFrame": "oriented_card_normalized"
+  },
+  "registration": {
+    "kind": "printed_label_landmarks",
+    "landmarks": [
+      {
+        "field": "usage",
+        "text": "کاربری",
+        "point": [0.6875, 0.325],
+        "region": [0.5625, 0.25, 0.8125, 0.4]
+      }
+    ],
+    "identityVerification": "required_not_implemented_by_export"
+  },
+  "fields": {
+    "usage": {
+      "region": [0.15, 0.25, 0.5, 0.5],
+      "labelRegion": [0.5625, 0.25, 0.8125, 0.4],
+      "label": "کاربری",
+      "profile": "text",
+      "recognition": {"languages": ["fas", "eng"], "psm": 6}
+    },
+    "model_year": {
+      "region": [0.2, 0.6, 0.4, 0.7],
+      "label": "مدل",
+      "profile": "digits",
+      "recognition": {"languages": ["fas", "eng"], "psm": 6}
+    }
+  }
+}
