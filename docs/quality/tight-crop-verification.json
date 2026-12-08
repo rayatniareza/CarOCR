@@ -1,0 +1,69 @@
+{
+  "scope": "tight_crop_outline_and_completeness_investigation",
+  "normalizationVersion": "card-normalization/2",
+  "implementation": [
+    "vehicle_ocr/tight_crop.py",
+    "vehicle_ocr/boundary_audit.py",
+    "vehicle_ocr/image_normalization.py"
+  ],
+  "syntheticTightCrop": {
+    "report": "docs/quality/tight-crop-synthetic-v1/results.json",
+    "completeRoundedNormalized": 6,
+    "completeRoundedTotal": 6,
+    "genuinelyClippedRejected": 5,
+    "genuinelyClippedTotal": 5,
+    "unprovenRectangularCasesRejected": 2,
+    "allExpectationsMatched": true,
+    "maxIndependentPointDeviationPixels": 0.12138935229119592,
+    "independentRealValidation": false
+  },
+  "existingNormalizationBenchmark": {
+    "report": "docs/quality/normalization-synthetic-v3-tight-crop/results.json",
+    "validNormalized": 16,
+    "validTotal": 16,
+    "invalidRejected": 4,
+    "invalidTotal": 4
+  },
+  "regression": {
+    "focusedPassed": 15,
+    "focusedTotal": 15,
+    "initialFocusedFailure": "One assertion omitted a valid rejection reason; no clipped input was incorrectly accepted",
+    "fullRun": 93,
+    "fullPassed": 92,
+    "fullSkipped": 1,
+    "seconds": 98.089,
+    "actualTesseractEnabled": true
+  },
+  "freezeVerification": {
+    "v2SourceFiles": 23,
+    "existingGeometryFixtureFiles": 18,
+    "existingNormalizationFixtureFiles": 21,
+    "mismatches": 0
+  },
+  "realReferenceSummary": {
+    "approvedImagesOnly": true,
+    "bothImageDimensions": [1031, 629],
+    "imageAspectRatio": 1.6391096979332274,
+    "verifiedPhysicalAspectRatio": null,
+    "eitherSourceHasExifPayload": false,
+    "explicitGeometricCropTagsPresent": false,
+    "readingOrientationDegreesCCW": 0,
+    "distinctStaticLabelCountsByRotation": [4, 0, 0, 0],
+    "rearPhysicalExtentEstablished": false,
+    "frontPhysicalExtentEstablished": false,
+    "incompleteContentProven": false,
+    "completeImageBoundsProven": false,
+    "rearTopBottomGradientSupport": [0.2918108419838524, 0.7254901960784313],
+    "frontTopBottomGradientSupport": [0.5340253748558247, 0.5236447520184544],
+    "specificBlocker": "Full frame, gradient-line and rounded-outline proposals do not establish closed physical card extents; no trusted complete-crop provenance",
+    "normalizedRearPath": null,
+    "sensitiveVisualDiagnosticsOutsideRepository": true
+  },
+  "ocrSettingsChanged": false,
+  "orientationAdmissionThresholdsChanged": false,
+  "realFieldCoordinatesDefined": false,
+  "businessValidationOrAcceptanceChanged": false,
+  "additionalRealImagesOpened": false,
+  "committed": false,
+  "pushed": false
+}

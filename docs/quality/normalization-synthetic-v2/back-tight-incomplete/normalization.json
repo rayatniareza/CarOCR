@@ -1,0 +1,34 @@
+{
+  "version": "card-normalization/1",
+  "status": "rejected",
+  "sourceSha256": "efbce9cc8d8921ce6529e728e532e786e0cda994844b0208e395a080295a6b1f",
+  "configuration": {
+    "id": "synthetic-renderer-4x3-v1",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "Known synthetic renderer plane, not Iranian card dimensions"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalizedSha256": null,
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1535,
+    1160
+  ],
+  "exifOrientation": 1,
+  "reason": "no_supported_card_boundary",
+  "seconds": 0.2641580000054091
+}

@@ -1,0 +1,100 @@
+{
+  "version": "card-normalization/2",
+  "status": "rejected",
+  "sourceSha256": "6fc8938c75d1c5995e3421518ba7903910de69cb7f79c5b548e1b4677f86ebb4",
+  "configuration": {
+    "id": "known-synthetic-rounded-4x3",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "synthetic renderer only; not real-card aspect evidence"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalizedSha256": null,
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1600,
+    1192
+  ],
+  "exifOrientation": 1,
+  "reason": "no_supported_card_boundary",
+  "boundaryCandidates": [
+    {
+      "method": "external_background_quad",
+      "status": "rejected",
+      "reason": "no_supported_card_boundary"
+    },
+    {
+      "method": "four_observed_rounded_corner_extrema",
+      "status": "rejected",
+      "cornerPatchNoise": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cornerBackgroundDisagreement": 0.0,
+      "corners": [
+        {
+          "index": 0,
+          "arcPoints": 54,
+          "centerLocal": [
+            70.23068890148517,
+            70.23569824721291
+          ],
+          "radius": 70.23954751133776,
+          "rmsPixels": 0.05051128980969329,
+          "inferredEdgeInsets": [
+            -0.008858609852595123,
+            -0.003849264124852425
+          ]
+        },
+        {
+          "index": 1,
+          "arcPoints": 54,
+          "centerLocal": [
+            70.36642911276503,
+            70.39998856070623
+          ],
+          "radius": 70.4244538716257,
+          "rmsPixels": 0.08527805464358199,
+          "inferredEdgeInsets": [
+            -0.05802475886066816,
+            -0.024465310919467242
+          ]
+        },
+        {
+          "index": 2,
+          "arcPoints": 46,
+          "centerLocal": [
+            69.72712127453906,
+            61.98106834178918
+          ],
+          "radius": 69.68219012478951,
+          "rmsPixels": 0.06631354578038187,
+          "inferredEdgeInsets": [
+            0.044931149749544375,
+            -7.701121783000332
+          ],
+          "reason": "rounded_outline_extends_outside_capture"
+        }
+      ],
+      "scope": "near_frontal_rounded_physical_outline_only",
+      "contrastThreshold": 115.0,
+      "reason": "rounded_outline_extends_outside_capture"
+    }
+  ],
+  "seconds": 0.283580300048925
+}

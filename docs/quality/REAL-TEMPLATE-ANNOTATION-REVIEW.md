@@ -1,5 +1,10 @@
 # Real reference annotation and visual approval
 
+**Workflow update:** the current task replaces manual reference geometry with
+automatic normalization. See [`AUTOMATIC-NORMALIZATION.md`](AUTOMATIC-NORMALIZATION.md).
+The manual-corner instructions below are historical/legacy mode only; they are
+not a workaround for a rejected normalization.
+
 ## Status
 
 **Tool verification complete in the attached Chromium; real template pending

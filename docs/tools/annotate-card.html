@@ -9,17 +9,25 @@ canvas{display:block;cursor:crosshair}#status{min-height:20px}fieldset{margin:8p
 pre{white-space:pre-wrap}#contact canvas{max-width:100%;height:auto}button{padding:5px}
 </style>
 <h1>Local reference annotation</h1>
+<p>For prepared, preloaded rear-card sessions, use the simplified
+<a href="rectangular-roi.html">rectangular field editor</a> through its private local session launcher.
+The legacy import/geometry workflow below remains available for existing annotations.</p>
 <p class="warn">No uploads or external services. Save images, annotations, template drafts and crops only in the approved private folder, never Git.
 Manual verification defines a reference, not accuracy or automatic template support.</p>
-<p>1. Load approved rear image. Click four visible corners clockwise from displayed top-left; drag a handle or edit its coordinates.
-2. Set plane dimensions and rotation, then Rectify. 3. Draw each actual value box (optional separate label box).
-4. Verify canonical preview and crops. Export private annotation; request visual approval before finalizing a template.</p>
+<p>Normal workflow: run the local automatic normalizer, review its output, then load <code>normalized.png</code> here.
+Keep ROI-only mode enabled. Select a field, draw/edit its value box, preview crops, and export normalized coordinates.
+No corner selection, crop, rotation or perspective adjustment is required.</p>
+<details><summary>Legacy raw-image manual geometry (not the normalization workflow)</summary>
+Disable ROI-only mode only to inspect older manual annotations. Select four visible physical corners clockwise from displayed top-left;
+set plane dimensions/rotation and rectify before drawing regions. This legacy mode is not used to obtain normalization results.</details>
 <label>Local image <input id="file" type="file" accept="image/jpeg,image/png"></label>
 <label>Import annotation JSON <input id="import" type="file" accept=".json,application/json"></label>
+<p><label><input id="normalized" type="checkbox" checked>Input is a CLI-normalized PNG: ROI-only mode (no further geometry)</label></p>
 <fieldset><legend>Reference geometry</legend>
 <label>Side <select id="side"><option value="back">Back</option><option value="front">Front</option></select></label>
 <label>Template ID <input id="template" value="iran-vehicle-back-reference-v1" maxlength="80"></label>
 <label>Version <input id="version" value="1" maxlength="20"></label>
+<span id="manualGeometry" hidden>
 <label>Plane width <input id="width" type="number" min="64" max="2400"></label>
 <label>Plane height <input id="height" type="number" min="64" max="2400"></label>
 <label>Rotate CCW <select id="angle"><option>0</option><option>90</option><option>180</option><option>270</option></select></label>
@@ -27,6 +35,7 @@ Manual verification defines a reference, not accuracy or automatic template supp
 <label>Corner <select id="corner"><option value="0">1 TL</option><option value="1">2 TR</option><option value="2">3 BR</option><option value="3">4 BL</option></select></label>
 <label>X <input id="cx" type="number" step="0.1"></label><label>Y <input id="cy" type="number" step="0.1"></label>
 <button id="setCorner">Apply corner</button>
+</span>
 </fieldset>
 <fieldset><legend>Field regions in canonical orientation</legend>
 <label>Field <select id="field"></select></label>
@@ -44,7 +53,7 @@ Manual verification defines a reference, not accuracy or automatic template supp
 <button id="fit">Fit viewport</button>
 <p id="status" role="status">No file selected. No reference coordinates assumed.</p>
 <div id="viewport"><canvas id="canvas" role="img" tabindex="0" aria-label="Reference image and editable geometry"></canvas></div>
-<p><label><input id="verified" type="checkbox">I verified visible physical corners, side, orientation, canonical alignment and every retained value/label ROI.</label>
+<p><label><input id="verified" type="checkbox">I approved the displayed reference orientation/alignment, side and every retained value/label ROI (and visible corners if using legacy mode).</label>
 <button id="download">Export private annotation JSON</button>
 <button id="exportTemplate">Export unapproved template definition</button>
 <button id="visuals">Generate local approval previews</button></p>

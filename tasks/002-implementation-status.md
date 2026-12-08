@@ -676,3 +676,696 @@ rotation/margin/resolution/skew/perspective/placement/partial/unsupported tests
 remain blocked until verified reference definition. Transformed-reference
 robustness will not count as independent real-card validation. Other sample
 images remain unauthorized and unopened. **Stop at owner visual approval gate.**
+
+## Automatic card image normalization
+
+**Executable stage and ROI-only workflow implemented; real-reference acceptance
+blocked. No normalized real rear-reference image was generated.**
+The prior manual-corner workflow is not a workaround for this task.
+
+Details/commands/limits:
+[`docs/quality/AUTOMATIC-NORMALIZATION.md`](../docs/quality/AUTOMATIC-NORMALIZATION.md).
+Evidence: `docs/quality/normalization-verification.json`.
+
+Implementation:
+
+- `vehicle_ocr/image_normalization.py`: reusable `normalize` callable and CLI,
+  bounded EXIF decode, conservative boundary detection, observed external-edge
+  line refinement, automatic global printed-label cardinal orientation, skew/
+  perspective correction, configured aspect policy and one final resampling.
+  Original bytes/hashes and forward/inverse transforms retained. No ROI, manual
+  corners, per-image pose override, field values or template registry inputs.
+- `document_geometry.detect_boundary` gains optional working-resolution/edge
+  guard parameters; existing defaults/legacy behavior remain unchanged.
+- Known renderer profile: 1600×1200 / 4:3, synthetic only. Provisional default:
+  1600×1000 / 8:5 **canvas**, not official physical dimensions. Unknown card ratio
+  permits near-rectangular isotropic fitting only; uncertain perspective rejects.
+- Existing annotation tool defaults to normalized-PNG ROI-only mode. Geometry
+  controls hidden/disabled; no second warp. Load, select field, draw/move/resize,
+  preview and export `normalized-card-rois/1` relative to normalized dimensions.
+  No real field coordinates were defined.
+- `tests/test_normalization.py`: nine new unit tests.
+  `tests/normalization_benchmark.py`: immutable additional captures, real local
+  Tesseract orientation, independent geometry and printed-ink measurements.
+
+Executed results:
+
+- Final synthetic benchmark: **16/16** valid normalized, **4/4** invalid/
+  incompatible cases rejected; orientation and 1600×1200 dimensions **16/16**.
+  Includes margins/placement, cardinal/EXIF rotations, 7-degree skew, perspective,
+  half/double resolution, tight complete and incomplete captures.
+- Mean/max renderer row-center displacement **.029/.312 px**; actual printed-label
+  ink-centroid displacement **.075/.846 px**; minimum boundary IoU **.999690**.
+  These are repeated synthetic content, not independent real-card accuracy.
+- Original-vs-normalized images and montage:
+  `docs/quality/normalization-synthetic-v2/`; initial run preserved in `-v1/`.
+  Final executable smoke output: `docs/quality/normalization-cli-smoke/`.
+- Actual Chromium: **18/18** normalized ROI-only checks and **44/44** legacy checks
+  passed. Unchanged input pixels, geometry lock, ROI schema/import/crops tested;
+  no observed HTTP/HTTPS requests and zero console errors. Only synthetic images
+  entered browser automation.
+- Final full actual-Tesseract suite: **87 run, 86 passed, 1 POSIX-only skip**,
+  **92.004 seconds**. Earlier failed run caught an image/text normalization module
+  naming collision; corrected by moving the image implementation and restoring
+  the original text module exactly. Do not count that failed run as a pass.
+- Hash verification: zero mismatches for **23 frozen V2 implementation files**,
+  **18 existing geometry fixture files**, **21 new normalization fixture files**.
+  OCR, text normalization, validation/acceptance policies and operational registry
+  unchanged. The frozen API pipeline has not been silently switched to unapproved
+  real geometry.
+
+Real-reference blocker:
+
+- Only approved `rear.jpg` and `front.jpg` were processed. Both return
+  `background_or_tight_crop_ambiguous`; output path is `null`.
+- Final private diagnostics:
+  `C:\Users\r.rayatnia\Downloads\CarOcr\geometry-debug-20261202\rear-normalization-final-20261206\`
+  and sibling `front-normalization-final-20261206\`. Original bytes, explicit
+  rejected comparison and metadata saved; **no `normalized.png` exists**.
+- Physical card corners cannot be inferred from file bounds. No real transformed
+  consistency/accuracy claim, guessed physical ratio, invented normalized image
+  or manually selected geometry was substituted.
+- To unblock, a newly **explicitly authorized complete near-frontal rear capture**
+  with visible external margins is needed, not user corner selection/rotation.
+  Arbitrary real perspective additionally needs independently established aspect
+  evidence or separately approved further geometry work.
+
+**Task not accepted as complete for real-reference delivery.** Stop before any
+real-card ROI definition/extraction. Await reliable authorized input and subsequent
+owner normalized-image approval. No dependencies installed, commits or pushes.
+
+## Tight-crop handling and real boundary investigation
+
+Investigated both existing authorized references before requesting another image.
+Report: [`docs/quality/TIGHT-CROP-INVESTIGATION.md`](../docs/quality/TIGHT-CROP-INVESTIGATION.md);
+machine summary: `docs/quality/tight-crop-verification.json`.
+
+Changes:
+
+- Added `vehicle_ocr/tight_crop.py`, a bounded observed-rounded-outline fallback.
+  Complete zero-side-margin cards can normalize from four independently fitted
+  corner arcs with consistent in-frame extrema. Surrounding side background is
+  no longer universally mandatory. No unconditional file-rectangle fallback.
+- Existing external-boundary detection remains first. Normalization version
+  `card-normalization/2` retains boundary-candidate rejection evidence.
+  Field-independent rectification and provenance are reused.
+- Added `vehicle_ocr/boundary_audit.py`: dimensions/aspect, unchanged-policy
+  cardinal orientation votes, image-frame/axis-gradient/slanted-gradient/rounded
+  candidates, edge proximity, border-contact screen and per-candidate reasons.
+  It generates private overlays, edge maps, actual corner/perimeter views, support
+  plots, a rejection-reason sheet and a local HTML index.
+- No OCR engine/settings, orientation thresholds, field coordinates, validators,
+  business acceptance policies or frozen baselines changed. Existing orientation
+  probe calculation was exposed for diagnostics without changing its decisions.
+
+Actual results:
+
+- Both real files: **1031×629**, image aspect **1.639110**, upright **0°** with
+  four static-label matches versus zero at the other three rotations.
+- Neither file establishes a complete closed physical outline. Strong vertical
+  candidates do not prove physical material edges; top/bottom gradient supports
+  are rear **29.2%/72.5%**, front **53.4%/52.4%**. Bounded slanted search does not
+  recover supported horizontal boundaries.
+- Mixed corner patches do not establish the four independent corner cutouts
+  needed by the supported rounded-outline model. File bounds, readable labels
+  and matching image sizes do not independently prove complete-crop provenance.
+- Dark-edge screening shows no conclusive glyph clipping. **Do not call the
+  images proven incomplete**; they remain complete-vs-incomplete ambiguous.
+- Complete zero-margin rounded synthetic captures: **6/6 normalized**, including
+  cardinal rotations, half resolution and JPEG. Genuinely clipped captures:
+  **5/5 rejected**. Two unproven rectangular cases also reject, including one
+  whose renderer completeness is not observable in its pixels.
+- Independent synthetic point deviation: **.1214 px maximum**.
+  Existing 20-case normalization benchmark: **16/16** valid normalized,
+  **4/4** invalid/incompatible rejected, unchanged geometric measurements.
+- Focused unit checks **15/15 passed**. Initial assertion-reason mismatch was
+  corrected without relaxing production rejection. Full actual-Tesseract suite:
+  **93 run, 92 passed, 1 POSIX-only skip**, **98.089 seconds**.
+- Hash verification: zero mismatches for **23 frozen V2 source**, **18 geometry
+  fixture**, **21 normalization fixture** files.
+
+Final private rear diagnostic index:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\geometry-debug-20261202\rear-tight-crop-audit-20261206-v3\index.html`
+
+Front: sibling `front-tight-crop-audit-20261206-v3\index.html`.
+All detailed real candidate coordinates and sensitive images remain outside Git.
+No real image was opened through assistant-facing image/browser tools.
+
+**Evidence-based blocker:** physical extents remain unverified, not merely
+background absent. No normalized real rear-reference image exists. After local
+evidence review, request an explicitly authorized new rear reference showing the
+complete physical outline (external margins or clearly observable full corner
+outlines); no manual geometry correction is requested. Stop before real field ROI
+definition/extraction. No additional real files, dependencies, commits or pushes.
+
+## Real-card normalization redesign — isolated development comparison (2026-12-06)
+
+**Owner visual-review checkpoint, not production admission or real-card accuracy.**
+The later authorized 15-image batch supersedes the earlier request for another
+reference. No additional private images were sought.
+
+The original default normalizer was rerun unchanged: **0 accepted / 15 rejected**,
+all matching the preceding batch decisions. Its two actually computed rejected
+quadrilaterals were separately rendered as experimental hypotheses, not promoted
+to operational successes.
+
+Executable experiments and all real images/reports remain outside the repository:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\normalization-test\results\redesign-20261206`
+
+Open `index.html` there. It has one compact section per input, original/boundary/
+rectified/standardized comparisons, A–E method buttons, alternative hypotheses,
+collapsed technical metadata and a rear-evidence gallery at identical 1600×1000
+canvas dimensions. No review form is required. `REPRODUCE.md` contains exact
+commands; `comparison.json` contains complete timings, transforms and evidence.
+
+| Method (15 inputs each) | Inputs with candidate images | Boundary hypotheses | Rendered candidate images | Auto accepted | No usable boundary | Detection seconds* |
+|---|---:|---:|---:|---:|---:|---:|
+| A — unchanged baseline / its rejected quads | 2 | 2 | 4 | 0 | 13 | 4.479 |
+| B — OpenCV contours | 12 | 20 | 25 | 0 | 3 | .388 |
+| C — edges + Hough intersections | 13 | 39 | 57 | 0 | 2 | 1.500 |
+| D — robust Huber four-edge fitting | 13 | 36 | 53 | 0 | 2 | 2.219 |
+| E — combined selection | 14 | 38 | 55 | 0 | 1 | 2.224 |
+
+*Detection includes necessary common preprocessing and upstream detectors:
+D is initialized by B/C; E includes B/C/D. Baseline A time is its full unchanged
+normalization call. These are not end-to-end timing equivalents. Rendering
+seconds respectively: **1.626 / 12.521 / 26.522 / 25.547 / 27.307**.
+Shared static-label orientation, feature matching and transformed-copy diagnostics
+are separate. The first invocation hit a 120-second harness limit after 13
+checkpoints; safe resume preserved incomplete artifacts and completed the last
+two. Completed per-method sums exclude wasted interrupted work.
+
+All **194** rendered images are explicitly unverified experimental candidates.
+Ambiguous reading direction generates two alternatives, so image counts exceed
+boundary counts. B–E have no operational admission path: zero auto acceptance is
+an intentional experiment boundary, not a measured classifier failure. A retains
+all **15 operational rejections** independently of its four experimental images.
+Finite convex in-frame geometry and edge evidence permit rendering; they do not
+prove that a proposed quadrilateral is the complete physical card.
+
+Static-print evidence after candidate rectification identifies **12 probable rear
+inputs**, with **3 still unclassified**, and establishes a pilot reading direction
+for **8 inputs**. Side evidence is not verified layout identity. No cross-card
+layout was owner-verified; therefore **cross-card printed-row accuracy remains
+unmeasured**. The gallery must not be interpreted as a verified same-layout group.
+
+Measured consistency, not accuracy:
+
+- Four same-photo variations per input: 90° rotation, half resolution, 7° rotation
+  with photo margins and a photo-plane perspective transform.
+- B/C/D/E had **48/51/52/56 paired detections** out of 60 trials each. Conditional
+  median inverse-mapped top-quad IoU: **.9836 / .9187 / .9841 / .9741**.
+- Pairs with IoU ≥ .8: **42/34/40/41**. Missing pairs are not successes; E's extra
+  coverage does not demonstrate more stable or more correct boundaries.
+- **68** same-source interior-texture comparisons had at least 20 geometrically
+  consistent correspondences. Per-candidate displacement is in the report.
+  These are neither independent validation nor cross-card printed-row measurements.
+
+**Provisional recommendation:** use E for the owner's comparison because it offers
+the widest candidate coverage, while retaining B's contour and D's fitted-edge
+alternatives and C's fallback. Do not select a production winner from coverage.
+Contour envelopes can miss perspective; Hough can select print/background lines;
+Huber fitting inherits its seeds; combined agreement can reinforce shared mistakes.
+Full tight-crop completeness, severe perspective and consistent real printed-field
+positions remain unverified. Opposite-edge aspect estimation is not a known metric
+card ratio; identical canvases alone cannot establish reusable field alignment.
+
+Template alignment may help only after same-layout references are verified.
+Segmentation may help clutter/low contrast but needs separately approved models
+and evaluation. Neither was downloaded or integrated; simpler outputs go to the
+owner first.
+
+Executed verification:
+
+- Initial synthetic checks **5/5 passed**; final checks **6/6 passed**, including
+  PIL orientation-transfer convention.
+- All **15 sample records**, **194 candidate images**, **75 method panels** and
+  **1,233 local asset links** verified. Canvas sizes, convex in-frame quads and
+  invertible transforms passed; metadata is collapsed by default.
+- Finalization corrected a future quarter-turn orientation-transfer sign in the
+  private runner; parity checked all **194** existing candidate angles, none
+  affected. No existing image or detector decision changed. Initial report and
+  experimental hashes are preserved with a finalization audit.
+- **0 sample/evaluation errors** in completed records. Original copies/input hashes,
+  baseline fingerprints and **23 frozen V2 source hashes** remained unchanged.
+- Owner-approved OpenCV **4.12.0.88** and NumPy **2.2.6** installed only into this
+  private experiment's `experiment-deps`, not the project environment. No models.
+- No production source/configuration, Tesseract settings, OCR optimization, field
+  ROIs, validators, acceptance policies or frozen baselines changed. No commits,
+  pushes, deployments or external image processing. Only this status document
+  changed inside the repository for this task; prior user changes are preserved.
+
+**Stop here for owner image review.** No production promotion, field ROI definition
+or field extraction is authorized by these experimental results.
+
+## Prepared rectangular rear-card annotation session (2026-12-06)
+
+Owner requested a ready-to-use annotation interface after the comparison.
+Added `docs/tools/rectangular-roi.html`, `rectangular-roi.js` and the loopback-only
+`serve-annotation-session.py` as a simplified normalized-only companion to the
+existing editor. `annotate-card.html` links to it; previous legacy behavior/code
+and prior uncommitted changes are preserved.
+
+Private prepared session:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\normalization-test\results\redesign-20261206\annotation-session-20261206`
+
+- Selected existing `sample-011 / E-1-r0` after a redacted outline/layout comparison,
+  considering outline, background, visible content footprint and glare rather
+  than detector ranking alone. Its exact **1600×1000** standardized PNG bytes,
+  normalization method/configuration, transforms and provenance are preserved.
+  Selection remains **pending owner visual approval**, not proven completeness
+  or a production-accepted reference.
+- Image auto-loads. All **11 owner fields are undefined**, with no preassigned
+  coordinates. No corner/crop/rotation/perspective/dimension controls are exposed.
+- Left-button rectangular drawing in four directions, click selection, movement,
+  eight resize handles, bounds enforcement, independent dimensions, redraw,
+  delete, undo/redo, next-undefined advancement, absent status, zoom/fit, Alt-pan,
+  selected-only display and exact source-pixel crop preview.
+- Reading orientation is a separate per-field property. Coordinates are integer
+  normalized-image pixel edges `{x,y,width,height}`, independent of display scale.
+- Save writes versioned JSON under the private session's `annotations/` and
+  downloads another copy. Latest saved annotation automatically reopens; explicit
+  JSON reimport is supported. Template drafts omit source bindings and values,
+  and remain operationally unapproved.
+- `launch.ps1` starts the private server/browser or reopens the matching live
+  session. The prepared real session was opened in the owner's browser with
+  zero console errors, zero off-origin requests and no owner coordinates assigned.
+
+Verification actually executed:
+
+- `docs/tools/test-annotation-session.py -v`: **6/6 synthetic contract tests passed**.
+- `rectangular-roi-checks.js` in Chromium: **53 assertions passed** using a separate
+  synthetic image/session, covering all four directions/live preview, all eight
+  handles, bounds/zero-size refusal, movement/history, absent status, auto-advance,
+  zoom/layout resizing/pan/display scaling, exact crop pixels, orientation separation,
+  JSON export/reimport/persistence and unauthorized-save refusal.
+- Native trusted mouse drag separately matched captured source-pixel pointer
+  positions exactly and released pointer capture; saved synthetic fields restored
+  on browser reload. No regression-test coordinates were placed on the real card.
+- One auto-advance defect found during testing was corrected before handoff.
+- Private verification confirms reference bytes and production source hashes
+  unchanged. Reusable templates exclude private source bindings and field values.
+  Launcher reopening was executed successfully against the live session.
+
+No normalization, OCR/Tesseract, field extraction or operational-policy changes.
+No new dependencies, commits, pushes or additional private-image searches.
+**Stop and wait for owner rectangular field annotations.**
+
+## Exact owner ROI application — provisional visual review (2026-12-06)
+
+Validated the explicitly supplied owner export without changing it:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\annotation-20261206T132517124661Z-f07bccfa.json`
+
+- Schema, reference PNG identity, original source hash, rear side, template ID/
+  version, **1600×1000** canonical dimensions, normalization method/configuration
+  and field identifiers match the prepared session. Canvas aspect is **1.6**;
+  physical metric aspect remains unverified.
+- **7 defined in-bounds rectangular fields**, **4 explicitly not present**
+  (`capacity`, `fuel_type`, `body_number`, `serial_number`), **0 incomplete** fields.
+  All field reading orientations are **0°**.
+- `system` and `type` overlap by **403×4 pixels**. Reference approval remains
+  `pending_owner_visual_approval` in the authoritative file. No pre-existing
+  owner-verified cross-card layout mapping exists.
+- Reported these findings before application. Owner explicitly selected
+  **proceed with provisional review**, retaining exact coordinates and pending
+  approval rather than claiming verified compatibility.
+
+Private output:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\normalization-test\results\redesign-20261206\roi-template-review-20261206`
+
+`index.html` was opened in the owner's browser. Reopen using `launch-review.ps1`
+in that folder. Exact generation command and output structure are in `README.txt`.
+
+- **1 reference + 7 provisional other rear candidates** displayed. All share the
+  E configuration, 1600×1000 canvas and isotropic-canvas aspect policy. Exact
+  selected submethods are labeled individually; reference plus two other images
+  share the reference submethod. No layout or normalization difference is hidden.
+- **7 excluded inputs:** 4 unresolved reading orientation, 2 without established
+  rear-side evidence, 1 without an E boundary candidate. Existing unsuccessful
+  samples and all prior outputs were preserved.
+- Created normalized image copies, all-box overlays, individual field crops,
+  per-card contact sheets and a field-by-field comparison view.
+  **56 crops** use the exact integer owner rectangles, without shifting, scaling,
+  registration or per-image corrections.
+- Fields marked absent produce no inferred box/crop. That status belongs to the
+  reference annotation and does not assert absence on every other candidate.
+- Non-OCR texture matching outside defined value rectangles provides diagnostic
+  displacement only. Most comparisons lack sufficient matches; the one with
+  12 consistent matches covers a narrow part of the card. No whole-card alignment
+  or correct value localization is established.
+
+Verification actually executed:
+
+- **3 synthetic overlap checks**; **56 exact crop dimension/raw-pixel comparisons**;
+  source PNG hash parity and **264 local asset-link checks** passed.
+- Browser: **128 image elements decoded**, **16 full-card images** at consistent
+  canonical/display dimensions, reference-first order, working field comparison
+  navigation and collapsed metadata.
+- **73 captured loopback requests**, **0 failed/off-origin requests**, **0 console
+  errors**. Private image pixels were not returned through browser tools.
+- Original annotation JSON, existing candidate images/metadata and production
+  Python source hashes remained unchanged.
+
+Only this status document changed inside the repository for this task; validation/
+application scripts, reports and sensitive crops remain private outside Git.
+No OCR/Tesseract execution, normalization changes, field-coordinate adjustments,
+operational-policy changes, dependencies, commits or pushes.
+
+**No other image is yet verified compatible; no field-localization success is
+claimed. Stop for owner visual approval before any OCR extraction.**
+
+## Multi-template classification experiment and registry proposal (2026-12-07)
+
+Owner identified wire-type and QR-type rear-card families after ROI comparison.
+Implemented an **isolated experimental stage**, not an operational pipeline change:
+
+- Reusable implementation/tests: `docs/experiments/template_classification/`.
+- Proposed architecture:
+  [`docs/architecture/MULTI-TEMPLATE-CLASSIFICATION.md`](../docs/architecture/MULTI-TEMPLATE-CLASSIFICATION.md).
+- Private source-bound selections, images, banks, registry and review data:
+  `C:\Users\r.rayatnia\Downloads\CarOcr\template-classification-test\results`.
+- Actual review: `run-20261207\index.html`; reopen with that folder's
+  `launch-review.ps1`. Exact reproduction commands are in its `README.md`.
+
+Visual investigation found positive segmented contact-pad graphics and QR-like
+panels, not a rule that missing QR means wire. Contact material/wire technology
+is not independently verified. Static printed-label bands are matching landmarks,
+not new field rectangles. QR/barcode payloads and variable field values are not
+classification inputs. A colored/stamped header region is separately flagged as
+a possible overlay/additional printed variant, not asserted to be a third layout.
+
+All **15 unique source files / 194 normalized candidates** were evaluated;
+**8** sources have rear evidence and an orientation-established candidate.
+Different photos may still depict the same physical card. Candidate counts are
+never treated as independent cards. All original operational baseline rejections
+remain unchanged; the **1 experimental no-candidate failure** is reported
+separately from classification uncertainty.
+
+| Method | Wire proposals | QR proposals | Ambiguous/unknown | Normalization failure | Measured seconds |
+|---|---:|---:|---:|---:|---:|
+| A — OpenCV QR geometry, no decoding | 0 | 4 | 10 | 1 | 12.371 |
+| B — independent finder triples/contact motif | 1 | 2 | 11 | 1 | .874 |
+| C — static-print region matching | 1 | 1 | 12 | 1 | 1.244 |
+| D — combined positive evidence, can abstain | 1 | 3 | 10 | 1 | 14.491 inclusive |
+
+D fusion alone: **.0011 seconds**. Inclusive D includes A/B/C. Timings exclude
+file I/O/resizing, original-photo QR diagnostics and reference sensitivity work.
+Full method status/family agreement: **5/15 sources**, including shared
+abstentions/failure; some disagreement: **10 sources**. D status/family signatures
+vary across candidates on **10/14 sources with candidates**.
+
+**Important limitations, surfaced in the review:**
+
+- C's two identified source families are prototype self-matches, not demonstrated
+  cross-card layout generalization. C/D remain stable on the ten same-reference
+  self/shift/lighting/blur/half-resolution probes, but those are not independent
+  validation.
+- The exact annotated reference's A/B QR results are **Unknown**. C matches its
+  own reference; other normalized candidates from that source provide A/B QR
+  clues. No claim is made that the exact PNG's QR was successfully detected.
+- B finds a positive contact motif on another source, which has contradictory A
+  evidence; D abstains. QR geometry can produce misleading proposals on bad crops.
+- No classification accuracy, calibrated confidence or operational winner is
+  claimed. Retain independent A/B evidence and D abstention for review; C needs
+  owner-confirmed references and independent cross-card evaluation.
+
+Registry proposal:
+
+- Draft IDs `rear-wire-candidate-v1` and `rear-qr-candidate-v1`, pending owner
+  family/printed-layout confirmation. Family, side and layout are separate.
+- Generic ID/version/dimensions/aspect/normalization/features/reference/ROI-binding/
+  verification metadata. More layouts can be registered without changing OCR or
+  validation. Physical aspect remains nullable.
+- Existing `vehicle_ocr/templates.py::TemplateRegistry` is unchanged. The draft
+  companion cannot perform operational lookup or enable templates; it does not
+  weaken approved-reference, alignment or field/label ROI requirements.
+- Existing owner annotation is **proposed for the QR draft** without renaming or
+  migration. Exact seven rectangles, four absent fields, reading angles, reference
+  hash, normalization config, pending approval and 4-pixel overlap are preserved.
+  The wire draft has **no copied field ROIs**.
+- Provisional references: existing wire-appearance prototype and exact annotated
+  QR-appearance reference. Both suitability decisions await owner confirmation.
+
+Review page was opened in the owner's browser with separate wire/QR/unknown/
+normalization-failure groups, originals, normalized/evidence images, per-method
+results and collapsed details. Owner can confirm/correct family, mark unknown,
+name a new printed variant and mark the selected normalized image unsuitable.
+ROI association and reference suitability have separate approvals. JSON export
+contains only explicitly reviewed records plus an unreviewed list; it never
+activates templates. No real owner labels were filled by the agent.
+
+Executed verification:
+
+- **17/17 tests passed:** 14 synthetic classification/registry tests and 3 existing
+  operational-registry regressions. Includes QR/contact positives, ordinary square/
+  barcode distractors, absent/unreadable evidence, conflicts, unknown/unsupported/
+  failed cases, candidate aggregation, ID lookup/extensibility and activation refusal.
+- **17 actual-browser synthetic UI assertions passed**; JSON download completed.
+  Confirmation, correction, unknown, additional variant, unsuitable candidate,
+  source identity, independent ROI/reference approvals and export were exercised.
+- Real review: **15 unique source sections**, **46 decoded image elements**,
+  collapsed metadata, no preapproved classifications/associations/references;
+  **48 loopback requests**, **0 failed/off-origin requests**, **0 console errors**.
+- **91 local asset links**, all **194 candidate identities**, source copies and
+  owner annotation parity verified. Classification patches lie outside all seven
+  defined reference value rectangles.
+- Original input/candidate PNGs, annotation bytes/fields/status and production
+  sources/registries unchanged. **23 frozen source hashes** and **18 frozen
+  baseline hashes** match. No OCR/Tesseract execution was needed or performed.
+- Reused previously approved isolated OpenCV/NumPy; no installations or models.
+  Source-bound prototype choices were moved to explicit private input data after
+  execution; the classifier implementation/parameters/decisions were not changed.
+
+No second-template ROI annotation, normalization redesign, canonical field changes,
+validation/policy changes, operational activation, commits, pushes or deployment.
+**Stop for owner confirmation of families, printed layouts, ROI association and
+the second-layout reference before any further annotation or OCR work.**
+
+## Targeted metallic contact-chip versus QR experiment (2026-12-07)
+
+Owner clarified that the historical `wire` family is a visible SIM-like metallic
+contact chip, **not** a thread, antenna, wire or decorative line. Canonical IDs
+`wire`, `qr`, `unknown` are retained; no migration or historical-result rewrite.
+
+Reusable implementation: `docs/experiments/localized_chip_qr/`.
+Design/measurement rationale:
+[`docs/architecture/LOCALIZED-CHIP-QR-CLASSIFICATION.md`](../docs/architecture/LOCALIZED-CHIP-QR-CLASSIFICATION.md).
+
+Private output:
+
+`C:\Users\r.rayatnia\Downloads\CarOcr\template-classification-test\results\localized-chip-qr-20261207`
+
+`index.html` was opened in the owner's browser; `launch-review.ps1` reopens it.
+Exact reproduction/test commands and detailed limitations are in its `README.md`.
+Sibling `localized-chip-qr-calibration-20261207` holds private measured extents,
+redacted location inspection, color statistics and shared-window derivation.
+
+### Common search region and detectors
+
+Five representative existing chip/QR extents span `[144,298,443,542]` on the
+1600×1000 canvas. Padding 48/40 pixels and outward rounding produces:
+
+- pixel `{x:90, y:250, width:410, height:340}`;
+- normalized `{x:.05625, y:.25, width:.25625, height:.34}`.
+
+This is a fixed **classification-only** region, separate from field ROIs and
+pending owner visual approval. No per-image shifts or card normalization changes.
+
+A uses local OpenCV QR geometry, nested finder triples, contrast and two-axis
+matrix texture under grayscale/CLAHE/Otsu/adaptive/scaling variants. No payload
+decoder is called; single squares/barcodes/dark blobs alone are insufficient.
+
+B uses observed warm/pale metallic HSV/LAB characteristics, connected components,
+size/shape and internal contact-pad dividing lines/intersections. Color alone is
+insufficient. LAB adapts to border tint; dark contact contours can propose regions
+when warm backgrounds merge color masks. Thin-divider contrast and short segments
+were corrected during synthetic/calibration checks before freezing the detector
+for the full run. Neither missing QR nor arbitrary yellow/orange implies chip.
+
+Both positive → ambiguous; neither → unknown. Side/orientation uncertainty is
+preserved separately and blocks source-level promotion. No exact printed-layout
+identifier or field ROI is selected.
+
+### Actual source-level results
+
+**15 source files / 194 normalized candidates**; **8** rear sources have established
+orientation. Candidate results are not independent cards.
+
+| Method | Chip (`wire`) | QR | Ambiguous/unknown | No normalized candidate |
+|---|---:|---:|---:|---:|
+| Previous combined D | 1 | 3 | 10 | 1 |
+| Localized QR only | 0 | 3 | 11 | 1 |
+| Localized chip only | 4 | 0 | 10 | 1 |
+| Localized combined | 4 | 3 | 7 | 1 |
+
+Combined detail: **4 chip / 3 QR / 6 ambiguous / 1 unknown / 1 normalization
+failure**. All six ambiguous sources have unresolved side/orientation, and some
+also have conflicting positive detections within/across unsuitable candidates.
+Five source-family proposals differ from the preceding experiment. Candidate
+decisions vary on **9/14 sources with candidates**.
+
+The exact owner-annotated reference's primary candidate now has positive **local
+OpenCV QR geometry**, without C's static-label self-match. A washed-out feature
+stays unknown rather than being assigned chip from absent QR.
+
+Detection work over 194 candidates: **38.112 s QR / 2.077 s chip**, approximately
+**40.190 s combined**; excludes I/O/rendering/sensitivity probes. HSV supports
+**63** and LAB **39** candidate-level chip detections using shared geometry
+proposals. Those are support counts, not accuracy or confidence probabilities.
+
+35 sensitivity probes comprise 5 base crops plus 30 copies with dark lighting,
+warm/cool white balance, blur, simulated reflection stripe and half resolution.
+**24/30** transformed copies retain base family; warm balance **5/5**, reflection
+stripe **3/5**. These same-photo checks are not independent validation.
+
+**Remaining limitations:** faint/washed-out metal, glare, blur, wrong normalization
+and misplaced feature windows can yield abstentions. Some bad matrix-like crops
+also create false chip evidence; contradictory/uncertain cases remain visible.
+No owner-confirmed per-source labels were supplied, so **no accuracy is claimed**.
+Seven established family proposals versus four previously is coverage, not proven
+improved accuracy. No operational integration is justified by these numbers alone.
+
+### Visual delivery and verification
+
+Crop-first page groups chip/QR/ambiguous/unknown/normalization-failed sources.
+Per source it provides original/normalized/common-window views, enlarged local
+crop, QR/chip/divider overlay, HSV/LAB/union masks, previous/new results and reasons.
+When another candidate supplies positive evidence it is explicitly shown.
+Owner can confirm/correct family, mark ambiguous/unknown or unsuitable, approve
+the shared search window and export JSON. No real owner labels were filled.
+
+Executed checks:
+
+- **11 localized synthetic detector tests passed**, including chip/QR positives,
+  yellow rectangle/logo, colorless grid, barcode/square negatives, conflicts,
+  unknowns, fixed crop mapping, bounds, candidate disagreement and white balance.
+- Re-ran the existing **17 classification/registry tests**, including 3 operational
+  registry regressions: all passed. **28 total unit/regression tests passed**
+  across the localized and preceding classifier suites, without field OCR.
+- **16 actual-browser synthetic assertions passed**, with completed JSON download;
+  confirmation/correction/ambiguous/unknown, canonical `wire`, suitability, search
+  approval, identity, roundtrip and non-activation were exercised.
+- Verified **17 exact 410×340 search crops**, **51 exact segmentation masks**,
+  all **194** candidate mappings and **206 local asset links**.
+- Real browser: **15 unique source sections**, **128 decoded image elements**,
+  all five groups, collapsed details, no preapproved labels/window; **131 local
+  requests**, **0 failures/off-origin requests**, **0 console errors**.
+- Existing owner field annotation, all original/candidate PNGs and operational
+  sources/registries unchanged. **23 frozen source / 18 frozen baseline hashes**
+  match. Final detector/threshold hash matches the pre-run freeze.
+
+No field OCR/Tesseract execution, new dependencies/models, normalization edits,
+field ROI changes, canonical family migration, operational activation, commits,
+pushes or second-template annotation.
+**Stop for owner search-window/family approval before integration or further ROI work.**
+
+## Chip/QR refinement — owner-confirmed regression (2026-12-08)
+
+The owner approved the common 1600×1000 search rectangle `(90,250,410,340)`
+and confirmed the four chip and three QR source labels. Preserved these seven
+labels by source hash. The existing detector, normalization and field annotation
+remain unchanged. No ground truth was assigned to the remaining sources.
+
+- Implementation: `docs/experiments/localized_chip_qr/refinement.py` and
+  `run_refinement.py`; exact commands in
+  [`REPRODUCE-REFINEMENT.md`](../docs/experiments/localized_chip_qr/REPRODUCE-REFINEMENT.md).
+- Pre-run failure analysis covers each previously uncertain source in
+  [`REFINEMENT.md`](../docs/experiments/localized_chip_qr/REFINEMENT.md).
+  Candidate angles, boundary support, crop contrast, highlight measurements,
+  detector clues and competing candidates are recorded in the private report.
+- Evaluated all **15 sources and 194 existing candidates** in **54.09 s**
+  through artifact generation. Compared separate QR representations/providers
+  and separate chip color, component, geometry and enhancement variants.
+- **0 new proposals** after the existing side/orientation and conflict gates:
+  **4 chip, 3 QR, 6 ambiguous, 1 unknown, 1 normalization failure**.
+  All **7/7 owner labels** are pinned with **0 mismatches** in delivered results.
+  The unpinned rule would abstain on two confirmed QR cases (007 and 011),
+  without assigning the opposite known family. No independent accuracy claim.
+- Adaptive thresholding adds QR clues before gating, but neither resolves
+  orientation nor validly repairs a partial card. Illumination normalization
+  introduces conflicting chip evidence on confirmed QR 011. Color-only
+  support would also include a confirmed QR source. No variant is recommended
+  to replace the current proposal logic. No correlated-candidate voting.
+- Private output opened in the owner's browser:
+  `C:\Users\r.rayatnia\Downloads\CarOcr\template-classification-test\results\chip-qr-refinement-20261207\index.html`.
+  Reopen with `launch-review.ps1` in the same folder. `findings.md` summarizes
+  method results; `refinement-results.json` has per-method raw gains/losses and
+  timings. The page orders uncertain sources before regressions and exposes
+  separate owner family and feature-recognizability inputs with JSON download.
+- Verification: **35 detector/regression tests passed**; **6 browser checks**
+  on a synthetic fixture including JSON payload and completed download.
+  Verified **17 exact crops**, **646 distinct local assets**, and unchanged
+  source/candidate/annotation/frozen hashes. Real review decoded **68 primary
+  image elements**; **71 loopback requests** with **0 failed/off-origin requests
+  and 0 console errors**.
+
+No new dependencies, OCR, field or search ROI edits, classifier activation,
+commits or pushes. **Stop for owner review before operational integration.**
+
+## Grayscale texture benchmark — object crop versus full window
+
+- Used the owner-provided attachments as qualitative comparisons. The
+  authorized matching-name chip JPEG participates as an existing confirmed
+  source. The QR attachment was not available as a local raster; measured
+  QR comparisons use the existing confirmed QR sources. No extra source was
+  counted or searched for.
+- Evaluated all **15 sources and 194 candidates** using the unchanged
+  `(90,250,410,340)` search rectangle. A–D test edges, LBP, FFT and component
+  structure independently. E combines equally weighted method distances
+  including drop-one tests; F requires agreement with existing finder or chip
+  color-plus-geometry evidence. A–E and object localization use grayscale.
+- Used one prior primary candidate per source, entire-source exclusion for each
+  confirmed fold, and no label override or correlated candidate voting.
+  Published source/candidate decisions, timings, feature charts and
+  transformed-copy stability. All comparisons are development-only.
+- Full E: **1/7 correct, 1 wrong, 6 lost**; proposes chip on the previously
+  unknown source, unverified, with no confirming evidence in F. Object E:
+  **5/7 correct, 0 wrong, 2 abstentions, 0 new gated proposals**. F retains
+  **1/7 full or 4/7 object**, with zero wrong and zero new. Object E abstains on
+  two previous chip results. One normalization failure stays separate.
+- Primary localization succeeds on **10/14** normalized sources and
+  **73/194** candidates. Object Canny density separates the six measured
+  labeled objects in this run; full-window density, object LBP, high FFT
+  energy and component count overlap. Texture is a useful diagnostic but a
+  poor replacement on this set. A new optimization cycle or ML training is
+  not justified on these samples.
+- Reusable implementation and commands:
+  [`REPRODUCE-TEXTURE.md`](../docs/experiments/localized_chip_qr/REPRODUCE-TEXTURE.md).
+  Private report opened in owner browser:
+  `C:\Users\r.rayatnia\Downloads\CarOcr\template-classification-test\results\texture-benchmark\index.html`.
+  Reopen via `launch-review.ps1`; see `findings.md` and `texture-results.json`.
+- **4 focused tests** passed, **253 input/freeze hashes** matched, and **161
+  local assets** verified. Chromium decoded 45 primary views across 15 unique
+  source sections, with eight charts and zero failed/off-origin requests or
+  console errors. Wall time through artifacts **12.04 s**.
+
+No new dependencies, OCR, normalization or ROI edits, models, or activation.
+**Stop for owner review.**
+
+## Zero-shot CLIP benchmark — readiness gate
+
+- Assessed Windows 11 / Python 3.12.10 on a Core i5-14600K, Intel UHD 770,
+  31.72 GiB usable RAM and 294.65 GiB free disk. PyTorch/torchvision are absent
+  from the project environment; CPU-only execution is proposed.
+- Proposed official OpenAI CLIP `ViT-B/32`, code revision
+  `d05afc436d78f1c48dc0dbf8e5980a9d471f35f6`, with a 353,976,522-byte verified-size
+  upstream checkpoint and isolated PyTorch `2.9.1+cpu` / torchvision
+  `0.24.1+cpu`. MIT software terms permit commercial use subject to notice
+  retention; the publisher's model card separately treats deployed uses as
+  out of scope. Local experimental inference only.
+- Hash-matched all 15 source identities and verified ten existing primary
+  object crops against the exact normalized image pixels. Grayscale conversion
+  keeps the same crop dimensions. Six of seven confirmed source-family labels
+  overlap the ten usable crops; confirmed chip `sample-009` has no primary
+  object crop. Four usable crops are unlabeled; five sources are unsuitable.
+- Assessment:
+  `C:\Users\r.rayatnia\Downloads\CarOcr\template-classification-test\results\clip-benchmark\environment-assessment.md`.
+
+**Paused for explicit approval to install isolated dependencies and download
+the checkpoint.** No installation, weight download, inference or geometry
+change was made.

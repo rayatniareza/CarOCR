@@ -1,0 +1,112 @@
+{
+  "version": "card-normalization/2",
+  "status": "rejected",
+  "sourceSha256": "b2e5299fbd8edc9b670e3795125ce89193233526ba54972549232adfecb0fed4",
+  "configuration": {
+    "id": "synthetic-renderer-4x3-v1",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "Known synthetic renderer plane, not Iranian card dimensions"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalizedSha256": null,
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1760,
+    1160
+  ],
+  "exifOrientation": 1,
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "contrast_components_observed_edge_lines",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.785720789074355,
+    "scope": "contrast_separated_complete_quadrilaterals",
+    "quadForegroundCoverage": 1.0028626102046827,
+    "edgeSupport": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "edgeRmsPixels": [
+      0.0,
+      0.0,
+      0.0,
+      1.7013505267554263e-14
+    ],
+    "cornerProvenance": "observed_external_edges_not_image_bounds",
+    "captureClass": "complete_external_outline"
+  },
+  "originalCorners": [
+    [
+      79.99999999999997,
+      80.0
+    ],
+    [
+      1680.0,
+      80.0
+    ],
+    [
+      1680.0,
+      1080.0
+    ],
+    [
+      80.00000000000004,
+      1080.0
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 0,
+    "method": "global_static_printed_label_votes",
+    "profile": {
+      "languages": [
+        "fas",
+        "eng"
+      ],
+      "psm": 11
+    },
+    "probes": [
+      {
+        "degreesCCW": 0,
+        "distinctStaticLabels": 11
+      },
+      {
+        "degreesCCW": 90,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 180,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 270,
+        "distinctStaticLabels": 0
+      }
+    ],
+    "scope": "orientation_evidence_not_template_identity"
+  },
+  "geometry": {
+    "observedEdgeAspectRatio": 1.6,
+    "projectiveSeverity": 7.105427357601002e-17
+  },
+  "reason": "configured_aspect_disagrees_with_frontal_boundary",
+  "seconds": 1.9124515000730753
+}

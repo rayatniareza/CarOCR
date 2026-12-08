@@ -9,6 +9,7 @@ window.annotationChecks = (async () => {
   const near=(a,b,t=1e-8)=>Math.abs(a-b)<t;
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   check("synthetic image loaded",!!bitmap&&bitmap.width===2200&&bitmap.height===1700);
+  $("normalized").checked=false;$("normalized").dispatchEvent(new Event("change"));
   document.querySelectorAll(".test-hit").forEach(e=>e.remove());
   function pointer(type,x,y,extra={}){
     const r=canvas.getBoundingClientRect();

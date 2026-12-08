@@ -83,7 +83,7 @@ def validate_corners(points, size):
         raise ValueError("Card too small for controlled registration")
 
 
-def detect_boundary(image):
+def detect_boundary(image, max_size=600, edge_guard=2):
     """Uniform-border contrast + components + convex hull quadrilateral.
 
     Explicitly abstains on textured/low-contrast background, clipping or multiple
@@ -91,7 +91,7 @@ def detect_boundary(image):
     general detector. Tight crops require explicit manual corners.
     """
     small = image.convert("RGB")
-    small.thumbnail((600, 600))
+    small.thumbnail((max_size, max_size))
     width, height = small.size
     pixels = small.load()
     border = [pixels[x, y] for x in range(width) for y in (0, height - 1)]
@@ -117,7 +117,7 @@ def detect_boundary(image):
             index = queue.popleft()
             x, y = index % width, index // width
             count += 1
-            touched |= x < 2 or y < 2 or x >= width - 2 or y >= height - 2
+            touched |= x < edge_guard or y < edge_guard or x >= width - edge_guard or y >= height - edge_guard
             a, b = rows.get(y, (x, x))
             rows[y] = (min(a, x), max(b, x))
             for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):

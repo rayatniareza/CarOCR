@@ -1,0 +1,71 @@
+{
+  "scope": "bounded_automatic_geometry_prototype",
+  "implementation": "vehicle_ocr/image_normalization.py",
+  "version": "card-normalization/1",
+  "syntheticBenchmark": {
+    "report": "docs/quality/normalization-synthetic-v2/results.json",
+    "normalized": 16,
+    "validTotal": 16,
+    "rejected": 4,
+    "invalidTotal": 4,
+    "orientationCorrect": 16,
+    "dimensionsCorrect": 16,
+    "outputSize": [1600, 1200],
+    "minimumBoundaryIoU": 0.9996903933802418,
+    "rendererRowCenterErrorMeanPixels": 0.02911922819442964,
+    "rendererRowCenterErrorMaxPixels": 0.31167943966020023,
+    "printedLabelCentroidErrorMeanPixels": 0.0753303925741409,
+    "printedLabelCentroidErrorMaxPixels": 0.8458162108218492,
+    "independentRealValidation": false
+  },
+  "browser": {
+    "environment": "attached Chromium",
+    "normalizedRoiOnlyChecksPassed": 18,
+    "normalizedRoiOnlyChecksTotal": 18,
+    "legacyChecksPassed": 44,
+    "legacyChecksTotal": 44,
+    "fixture": "synthetic CLI normalized.png only",
+    "geometryControlsHiddenAndDisabled": true,
+    "inputPixelsUnchanged": true,
+    "normalizedCoordinateExportSchema": "normalized-card-rois/1",
+    "consoleErrors": 0,
+    "httpOrHttpsRequestsObserved": 0,
+    "pointerCoordinateMethod": "DOM PointerEvents with capture-only shim"
+  },
+  "regression": {
+    "initial": "27 tests discovered/executed; 5 import errors and 1 skip due to module naming collision",
+    "correction": "Image stage moved to image_normalization.py; original text normalization.py restored byte-exact",
+    "finalRun": 87,
+    "finalPassed": 86,
+    "finalSkipped": 1,
+    "finalSeconds": 92.004,
+    "actualTesseractEnabled": true
+  },
+  "hashChecks": {
+    "frozenV2ImplementationFiles": 23,
+    "frozenV2Mismatches": 0,
+    "existingGeometryFixtureFiles": 18,
+    "existingGeometryFixtureMismatches": 0,
+    "newNormalizationFixtureFiles": 21,
+    "newNormalizationFixtureMismatches": 0
+  },
+  "realReferences": {
+    "approvedFilesOnly": ["rear.jpg", "front.jpg"],
+    "rearStatus": "rejected",
+    "frontStatus": "rejected",
+    "reason": "background_or_tight_crop_ambiguous",
+    "normalizedRearPath": null,
+    "normalizedRealOutputs": 0,
+    "realVariationConsistency": null,
+    "manualCornersUsed": false,
+    "realFieldRoisDefined": false,
+    "artifactsOutsideRepository": true
+  },
+  "acceptance": {
+    "realReferenceDeliveryComplete": false,
+    "blocker": "Reliable physical boundary evidence unavailable for the two approved real files; unknown physical aspect also blocks arbitrary real perspective rectification",
+    "nextInput": "Explicit authorization for a complete near-frontal rear capture with visible external background, not manual geometric correction"
+  },
+  "committed": false,
+  "pushed": false
+}

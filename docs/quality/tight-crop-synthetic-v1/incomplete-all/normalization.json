@@ -1,0 +1,55 @@
+{
+  "version": "card-normalization/2",
+  "status": "rejected",
+  "sourceSha256": "7dbe488d3ad100aa89a358d9da4e4570d1faa310f46a468b16a50e7ad0b153c9",
+  "configuration": {
+    "id": "known-synthetic-rounded-4x3",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "synthetic renderer only; not real-card aspect evidence"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalizedSha256": null,
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1520,
+    1140
+  ],
+  "exifOrientation": 1,
+  "reason": "no_supported_card_boundary",
+  "boundaryCandidates": [
+    {
+      "method": "external_background_quad",
+      "status": "rejected",
+      "reason": "no_supported_card_boundary"
+    },
+    {
+      "method": "four_observed_rounded_corner_extrema",
+      "status": "rejected",
+      "cornerPatchNoise": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cornerBackgroundDisagreement": 200.0,
+      "corners": [],
+      "scope": "near_frontal_rounded_physical_outline_only",
+      "reason": "corner_background_not_independently_established"
+    }
+  ],
+  "seconds": 0.2681152999866754
+}

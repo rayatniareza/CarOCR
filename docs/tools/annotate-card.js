@@ -68,6 +68,18 @@ function point(e){
     Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))];
 }
 function setSource(){base=bitmap;inPlane=false;drag=null;show();fit();}
+function inputMode(){
+  const normalized=$("normalized").checked;
+  $("manualGeometry").hidden=normalized;
+  for(const id of ["width","height","angle","corner","cx","cy","setCorner","rectify","source","reset"])$(id).disabled=normalized;
+  fields={};corners=[];planeSettings=null;perspective=null;
+  if(bitmap&&normalized){
+    base=bitmap;inPlane=true;planeSettings={size:[bitmap.width,bitmap.height],angle:0};
+    status("Normalized reference opened unchanged. Review it, then draw field ROIs; no geometric correction is required or permitted in this mode.");
+  }else if(bitmap){setSource();status("Legacy raw-image manual geometry mode. Not the automatic normalization workflow.");}
+  changed();fit();
+}
+$("normalized").onchange=inputMode;
 function invalidateGeometry(){
   planeSettings=null;perspective=null;fields={};setSource();changed();
 }
@@ -97,6 +109,7 @@ function solve(source,dest){
   return rows.map(r=>r[8]);
 }
 function rectify(preserve=false){
+  if($("normalized").checked)throw Error("Normalized input must not receive a second geometric correction.");
   validateCorners(corners);
   const w=+$("width").value,h=+$("height").value,a=+$("angle").value;
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<64||h<64||w>2400||h>2400||w*h>4000000||![0,90,180,270].includes(a))throw Error("Invalid plane dimensions or orientation.");
@@ -127,13 +140,13 @@ $("file").onchange=async()=>{
   bitmap?.close();bitmap=base=null;digest=null;corners=[];fields={};planeSettings=null;perspective=null;inPlane=false;changed();
   try{
     if(file.size>5*1024*1024)throw Error("Image exceeds local 5 MiB limit.");
+    if($("normalized").checked&&file.type!=="image/png")throw Error("ROI-only mode requires the CLI normalized PNG, not a raw JPEG. Normalize the raw image first.");
     const bytes=await file.arrayBuffer(),loaded=await createImageBitmap(file,{imageOrientation:"from-image"});
     if(token!==loading){loaded.close();return;}
     if(loaded.width*loaded.height>12000000){loaded.close();throw Error("Image exceeds local 12 MP limit.");}
     digest=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
     if(token!==loading){loaded.close();return;}bitmap=loaded;base=bitmap;
-    $("width").value=Math.min(bitmap.width,2400);$("height").value=Math.min(bitmap.height,2400);changed();fit();
-    status("Image loaded locally. Select four actual visible corners, not presumed image bounds.");
+    $("width").value=Math.min(bitmap.width,2400);$("height").value=Math.min(bitmap.height,2400);inputMode();
   }catch(e){status("Image not loaded: "+e.message);}
 };
 canvas.onpointerdown=e=>{
@@ -210,9 +223,13 @@ $("landmark").onchange=guard(()=>{
 });
 function annotation(){
   if(!bitmap||!digest||!inPlane||!planeSettings||!$("verified").checked)throw Error("Verify the current canonical geometry and retained ROIs first.");
-  validateCorners(corners);
+  if(!$("normalized").checked)validateCorners(corners);
   if(!Object.keys(fields).length||Object.values(fields).some(f=>!validPixelRegion(f.region,[base.width,base.height])||(f.labelRegion&&!validPixelRegion(f.labelRegion,[base.width,base.height]))))throw Error("Every retained field needs a valid nonempty value ROI.");
   if(!/^[a-zA-Z0-9_-]{1,80}$/.test($("template").value)||!$("version").value.trim())throw Error("Use a non-personal template ID and version.");
+  if($("normalized").checked)return {schemaVersion:"normalized-card-rois/1",annotationVerified:true,
+    sourceSha256:digest,coordinateFrame:"normalized_card_pixel_edges",
+    imageSize:[bitmap.width,bitmap.height],side:$("side").value,templateId:$("template").value,
+    templateVersion:$("version").value,fields:clone(fields),scope:"owner_rois_on_pre_normalized_reference_no_geometry"};
   return {schemaVersion:"manual-card-geometry/1",annotationVerified:true,sourceSha256:digest,
     coordinateFrame:"exif_corrected_image_pixel_edges",corners:clone(corners),planeSize:planeSettings.size.slice(),
     orientationDegreesCCW:planeSettings.angle,side:$("side").value,templateId:$("template").value,
@@ -236,7 +253,7 @@ function download(value,name){
   const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"})),a=document.createElement("a");
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-$("download").onclick=guard(()=>{download(annotation(),"private-card-geometry.json");status("Private annotation exported. Save outside Git.");});
+$("download").onclick=guard(()=>{download(annotation(),$("normalized").checked?"normalized-card-rois.json":"private-card-geometry.json");status("Private annotation exported. Save outside Git.");});
 $("exportTemplate").onclick=guard(()=>{download(templateDefinition(),"private-template-definition-draft.json");status("Unapproved definition exported; not an operational template. Owner visual approval and identity safeguards still required.");});
 async function importAnnotation(file){
   if(!bitmap||!digest)throw Error("Load the matching source image before importing.");
@@ -244,13 +261,19 @@ async function importAnnotation(file){
   const sourceAtStart=digest,loadAtStart=loading;
   const a=JSON.parse(await file.text());
   if(digest!==sourceAtStart||loading!==loadAtStart)throw Error("Source changed during import; load and review the matching source again.");
+  if($("normalized").checked){
+    if(a.schemaVersion!=="normalized-card-rois/1"||a.sourceSha256!==digest||a.coordinateFrame!=="normalized_card_pixel_edges"||
+        JSON.stringify(a.imageSize)!==JSON.stringify([bitmap.width,bitmap.height])||!fieldsBySide[a.side])throw Error("Unsupported normalized annotation or source hash/frame/size mismatch.");
+  }else{
   if(a.schemaVersion!=="manual-card-geometry/1"||a.sourceSha256!==digest||a.coordinateFrame!=="exif_corrected_image_pixel_edges")throw Error("Unsupported annotation or source hash/frame mismatch.");
   if(!fieldsBySide[a.side]||!Array.isArray(a.planeSize)||a.planeSize.length!==2||!a.planeSize.every(Number.isInteger)||
       a.planeSize.some(x=>x<64||x>2400)||a.planeSize[0]*a.planeSize[1]>4000000||![0,90,180,270].includes(a.orientationDegreesCCW))throw Error("Invalid imported plane or side.");
   validateCorners(a.corners);
+  }
   if(!a.fields||typeof a.fields!=="object"||Array.isArray(a.fields)||Object.keys(a.fields).length>15)throw Error("Invalid imported fields.");
   const clean={};
-  const importedSize=a.orientationDegreesCCW%180?[a.planeSize[1],a.planeSize[0]]:a.planeSize;
+  const importedSize=$("normalized").checked?[bitmap.width,bitmap.height]:
+    a.orientationDegreesCCW%180?[a.planeSize[1],a.planeSize[0]]:a.planeSize;
   for(const [k,f] of Object.entries(a.fields)){
     if(!fieldsBySide[a.side].includes(k)||!f||!validPixelRegion(f.region,importedSize)||(f.labelRegion&&!validPixelRegion(f.labelRegion,importedSize))||
         !["text","latin","digits","mixed","plate"].includes(f.profile))throw Error("Invalid imported field region/profile.");
@@ -258,7 +281,14 @@ async function importAnnotation(file){
       ...(f.registrationLandmark?{registrationLandmark:true}:{})};
   }
   if(!/^[a-zA-Z0-9_-]{1,80}$/.test(a.templateId)||typeof a.templateVersion!=="string"||!a.templateVersion.trim())throw Error("Invalid imported template identity.");
-  $("side").value=a.side;populate();corners=clone(a.corners);
+  $("side").value=a.side;populate();
+  if($("normalized").checked){
+    corners=[];fields=clean;inPlane=true;base=bitmap;perspective=null;
+    planeSettings={size:[bitmap.width,bitmap.height],angle:0};
+    $("template").value=a.templateId;$("version").value=a.templateVersion;
+    changed();fit();status("Normalized ROIs imported unchanged. Verification cleared; no warp or rotation applied.");return;
+  }
+  corners=clone(a.corners);
   $("width").value=a.planeSize[0];$("height").value=a.planeSize[1];$("angle").value=a.orientationDegreesCCW;
   $("template").value=a.templateId;$("version").value=a.templateVersion;
   fields=clean;rectify(true);status("Imported matching source. Verification cleared: visually review before re-export.");
@@ -277,10 +307,14 @@ function previews(){
     figure.append(caption,image,link);$("contact").append(figure);
   };
   const copy=image=>{const c=document.createElement("canvas");c.width=image.width;c.height=image.height;c.getContext("2d").drawImage(image,0,0);return c;};
+  if($("normalized").checked){
+    add("normalized-reference-unchanged",copy(bitmap));show();add("field-roi-overlay",copy(canvas));
+  }else{
   add("01-original-exif-corrected",copy(bitmap));
   const boundary=copy(bitmap),bc=boundary.getContext("2d");bc.strokeStyle="red";bc.lineWidth=3;bc.beginPath();corners.forEach((p,i)=>i?bc.lineTo(...p):bc.moveTo(...p));bc.closePath();bc.stroke();
   add("02-manually-verified-boundary",boundary);add("03-perspective-corrected",copy(perspective));
   add("04-orientation-corrected",copy(base));add("05-manual-reference-aligned",copy(base));show();add("06-field-roi-overlay",copy(canvas));
+  }
   const sheet=document.createElement("canvas");sheet.width=900;sheet.height=Object.keys(fields).length*120;
   const s=sheet.getContext("2d");s.fillStyle="white";s.fillRect(0,0,sheet.width,sheet.height);
   Object.entries(fields).forEach(([key,f],i)=>{
@@ -291,3 +325,4 @@ function previews(){
 }
 $("visuals").onclick=guard(previews);
 populate();
+inputMode();

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>کادرگذاری اطلاعات کارت خودرو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Tahoma,Arial;background:#edf2f7;color:#152a42}
+header{padding:12px 20px;background:#fff;border-bottom:1px solid #cbd5e1}
+h1{font-size:21px;margin:0 0 8px}button,select{font:inherit;padding:8px 11px;border:1px solid #b5c3d3;border-radius:6px;background:#fff;color:#152a42;cursor:pointer}
+button:hover{background:#e8f0fc}button:disabled{opacity:.45;cursor:default}.primary{background:#145fc2;color:white}.primary:hover{background:#174d97}
+.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.hint{font-size:13px;color:#425772}
+main{display:grid;grid-template-columns:255px minmax(0,1fr);height:calc(100vh - 185px);min-height:450px;gap:12px;padding:12px}
+aside{overflow:auto;background:white;border-radius:9px;padding:10px}.field{width:100%;display:flex;justify-content:space-between;margin:3px 0;text-align:right}
+.field.active{border:2px solid #145fc2;background:#e6f0ff}.field.done{border-right:5px solid #168257}.field.absent{border-right:5px solid #916018}
+#stage{overflow:auto;direction:ltr;background:#cbd5e1;border-radius:8px;position:relative;touch-action:none;height:100%}
+#surface{display:block;touch-action:none;cursor:crosshair;margin:0}
+.workspace{display:grid;grid-template-rows:minmax(240px,1fr) 150px;gap:10px;min-width:0}
+.preview{display:flex;gap:15px;padding:10px;background:white;border-radius:8px;overflow:auto;align-items:center}
+#crop{max-width:65%;max-height:125px;object-fit:contain;image-rendering:auto;border:1px solid #ccc}
+#message{min-height:22px;margin-top:8px;overflow-wrap:anywhere}#progress{font-size:13px}
+.approval{background:#fff4d9;padding:7px;border-radius:5px}label{cursor:pointer}#savePath{direction:ltr;unicode-bidi:plaintext}
+@media(max-width:850px){main{grid-template-columns:180px minmax(0,1fr);height:calc(100vh - 235px)}button{padding:7px}h1{font-size:18px}}
+</style>
+<header>
+<h1>کادرگذاری اطلاعات پشت کارت خودرو</h1>
+<div class="approval"><label><input id="approve" type="checkbox"> تصویر مرجع را از نظر کامل بودن، جهت و مرز کارت تأیید می‌کنم</label>
+<span class="hint"> — تصویر آزمایشی است؛ تأیید شما جایگزین پذیرش عملیاتی نمی‌شود.</span></div>
+<div class="toolbar">
+<button id="undo" title="Ctrl+Z">واگرد</button><button id="redo" title="Ctrl+Shift+Z">بازانجام</button>
+<button id="redraw">رسم دوباره</button><button id="remove">حذف کادر</button><button id="absent">این فیلد در کارت نیست</button>
+<label><input id="hideOthers" type="checkbox">فقط کادر انتخاب‌شده</label>
+<label>جهت خواندن فیلد <select id="reading"><option value="0">افقی (۰°)</option><option value="90">چرخش خواندن ۹۰° پادساعتگرد</option><option value="180">۱۸۰°</option><option value="270">چرخش خواندن ۲۷۰° پادساعتگرد</option></select></label>
+</div>
+<div class="toolbar">
+<button id="zoomIn">بزرگ‌نمایی +</button><button id="zoomOut">کوچک‌نمایی −</button><button id="fit">نمایش کامل</button><output id="zoomLabel"></output>
+<button id="save" class="primary">ذخیره و پایان / خروجی JSON</button>
+<button id="importButton">بازکردن JSON ذخیره‌شده</button><input id="importFile" type="file" accept=".json,application/json" hidden>
+<span id="progress"></span>
+</div>
+<div id="message" role="status">در حال بارگذاری خودکار تصویر مرجع…</div>
+</header>
+<main>
+<aside><div class="hint">فیلد را انتخاب کنید؛ دکمه چپ ماوس را نگه دارید و کادر بکشید. داخل کادر برای جابه‌جایی؛ ۸ دستگیره برای تغییر اندازه. Alt+Drag برای پیمایش.</div><nav id="fields" aria-label="فیلدهای پشت کارت"></nav></aside>
+<div class="workspace"><div id="stage"><canvas id="surface" tabindex="0" aria-label="تصویر مرجع و کادرهای مستطیلی"></canvas></div>
+<div class="preview"><div><strong id="previewTitle">پیش‌نمایش فیلد</strong><p id="previewHint" class="hint">کادرها خالی هستند؛ هیچ مختصاتی از پیش تعیین نشده است.</p><div id="savePath" class="hint"></div></div><canvas id="crop" hidden></canvas></div></div>
+</main>
+<script src="rectangular-roi.js"></script>
+</html>

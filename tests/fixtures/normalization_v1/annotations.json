@@ -1,0 +1,742 @@
+{
+  "version": "normalization-captures/1",
+  "scope": "synthetic_only",
+  "provenance": "Known renderer transforms; not independent real cards",
+  "cases": [
+    {
+      "id": "back-margins",
+      "side": "back",
+      "image": "back-margins.png",
+      "capture": "margins",
+      "corners": [
+        [
+          200.0,
+          220.0
+        ],
+        [
+          1800.0,
+          220.0
+        ],
+        [
+          1800.0,
+          1420.0
+        ],
+        [
+          200.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        1,
+        0,
+        200,
+        0,
+        1,
+        220,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-offcenter",
+      "side": "back",
+      "image": "back-offcenter.png",
+      "capture": "offcenter",
+      "corners": [
+        [
+          470.0,
+          120.0
+        ],
+        [
+          2070.0,
+          120.0
+        ],
+        [
+          2070.0,
+          1320.0
+        ],
+        [
+          470.0,
+          1320.0
+        ]
+      ],
+      "cardToOriginal": [
+        1,
+        0,
+        470,
+        0,
+        1,
+        120,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-rotate90",
+      "side": "back",
+      "image": "back-rotate90.png",
+      "capture": "rotate90",
+      "corners": [
+        [
+          220.0,
+          2000.0
+        ],
+        [
+          220.0,
+          400.0
+        ],
+        [
+          1420.0,
+          400.0
+        ],
+        [
+          1420.0,
+          2000.0
+        ]
+      ],
+      "cardToOriginal": [
+        0.0,
+        1.0,
+        220.0,
+        -1.0,
+        0.0,
+        2000.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 270,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-rotate180",
+      "side": "back",
+      "image": "back-rotate180.png",
+      "capture": "rotate180",
+      "corners": [
+        [
+          2000.0,
+          1480.0
+        ],
+        [
+          400.0,
+          1480.0
+        ],
+        [
+          400.0,
+          280.0
+        ],
+        [
+          2000.0,
+          280.0
+        ]
+      ],
+      "cardToOriginal": [
+        -1.0,
+        0.0,
+        2000.0,
+        0.0,
+        -1.0,
+        1480.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 180,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-rotate270",
+      "side": "back",
+      "image": "back-rotate270.png",
+      "capture": "rotate270",
+      "corners": [
+        [
+          1480.0,
+          200.0
+        ],
+        [
+          1480.0,
+          1800.0
+        ],
+        [
+          280.0,
+          1800.0
+        ],
+        [
+          280.0,
+          200.0
+        ]
+      ],
+      "cardToOriginal": [
+        0.0,
+        -1.0,
+        1480.0,
+        1.0,
+        0.0,
+        200.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 90,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-skew",
+      "side": "back",
+      "image": "back-skew.png",
+      "capture": "skew",
+      "corners": [
+        [
+          129.93077717756725,
+          334.3783335305999
+        ],
+        [
+          1718.0046198036825,
+          139.38738408236392
+        ],
+        [
+          1864.2478318898595,
+          1330.4427660519502
+        ],
+        [
+          276.17398926374426,
+          1525.4337155001863
+        ]
+      ],
+      "cardToOriginal": [
+        0.992546151641322,
+        0.12186934340514748,
+        129.93077717756725,
+        -0.12186934340514748,
+        0.992546151641322,
+        334.3783335305999,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-perspective",
+      "side": "back",
+      "image": "back-perspective.png",
+      "capture": "perspective",
+      "corners": [
+        [
+          240.0,
+          180.0
+        ],
+        [
+          1800.0,
+          130.0
+        ],
+        [
+          1880.0,
+          1499.9999999999995
+        ],
+        [
+          150.00000000000003,
+          1429.9999999999998
+        ]
+      ],
+      "cardToOriginal": [
+        0.8818883484880524,
+        -0.08680482131528863,
+        240.0,
+        -0.03797473038697399,
+        0.9291273701275814,
+        180.0,
+        -5.1728695284415305e-05,
+        -7.869880876859097e-05
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-exif6",
+      "side": "back",
+      "image": "back-exif6.png",
+      "capture": "exif6",
+      "corners": [
+        [
+          220.0,
+          2000.0
+        ],
+        [
+          220.0,
+          400.0
+        ],
+        [
+          1420.0,
+          400.0
+        ],
+        [
+          1420.0,
+          2000.0
+        ]
+      ],
+      "cardToOriginal": [
+        0.0,
+        1.0,
+        220.0,
+        -1.0,
+        0.0,
+        2000.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "front-margins",
+      "side": "front",
+      "image": "front-margins.png",
+      "capture": "margins",
+      "corners": [
+        [
+          200.0,
+          220.0
+        ],
+        [
+          1800.0,
+          220.0
+        ],
+        [
+          1800.0,
+          1420.0
+        ],
+        [
+          200.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        1,
+        0,
+        200,
+        0,
+        1,
+        220,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "front-perspective",
+      "side": "front",
+      "image": "front-perspective.png",
+      "capture": "perspective",
+      "corners": [
+        [
+          240.0,
+          180.0
+        ],
+        [
+          1800.0,
+          130.0
+        ],
+        [
+          1880.0,
+          1499.9999999999995
+        ],
+        [
+          150.00000000000003,
+          1429.9999999999998
+        ]
+      ],
+      "cardToOriginal": [
+        0.8818883484880524,
+        -0.08680482131528863,
+        240.0,
+        -0.03797473038697399,
+        0.9291273701275814,
+        180.0,
+        -5.1728695284415305e-05,
+        -7.869880876859097e-05
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "front-rotate90",
+      "side": "front",
+      "image": "front-rotate90.png",
+      "capture": "rotate90",
+      "corners": [
+        [
+          220.0,
+          2000.0
+        ],
+        [
+          220.0,
+          400.0
+        ],
+        [
+          1420.0,
+          400.0
+        ],
+        [
+          1420.0,
+          2000.0
+        ]
+      ],
+      "cardToOriginal": [
+        0.0,
+        1.0,
+        220.0,
+        -1.0,
+        0.0,
+        2000.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 270,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "front-exif2",
+      "side": "front",
+      "image": "front-exif2.png",
+      "capture": "exif2",
+      "corners": [
+        [
+          2000.0,
+          220.0
+        ],
+        [
+          400.0,
+          220.0
+        ],
+        [
+          400.0,
+          1420.0
+        ],
+        [
+          2000.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        -1.0,
+        0.0,
+        2000.0,
+        0.0,
+        1.0,
+        220.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-clipped",
+      "side": "back",
+      "image": "back-clipped.png",
+      "capture": "clipped",
+      "corners": [
+        [
+          -200.0,
+          220.0
+        ],
+        [
+          1400.0,
+          220.0
+        ],
+        [
+          1400.0,
+          1420.0
+        ],
+        [
+          -200.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        1.0,
+        0.0,
+        -200.0,
+        0.0,
+        1.0,
+        220.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "rejected",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-ambiguous",
+      "side": "back",
+      "image": "back-ambiguous.png",
+      "capture": "ambiguous",
+      "corners": [
+        [
+          200.0,
+          220.0
+        ],
+        [
+          1800.0,
+          220.0
+        ],
+        [
+          1800.0,
+          1420.0
+        ],
+        [
+          200.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        1,
+        0,
+        200,
+        0,
+        1,
+        220,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "rejected",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-unsupported",
+      "side": "back",
+      "image": "back-unsupported.png",
+      "capture": "unsupported",
+      "corners": [
+        [
+          200.0,
+          220.0
+        ],
+        [
+          1800.0,
+          220.0
+        ],
+        [
+          1800.0,
+          1420.0
+        ],
+        [
+          200.0,
+          1420.0
+        ]
+      ],
+      "cardToOriginal": [
+        1,
+        0,
+        200,
+        0,
+        1,
+        220,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "expectedStatus": "normalized",
+      "identityScope": "not_assessed_even_when_old_template_marker_is_unsupported"
+    },
+    {
+      "id": "back-half-resolution",
+      "image": "back-half-resolution.png",
+      "side": "back",
+      "capture": "half-resolution",
+      "cardToOriginal": [
+        0.5,
+        0,
+        80,
+        0,
+        0.5,
+        80,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "corners": [
+        [
+          80.0,
+          80.0
+        ],
+        [
+          880.0,
+          80.0
+        ],
+        [
+          880.0,
+          680.0
+        ],
+        [
+          80.0,
+          680.0
+        ]
+      ],
+      "expectedStatus": "normalized"
+    },
+    {
+      "id": "back-double-resolution",
+      "image": "back-double-resolution.png",
+      "side": "back",
+      "capture": "double-resolution",
+      "cardToOriginal": [
+        2.0,
+        0,
+        80,
+        0,
+        2.0,
+        80,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "corners": [
+        [
+          80.0,
+          80.0
+        ],
+        [
+          3280.0,
+          80.0
+        ],
+        [
+          3280.0,
+          2480.0
+        ],
+        [
+          80.0,
+          2480.0
+        ]
+      ],
+      "expectedStatus": "normalized"
+    },
+    {
+      "id": "back-tight-complete",
+      "image": "back-tight-complete.png",
+      "side": "back",
+      "capture": "tight-complete",
+      "cardToOriginal": [
+        1.0,
+        0,
+        4,
+        0,
+        1.0,
+        4,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "corners": [
+        [
+          4.0,
+          4.0
+        ],
+        [
+          1604.0,
+          4.0
+        ],
+        [
+          1604.0,
+          1204.0
+        ],
+        [
+          4.0,
+          1204.0
+        ]
+      ],
+      "expectedStatus": "normalized"
+    },
+    {
+      "id": "back-tight-incomplete",
+      "image": "back-tight-incomplete.png",
+      "side": "back",
+      "capture": "tight-incomplete",
+      "cardToOriginal": [
+        1.0,
+        0.0,
+        -35.0,
+        0.0,
+        1.0,
+        -15.0,
+        0.0,
+        0.0
+      ],
+      "expectedOrientation": 0,
+      "corners": [
+        [
+          -35.0,
+          -15.0
+        ],
+        [
+          1565.0,
+          -15.0
+        ],
+        [
+          1565.0,
+          1185.0
+        ],
+        [
+          -35.0,
+          1185.0
+        ]
+      ],
+      "expectedStatus": "rejected"
+    },
+    {
+      "id": "back-wrong-aspect",
+      "image": "back-wrong-aspect.png",
+      "side": "back",
+      "capture": "wrong-aspect",
+      "cardToOriginal": [
+        1.0,
+        0,
+        80,
+        0,
+        0.8333333333333334,
+        80,
+        0,
+        0
+      ],
+      "expectedOrientation": 0,
+      "corners": [
+        [
+          80.0,
+          80.0
+        ],
+        [
+          1680.0,
+          80.0
+        ],
+        [
+          1680.0,
+          1080.0
+        ],
+        [
+          80.0,
+          1080.0
+        ]
+      ],
+      "expectedStatus": "rejected"
+    }
+  ]
+}

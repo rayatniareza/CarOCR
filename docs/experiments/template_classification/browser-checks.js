@@ -1,0 +1,36 @@
+// Actual-browser UI checks: use only the generated synthetic browser-test page.
+globalThis.classificationBrowserChecks=(()=>{
+  const checks=[],check=(name,value)=>{if(!value)throw Error("FAIL: "+name);checks.push(name);};
+  const data=globalThis.classificationReviewData;
+  check("synthetic sources only",data.sources.length===2&&data.sources.every(s=>s.sample.startsWith("synthetic-")));
+  const first=document.querySelector('[data-source="synthetic-1"]'),second=document.querySelector('[data-source="synthetic-2"]');
+  check("no preconfirmed owner classifications",classificationReview.exportData().classifications.length===0);
+  first.querySelector(".confirm").click();
+  let exported=classificationReview.exportData();
+  check("confirm proposal records wire",exported.classifications[0].owner.family==="wire");
+  check("source identity preserved",exported.classifications[0].sourceSha256===data.sources[0].sourceSha256);
+  check("selected candidate identity preserved",exported.classifications[0].selectedCandidateId==="SYNTHETIC-E-1");
+  const family=first.querySelector(".family");family.value="qr";family.dispatchEvent(new Event("change"));
+  check("owner can correct family",classificationReview.exportData().classifications[0].owner.family==="qr");
+  first.querySelector(".unknown").click();
+  check("owner can explicitly abstain",classificationReview.exportData().classifications[0].owner.family==="unknown");
+  const variant=first.querySelector(".variant");variant.value="additional-printed-layout-test";variant.dispatchEvent(new Event("input"));
+  check("additional layout variant retained",classificationReview.exportData().classifications[0].owner.layoutId===variant.value);
+  const unsuitable=first.querySelector(".unsuitable");unsuitable.checked=true;unsuitable.dispatchEvent(new Event("change"));
+  check("unsuitable normalized image recorded",classificationReview.exportData().classifications[0].owner.normalizedCandidateSuitable===false);
+  check("unreviewed source remains distinct",classificationReview.exportData().unreviewedSources.length===1);
+  second.querySelector(".confirm").click();
+  check("confirm qr source",classificationReview.exportData().classifications[1].owner.family==="qr");
+  document.getElementById("association").checked=true;
+  check("ROI association approval is separate",classificationReview.exportData().annotationAssociation.ownerConfirmed===true);
+  const ref=document.querySelector(".referenceApproval");ref.checked=true;
+  check("reference suitability approval separate",classificationReview.exportData().recommendedReferences[0].ownerConfirmed===true);
+  exported=classificationReview.exportData();
+  check("all owner reviews included exactly once",exported.classifications.length===2&&new Set(exported.classifications.map(s=>s.sample)).size===2);
+  check("owner approval cannot activate operational templates",exported.operationalActivation===false);
+  const roundtrip=JSON.parse(JSON.stringify(exported));
+  check("JSON roundtrip retains corrected classification",roundtrip.classifications[0].owner.layoutId==="additional-printed-layout-test");
+  document.getElementById("export").click();
+  check("export action completed",classificationReview.reviewedCount()===2);
+  return {status:"passed",assertions:checks.length,checks,scope:"actual_browser_synthetic_source_review_only",realOwnerLabelsModified:false};
+})();

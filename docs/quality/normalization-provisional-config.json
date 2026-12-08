@@ -1,0 +1,7 @@
+{
+  "id": "provisional-canvas-8x5-v1",
+  "width": 1600,
+  "height": 1000,
+  "physical_aspect_ratio": null,
+  "aspect_source": "Physical card ratio unverified. 8:5 is an output canvas setting only; retain observed near-rectangular shape with isotropic fit or reject."
+}

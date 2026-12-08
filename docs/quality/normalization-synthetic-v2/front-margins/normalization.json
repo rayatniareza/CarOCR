@@ -1,0 +1,141 @@
+{
+  "version": "card-normalization/1",
+  "status": "normalized",
+  "sourceSha256": "0fcf4f60f0c81d48ca6b50bb193660154262182cb4b1928903953389ab2c6ba7",
+  "configuration": {
+    "id": "synthetic-renderer-4x3-v1",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "Known synthetic renderer plane, not Iranian card dimensions"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "originalToNormalized": [
+      0.9999999999999998,
+      -8.326672684688673e-17,
+      -199.99999999999986,
+      -1.840675445515694e-33,
+      0.9999999999999998,
+      -219.99999999999994,
+      -4.440892098500626e-20,
+      -5.921189464667501e-20
+    ],
+    "normalizedToOriginal": [
+      1.0000000000000002,
+      9.510910577622176e-17,
+      199.99999999999991,
+      9.76996261670138e-18,
+      1.0000000000000002,
+      219.99999999999997,
+      4.4408920985006264e-20,
+      5.921189464667502e-20
+    ]
+  },
+  "normalizedSha256": "78aa644f76fe3959ab0ff41c93ac83cb27eb464036b03838560fff5afd392e12",
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    2200,
+    1700
+  ],
+  "exifOrientation": 1,
+  "boundary": {
+    "version": "document-plane/1",
+    "method": "contrast_components_observed_edge_lines",
+    "background": [
+      25,
+      35,
+      45
+    ],
+    "foregroundAreaFraction": 0.5142134540750324,
+    "scope": "contrast_separated_complete_quadrilaterals",
+    "quadForegroundCoverage": 1.0039008189320422,
+    "edgeSupport": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "edgeRmsPixels": [
+      0.0,
+      0.0,
+      0.0,
+      2.1078103847843474e-14
+    ],
+    "cornerProvenance": "observed_external_edges_not_image_bounds"
+  },
+  "originalCorners": [
+    [
+      199.99999999999994,
+      220.0
+    ],
+    [
+      1800.0,
+      220.0
+    ],
+    [
+      1800.0,
+      1420.0
+    ],
+    [
+      200.00000000000003,
+      1420.0
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 0,
+    "method": "global_static_printed_label_votes",
+    "profile": {
+      "languages": [
+        "fas",
+        "eng"
+      ],
+      "psm": 11
+    },
+    "probes": [
+      {
+        "degreesCCW": 0,
+        "distinctStaticLabels": 4
+      },
+      {
+        "degreesCCW": 90,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 180,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 270,
+        "distinctStaticLabels": 0
+      }
+    ],
+    "scope": "orientation_evidence_not_template_identity"
+  },
+  "geometry": {
+    "observedEdgeAspectRatio": 1.3333333333333333,
+    "projectiveSeverity": 7.105427357601002e-17
+  },
+  "aspectPolicy": "metric_rectification_using_explicit_known_layout_ratio",
+  "outputSize": [
+    1600,
+    1200
+  ],
+  "cardBox": [
+    0,
+    0,
+    1600,
+    1200
+  ],
+  "seconds": 1.9050363000715151
+}

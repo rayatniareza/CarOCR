@@ -1,0 +1,86 @@
+{
+  "version": "card-normalization/2",
+  "status": "rejected",
+  "sourceSha256": "1a0c10aa6d2690363914513c86009d25a48314bf09d463f487fb45c63d8fb97f",
+  "configuration": {
+    "id": "known-synthetic-rounded-4x3",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "synthetic renderer only; not real-card aspect evidence"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalizedSha256": null,
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1592,
+    1200
+  ],
+  "exifOrientation": 1,
+  "reason": "no_supported_card_boundary",
+  "boundaryCandidates": [
+    {
+      "method": "external_background_quad",
+      "status": "rejected",
+      "reason": "no_supported_card_boundary"
+    },
+    {
+      "method": "four_observed_rounded_corner_extrema",
+      "status": "rejected",
+      "cornerPatchNoise": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cornerBackgroundDisagreement": 0.0,
+      "corners": [
+        {
+          "index": 0,
+          "arcPoints": 54,
+          "centerLocal": [
+            70.23068890148517,
+            70.23569824721291
+          ],
+          "radius": 70.23954751133776,
+          "rmsPixels": 0.05051128980969329,
+          "inferredEdgeInsets": [
+            -0.008858609852595123,
+            -0.003849264124852425
+          ]
+        },
+        {
+          "index": 1,
+          "arcPoints": 33,
+          "centerLocal": [
+            63.01709915687461,
+            71.21615290152712
+          ],
+          "radius": 71.44124658052766,
+          "rmsPixels": 0.0908373873973563,
+          "inferredEdgeInsets": [
+            -8.424147423653054,
+            -0.2250936790005369
+          ],
+          "reason": "rounded_outline_extends_outside_capture"
+        }
+      ],
+      "scope": "near_frontal_rounded_physical_outline_only",
+      "contrastThreshold": 115.0,
+      "reason": "rounded_outline_extends_outside_capture"
+    }
+  ],
+  "seconds": 0.2866711000679061
+}

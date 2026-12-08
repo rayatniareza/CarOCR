@@ -11,6 +11,18 @@ for template registration, rendered fixtures, actual-OCR integration tests,
 before/after evaluation and acceptance/review semantics. No real Iranian card
 template is shipped or assumed.
 
+Automatic image normalization is available as a separate reusable stage:
+[`AUTOMATIC-NORMALIZATION.md`](../docs/quality/AUTOMATIC-NORMALIZATION.md).
+Run `python -B -m vehicle_ocr.image_normalization --image <approved-image>
+--output <fresh-private-directory>`. The annotation tool now defaults to
+normalized-PNG ROI-only mode, without manual geometry. The two approved real
+references currently fail boundary checks: no normalized real rear reference
+has been produced. The frozen API pipeline is not silently switched to this
+unapproved real workflow.
+See the [tight-crop investigation](../docs/quality/TIGHT-CROP-INVESTIGATION.md)
+for zero-side-margin outline support and private real boundary diagnostics;
+absence of background alone is no longer the universal rejection rule.
+
 Run from the repository root with Python 3.11+ and local Tesseract 5 with the
 `fas` and `eng` traineddata files. Windows, macOS and Linux are supported.
 

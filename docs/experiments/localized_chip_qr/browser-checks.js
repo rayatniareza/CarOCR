@@ -1,0 +1,31 @@
+// Actual-browser owner-control tests on the generated synthetic fixture only.
+globalThis.localizedBrowserChecks=(()=>{
+  const checks=[],check=(name,value)=>{if(!value)throw Error("FAIL: "+name);checks.push(name);};
+  check("synthetic sources only",localizedReviewData.sources.length===2&&localizedReviewData.sources.every(s=>s.sample.startsWith("synthetic-")));
+  const first=document.querySelector('[data-source="synthetic-1"]'),second=document.querySelector('[data-source="synthetic-2"]');
+  check("no source preconfirmed",localizedReview.exportData().classifications.length===0);
+  first.querySelector(".confirm").click();
+  check("chip confirmation retains canonical wire ID",localizedReview.exportData().classifications[0].owner.family==="wire");
+  const selector=first.querySelector(".family");selector.value="qr";selector.dispatchEvent(new Event("change"));
+  check("family correction works",localizedReview.exportData().classifications[0].owner.family==="qr");
+  selector.value="ambiguous";selector.dispatchEvent(new Event("change"));
+  check("ambiguous preserves unknown family",localizedReview.exportData().classifications[0].owner.family==="unknown"&&localizedReview.exportData().classifications[0].owner.decision==="Ambiguous");
+  first.querySelector(".unknown").click();
+  check("explicit unknown works",localizedReview.exportData().classifications[0].owner.decision==="Unknown");
+  const unsuitable=first.querySelector(".unsuitable");unsuitable.checked=true;unsuitable.dispatchEvent(new Event("change"));
+  check("unsuitable normalized image retained",localizedReview.exportData().classifications[0].owner.normalizedSuitable===false);
+  check("unreviewed source remains distinct",localizedReview.exportData().unreviewedSources.length===1);
+  second.querySelector(".confirm").click();
+  check("QR confirmation works",localizedReview.exportData().classifications[1].owner.family==="qr");
+  document.getElementById("approveSearch").checked=true;
+  const exported=localizedReview.exportData();
+  check("search region approval separate",exported.searchRegionOwnerApproved);
+  check("classification region not field ROI",exported.searchRegion.purpose==="classification_only_not_field_roi");
+  check("source identity preserved",exported.classifications[0].sourceSha256===localizedReviewData.sources[0].sourceSha256);
+  check("no printed layout assigned",exported.exactPrintedLayoutId===null);
+  check("no activation after owner review",exported.operationalActivation===false);
+  check("JSON roundtrip retains opinions",JSON.parse(JSON.stringify(exported)).classifications[0].owner.normalizedSuitable===false);
+  document.getElementById("export").click();
+  check("export action completed",localizedReview.reviewedCount()===2);
+  return {status:"passed",assertions:checks.length,checks,scope:"actual_browser_synthetic_source_review_only",realOwnerLabelsModified:false};
+})();

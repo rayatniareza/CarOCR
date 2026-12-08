@@ -1,0 +1,297 @@
+{
+  "version": "card-normalization/2",
+  "status": "normalized",
+  "sourceSha256": "23564b8d97e60c9dc0a02bed08ba2e4673b428a71b95ef8cff4ad1f03037f073",
+  "configuration": {
+    "id": "known-synthetic-rounded-4x3",
+    "width": 1600,
+    "height": 1200,
+    "physical_aspect_ratio": 1.3333333333333333,
+    "aspect_source": "synthetic renderer only; not real-card aspect evidence"
+  },
+  "coordinateConvention": "continuous_pixel_edges",
+  "transforms": {
+    "originalToExifCorrected": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "originalToNormalized": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "normalizedToOriginal": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "normalizedSha256": "c38643fdaf9d9275426766bf0c86f005a8866d2bae6a3fe862a5b4c2e9a43074",
+  "businessAcceptance": "not_performed",
+  "sourceSize": [
+    1600,
+    1200
+  ],
+  "exifOrientation": 1,
+  "boundary": {
+    "method": "four_observed_rounded_corner_extrema",
+    "status": "established",
+    "cornerPatchNoise": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cornerBackgroundDisagreement": 0.0,
+    "corners": [
+      {
+        "index": 0,
+        "arcPoints": 54,
+        "centerLocal": [
+          70.28557085480844,
+          70.30079723457203
+        ],
+        "radius": 70.31138615886256,
+        "rmsPixels": 0.09831439063326701,
+        "inferredEdgeInsets": [
+          -0.025815304054120247,
+          -0.0105889242905306
+        ]
+      },
+      {
+        "index": 1,
+        "arcPoints": 54,
+        "centerLocal": [
+          70.40512055603853,
+          70.48185399307084
+        ],
+        "radius": 70.48142374188947,
+        "rmsPixels": 0.17348652997489472,
+        "inferredEdgeInsets": [
+          -0.07630318585094642,
+          0.0004302511813705223
+        ]
+      },
+      {
+        "index": 2,
+        "arcPoints": 54,
+        "centerLocal": [
+          70.36945435306677,
+          70.39243504637633
+        ],
+        "radius": 70.4181612511539,
+        "rmsPixels": 0.09395677098719012,
+        "inferredEdgeInsets": [
+          -0.0487068980871328,
+          -0.025726204777569706
+        ]
+      },
+      {
+        "index": 3,
+        "arcPoints": 54,
+        "centerLocal": [
+          70.33288055935259,
+          70.38373194261057
+        ],
+        "radius": 70.38602288901959,
+        "rmsPixels": 0.1069749629003538,
+        "inferredEdgeInsets": [
+          -0.05314232966699706,
+          -0.0022909464090190568
+        ]
+      }
+    ],
+    "scope": "near_frontal_rounded_physical_outline_only",
+    "contrastThreshold": 115.0,
+    "reason": null,
+    "sideMaterialSupport": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frameInsets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cornerProvenance": "four_observed_arcs_with_in_frame_consistent_extrema",
+    "captureClass": "complete_tight_rounded_outline",
+    "subpixelEdgeUncertaintyPixels": 0.75,
+    "candidates": [
+      {
+        "method": "external_background_quad",
+        "status": "rejected",
+        "reason": "no_supported_card_boundary"
+      },
+      {
+        "method": "four_observed_rounded_corner_extrema",
+        "status": "established",
+        "cornerPatchNoise": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cornerBackgroundDisagreement": 0.0,
+        "corners": [
+          {
+            "index": 0,
+            "arcPoints": 54,
+            "centerLocal": [
+              70.28557085480844,
+              70.30079723457203
+            ],
+            "radius": 70.31138615886256,
+            "rmsPixels": 0.09831439063326701,
+            "inferredEdgeInsets": [
+              -0.025815304054120247,
+              -0.0105889242905306
+            ]
+          },
+          {
+            "index": 1,
+            "arcPoints": 54,
+            "centerLocal": [
+              70.40512055603853,
+              70.48185399307084
+            ],
+            "radius": 70.48142374188947,
+            "rmsPixels": 0.17348652997489472,
+            "inferredEdgeInsets": [
+              -0.07630318585094642,
+              0.0004302511813705223
+            ]
+          },
+          {
+            "index": 2,
+            "arcPoints": 54,
+            "centerLocal": [
+              70.36945435306677,
+              70.39243504637633
+            ],
+            "radius": 70.4181612511539,
+            "rmsPixels": 0.09395677098719012,
+            "inferredEdgeInsets": [
+              -0.0487068980871328,
+              -0.025726204777569706
+            ]
+          },
+          {
+            "index": 3,
+            "arcPoints": 54,
+            "centerLocal": [
+              70.33288055935259,
+              70.38373194261057
+            ],
+            "radius": 70.38602288901959,
+            "rmsPixels": 0.1069749629003538,
+            "inferredEdgeInsets": [
+              -0.05314232966699706,
+              -0.0022909464090190568
+            ]
+          }
+        ],
+        "scope": "near_frontal_rounded_physical_outline_only",
+        "contrastThreshold": 115.0,
+        "reason": null,
+        "sideMaterialSupport": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "frameInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cornerProvenance": "four_observed_arcs_with_in_frame_consistent_extrema",
+        "captureClass": "complete_tight_rounded_outline",
+        "subpixelEdgeUncertaintyPixels": 0.75
+      }
+    ]
+  },
+  "originalCorners": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1600.0,
+      0.0
+    ],
+    [
+      1600.0,
+      1200.0
+    ],
+    [
+      0.0,
+      1200.0
+    ]
+  ],
+  "orientation": {
+    "degreesCCW": 0,
+    "method": "global_static_printed_label_votes",
+    "profile": {
+      "languages": [
+        "fas",
+        "eng"
+      ],
+      "psm": 11
+    },
+    "probes": [
+      {
+        "degreesCCW": 0,
+        "distinctStaticLabels": 11
+      },
+      {
+        "degreesCCW": 90,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 180,
+        "distinctStaticLabels": 0
+      },
+      {
+        "degreesCCW": 270,
+        "distinctStaticLabels": 0
+      }
+    ],
+    "scope": "orientation_evidence_not_template_identity"
+  },
+  "geometry": {
+    "observedEdgeAspectRatio": 1.3333333333333333,
+    "projectiveSeverity": 0.0
+  },
+  "aspectPolicy": "metric_rectification_using_explicit_known_layout_ratio",
+  "outputSize": [
+    1600,
+    1200
+  ],
+  "cardBox": [
+    0,
+    0,
+    1600,
+    1200
+  ],
+  "seconds": 1.3936251000268385
+}
